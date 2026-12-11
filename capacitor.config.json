@@ -1,0 +1,8 @@
+{
+  "appId": "se.klarasfi.app",
+  "appName": "KlaraSFI",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

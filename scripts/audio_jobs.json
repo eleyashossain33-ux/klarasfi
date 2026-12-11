@@ -1,0 +1,698 @@
+[
+  {
+    "id": "hero-intro",
+    "raw": "Hej! Jag heter Nadia och jag lär mig svenska.",
+    "spoken": "Hej! Jag heter Nadia och jag lär mig svenska.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "voice-test",
+    "raw": "Hej! Nu lyssnar du på tydlig rikssvenska.",
+    "spoken": "Hej! Nu lyssnar du på tydlig rikssvenska.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-hej",
+    "raw": "Hej!. Hej! Hur mår du idag?",
+    "spoken": "Hej!. Hej! Hur mår du idag?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-hej",
+    "raw": "Hej!",
+    "spoken": "Hej!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-tack",
+    "raw": "Tack så mycket!. Tack så mycket för hjälpen!",
+    "spoken": "Tack så mycket!. Tack så mycket för hjälpen!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-tack",
+    "raw": "Tack så mycket!",
+    "spoken": "Tack så mycket!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-ursakta",
+    "raw": "Ursäkta. Ursäkta, var ligger busshållplatsen?",
+    "spoken": "Ursäkta. Ursäkta, var ligger busshållplatsen?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-ursakta",
+    "raw": "Ursäkta",
+    "spoken": "Ursäkta",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-langsamt",
+    "raw": "Kan du tala långsammare?. Ursäkta, kan du tala långsammare, tack?",
+    "spoken": "Kan du tala långsammare?. Ursäkta, kan du tala långsammare, tack?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-langsamt",
+    "raw": "Kan du tala långsammare?",
+    "spoken": "Kan du tala långsammare?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-forstar_inte",
+    "raw": "Jag förstår inte. Förlåt, jag förstår inte det här ordet.",
+    "spoken": "Jag förstår inte. Förlåt, jag förstår inte det här ordet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-forstar_inte",
+    "raw": "Jag förstår inte",
+    "spoken": "Jag förstår inte",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-heter",
+    "raw": "Jag heter.... Hej, jag heter Nadia och jag lär mig svenska.",
+    "spoken": "Jag heter, . Hej, jag heter Nadia och jag lär mig svenska.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-heter",
+    "raw": "Jag heter...",
+    "spoken": "Jag heter,",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-bor",
+    "raw": "Jag bor i.... Jag bor i Uppsala sedan fyra år.",
+    "spoken": "Jag bor i, . Jag bor i Uppsala sedan fyra år.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-bor",
+    "raw": "Jag bor i...",
+    "spoken": "Jag bor i,",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-tid",
+    "raw": "en tid. Jag behöver boka en tid hos läkaren.",
+    "spoken": "en tid. Jag behöver boka en tid hos läkaren.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-tid",
+    "raw": "en tid",
+    "spoken": "en tid",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-arbete",
+    "raw": "ett arbete / ett jobb. Jag söker ett arbete inom lager eller vård.",
+    "spoken": "ett arbete eller ett jobb. Jag söker ett arbete inom lager eller vård.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-arbete",
+    "raw": "ett arbete / ett jobb",
+    "spoken": "ett arbete eller ett jobb",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-lagenhet",
+    "raw": "en lägenhet. Vi hyr en trea, alltså en lägenhet med tre rum.",
+    "spoken": "en lägenhet. Vi hyr en trea, alltså en lägenhet med tre rum.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-lagenhet",
+    "raw": "en lägenhet",
+    "spoken": "en lägenhet",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-hyresvard",
+    "raw": "en hyresvärd. Jag måste mejla min hyresvärd om elementet.",
+    "spoken": "en hyresvärd. Jag måste mejla min hyresvärd om elementet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-hyresvard",
+    "raw": "en hyresvärd",
+    "spoken": "en hyresvärd",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-vardcentral",
+    "raw": "en vårdcentral. Ring 1177 eller din vårdcentral om du är sjuk.",
+    "spoken": "en vårdcentral. Ring elva sjuttiosju eller din vårdcentral om du är sjuk.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-vardcentral",
+    "raw": "en vårdcentral",
+    "spoken": "en vårdcentral",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-sjukanmalan",
+    "raw": "en sjukanmälan. Man måste göra en sjukanmälan före klockan åtta.",
+    "spoken": "en sjukanmälan. Man måste göra en sjukanmälan före klockan åtta.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-sjukanmalan",
+    "raw": "en sjukanmälan",
+    "spoken": "en sjukanmälan",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kollektivtrafik",
+    "raw": "kollektivtrafik. Många tar kollektivtrafik till jobbet varje morgon.",
+    "spoken": "kollektivtrafik. Många tar kollektivtrafik till jobbet varje morgon.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kollektivtrafik",
+    "raw": "kollektivtrafik",
+    "spoken": "kollektivtrafik",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-miljo",
+    "raw": "en miljö. Vi kan hjälpa miljön genom att åka buss.",
+    "spoken": "en miljö. Vi kan hjälpa miljön genom att åka buss.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-miljo",
+    "raw": "en miljö",
+    "spoken": "en miljö",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-atervinning",
+    "raw": "återvinning. I vårt område finns ett rum för återvinning.",
+    "spoken": "återvinning. I vårt område finns ett rum för återvinning.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-atervinning",
+    "raw": "återvinning",
+    "spoken": "återvinning",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-darfor",
+    "raw": "därför. Det regnade mycket; därför stannade vi inne.",
+    "spoken": "därför. Det regnade mycket; därför stannade vi inne.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-darfor",
+    "raw": "därför",
+    "spoken": "därför",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-eftersom",
+    "raw": "eftersom. Jag läser SFI D eftersom jag vill studera vidare.",
+    "spoken": "eftersom. Jag läser S F I D eftersom jag vill studera vidare.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-eftersom",
+    "raw": "eftersom",
+    "spoken": "eftersom",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-dessutom",
+    "raw": "dessutom. Cykling är billigt och dessutom bra för hälsan.",
+    "spoken": "dessutom. Cykling är billigt och dessutom bra för hälsan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-dessutom",
+    "raw": "dessutom",
+    "spoken": "dessutom",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-a_ena_sidan",
+    "raw": "Å ena sidan.... Å ena sidan är distansjobb bekvämt, å andra sidan saknar man kollegor.",
+    "spoken": "Å ena sidan, . Å ena sidan är distansjobb bekvämt, å andra sidan saknar man kollegor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-a_ena_sidan",
+    "raw": "Å ena sidan...",
+    "spoken": "Å ena sidan,",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-jag_tycker",
+    "raw": "Jag tycker att.... Jag tycker att alla borde ha tillgång till språkkurser.",
+    "spoken": "Jag tycker att, . Jag tycker att alla borde ha tillgång till språkkurser.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-jag_tycker",
+    "raw": "Jag tycker att...",
+    "spoken": "Jag tycker att,",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-ansokan",
+    "raw": "en ansökan. Jag skickar min ansökan om ledighet i god tid.",
+    "spoken": "en ansökan. Jag skickar min ansökan om ledighet i god tid.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-ansokan",
+    "raw": "en ansökan",
+    "spoken": "en ansökan",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-samhalle",
+    "raw": "ett samhälle. Språket är nyckeln till att delta i samhället.",
+    "spoken": "ett samhälle. Språket är nyckeln till att delta i samhället.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-samhalle",
+    "raw": "ett samhälle",
+    "spoken": "ett samhälle",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-utbildning",
+    "raw": "en utbildning. Efter SFI vill jag börja en yrkesutbildning.",
+    "spoken": "en utbildning. Efter S F I vill jag börja en yrkesutbildning.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-utbildning",
+    "raw": "en utbildning",
+    "spoken": "en utbildning",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-familj",
+    "raw": "en familj. Min familj bor i Göteborg.",
+    "spoken": "en familj. Min familj bor i Göteborg.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-familj",
+    "raw": "en familj",
+    "spoken": "en familj",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-pengar",
+    "raw": "pengar. Jag behöver spara pengar varje månad.",
+    "spoken": "pengar. Jag behöver spara pengar varje månad.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-pengar",
+    "raw": "pengar",
+    "spoken": "pengar",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-handla",
+    "raw": "att handla. Vi brukar handla mat på lördagar.",
+    "spoken": "att handla. Vi brukar handla mat på lördagar.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-handla",
+    "raw": "att handla",
+    "spoken": "att handla",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-skola",
+    "raw": "en skola. Min dotter går i skolan klockan åtta.",
+    "spoken": "en skola. Min dotter går i skolan klockan åtta.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-skola",
+    "raw": "en skola",
+    "spoken": "en skola",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-busskort",
+    "raw": "ett busskort. Jag laddar mitt busskort varje månad.",
+    "spoken": "ett busskort. Jag laddar mitt busskort varje månad.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-busskort",
+    "raw": "ett busskort",
+    "spoken": "ett busskort",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-vinter",
+    "raw": "en vinter. På vintern behövs varm jacka och bra skor.",
+    "spoken": "en vinter. På vintern behövs varm jacka och bra skor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-vinter",
+    "raw": "en vinter",
+    "spoken": "en vinter",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "snd-aa",
+    "raw": "år, åtta, gå",
+    "spoken": "år, åtta, gå",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "snd-ae",
+    "raw": "äta, lägenhet, där",
+    "spoken": "äta, lägenhet, där",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "snd-oe",
+    "raw": "öl, öppen, förstår",
+    "spoken": "öl, öppen, förstår",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "snd-sj",
+    "raw": "sjuk, skola, sju",
+    "spoken": "sjuk, skola, sju",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "snd-tj",
+    "raw": "tjugo, kök, köpa",
+    "spoken": "tjugo, kök, köpa",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "num-0",
+    "raw": "noll, ett, två, tre, fyra, fem",
+    "spoken": "noll, ett, två, tre, fyra, fem",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "num-6",
+    "raw": "sex, sju, åtta, nio, tio",
+    "spoken": "sex, sju, åtta, nio, tio",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "num-20",
+    "raw": "elva, tolv, femton, tjugo",
+    "spoken": "elva, tolv, femton, tjugo",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "num-100",
+    "raw": "trettio, femtio, hundra",
+    "spoken": "trettio, femtio, hundra",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-mon",
+    "raw": "måndag",
+    "spoken": "måndag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-tue",
+    "raw": "tisdag",
+    "spoken": "tisdag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-wed",
+    "raw": "onsdag",
+    "spoken": "onsdag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-thu",
+    "raw": "torsdag",
+    "spoken": "torsdag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-fri",
+    "raw": "fredag",
+    "spoken": "fredag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "day-wknd",
+    "raw": "lördag och söndag",
+    "spoken": "lördag och söndag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s1",
+    "raw": "Jag heter Nadia och jag bor i Sverige.",
+    "spoken": "Jag heter Nadia och jag bor i Sverige.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s2",
+    "raw": "Idag jobbar jag i Stockholm.",
+    "spoken": "Idag jobbar jag i Stockholm.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s3",
+    "raw": "Ursäkta, kan du tala långsammare?",
+    "spoken": "Ursäkta, kan du tala långsammare?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s4",
+    "raw": "På måndag börjar jag min nya kurs.",
+    "spoken": "På måndag börjar jag min nya kurs.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s5",
+    "raw": "Igår bokade jag en tid på vårdcentralen.",
+    "spoken": "Igår bokade jag en tid på vårdcentralen.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s6",
+    "raw": "Jag läser svenska varje dag eftersom jag vill klara SFI D.",
+    "spoken": "Jag läser svenska varje dag eftersom jag vill klara S F I D.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-1",
+    "raw": "Hej alla hyresgäster på Björkvägen 14!\n\nFrån och med måndag den 15 november byter vi till ett digitalt bokningssystem för tvättstugan. Den gamla tavlan med låscylindrar i källaren tas bort på söndag kväll.\n\nFör att boka en tvättid använder du ditt lägenhetsnummer och en personlig kod som skickas till din brevlåda denna vecka. Du kan boka via skärmen utanför tvättstugan eller på vår hemsida. Varje hushåll får boka högst två tider per vecka, och varje pass är tre timmar långt.\n\nKom ihåg att städa efter dig: torka av maskinerna, rengör luddfiltret i torktumlaren och stäng av lampan när du är klar. Om du inte börjar tvätta inom 30 minuter efter att din tid har börjat kan en granne ta över tiden.\n\nHar du frågor? Kontakta fastighetsskötaren på telefon 010-445 88 12 mellan klockan 08.00 och 11.00 på vardagar.\n\nVänliga hälsningar,\nFastighetsbolaget Nordhem",
+    "spoken": "Hej alla hyresgäster på Björkvägen 14! Från och med måndag den 15 november byter vi till ett digitalt bokningssystem för tvättstugan. Den gamla tavlan med låscylindrar i källaren tas bort på söndag kväll. För att boka en tvättid använder du ditt lägenhetsnummer och en personlig kod som skickas till din brevlåda denna vecka. Du kan boka via skärmen utanför tvättstugan eller på vår hemsida. Varje hushåll får boka högst två tider per vecka, och varje pass är tre timmar långt. Kom ihåg att städa efter dig: torka av maskinerna, rengör luddfiltret i torktumlaren och stäng av lampan när du är klar. Om du inte börjar tvätta inom 30 minuter efter att din tid har börjat kan en granne ta över tiden. Har du frågor? Kontakta fastighetsskötaren på telefon 010-445 88 12 mellan klockan 08 00 och 11 00 på vardagar. Vänliga hälsningar, Fastighetsbolaget Nordhem",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-2",
+    "raw": "Ämne: Viktig information om arbetstider och säkerhet i december\n\nHej alla kollegor!\n\nDecember är årets mest intensiva månad för vårt lager, eftersom många kunder handlar inför helgerna. Därför behöver vi göra några tillfälliga ändringar mellan den 1 och 23 december.\n\nFör det första öppnar morgonpasset 30 minuter tidigare än vanligt, alltså klockan 06.30 istället för 07.00. Eftermiddagspasset behåller samma tider som tidigare (13.00–21.30). Alla som jobbar morgonpass får en extra rast på 15 minuter klockan 09.00, och företaget bjuder på frukostmacka och kaffe i fikarummet varje fredag.\n\nFör det andra vill jag påminna om att skyddsskor alltid måste användas inne i lastzonen. Nya reflexvästar finns att hämta i receptionen från och med imorgon.\n\nOm du behöver byta pass med en kollega måste du meddela mig via mejl senast tre dagar i förväg, så att schemat blir rätt i personalsystemet. Sjukanmälan görs som vanligt före klockan 06.00 via telefonjouren.\n\nTack för ert fina arbete!\nHälsningar,\nKarin Lindström, Lagerchef",
+    "spoken": "Ämne: Viktig information om arbetstider och säkerhet i december Hej alla kollegor! December är årets mest intensiva månad för vårt lager, eftersom många kunder handlar inför helgerna. Därför behöver vi göra några tillfälliga ändringar mellan den 1 och 23 december. För det första öppnar morgonpasset 30 minuter tidigare än vanligt, alltså klockan 06 30 istället för 07 00. Eftermiddagspasset behåller samma tider som tidigare (13 00 till 21 30). Alla som jobbar morgonpass får en extra rast på 15 minuter klockan 09 00, och företaget bjuder på frukostmacka och kaffe i fikarummet varje fredag. För det andra vill jag påminna om att skyddsskor alltid måste användas inne i lastzonen. Nya reflexvästar finns att hämta i receptionen från och med imorgon. Om du behöver byta pass med en kollega måste du meddela mig via mejl senast tre dagar i förväg, så att schemat blir rätt i personalsystemet. Sjukanmälan görs som vanligt före klockan 06 00 via telefonjouren. Tack för ert fina arbete! Hälsningar, Karin Lindström, Lagerchef",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-3",
+    "raw": "Varje morgon står hundratals bilar stilla i kö på väg in mot centrum. Samtidigt säger allt fler invånare att priset på ett månadskort i kollektivtrafiken har blivit för högt, särskilt för familjer med låg inkomst, studerande och pensionärer.\n\nEn grupp politiker föreslår nu ett försök med avgiftsfria bussar inom kommunen under ett år. Deras huvudargument är att fler människor skulle lämna bilen hemma. Det skulle minska både avgaserna och trängseln på gatorna. Dessutom skulle personer som studerar på SFI eller söker arbete få lättare att ta sig till skola och praktikplatser utan att oroa sig för dyra biljetter.\n\nKritikerna håller dock inte med. De menar att \"gratis\" kollektivtrafik ändå måste betalas via kommunalskatten. Om pengarna läggs på gratis biljetter riskerar kommunen att få mindre resurser till skolor och äldreomsorg. En annan oro är att bussarna kan bli överfulla om kommunen inte samtidigt köper in fler fordon och anställer fler chaufförer.\n\nKanske finns en kompromiss? Istället för helt gratis resor för alla skulle kommunen kunna sänka priset kraftigt för ungdomar, SFI-elever och äldre, samtidigt som turtätheten förbättras i ytterområdena.",
+    "spoken": "Varje morgon står hundratals bilar stilla i kö på väg in mot centrum. Samtidigt säger allt fler invånare att priset på ett månadskort i kollektivtrafiken har blivit för högt, särskilt för familjer med låg inkomst, studerande och pensionärer. En grupp politiker föreslår nu ett försök med avgiftsfria bussar inom kommunen under ett år. Deras huvudargument är att fler människor skulle lämna bilen hemma. Det skulle minska både avgaserna och trängseln på gatorna. Dessutom skulle personer som studerar på S F I eller söker arbete få lättare att ta sig till skola och praktikplatser utan att oroa sig för dyra biljetter. Kritikerna håller dock inte med. De menar att \"gratis\" kollektivtrafik ändå måste betalas via kommunalskatten. Om pengarna läggs på gratis biljetter riskerar kommunen att få mindre resurser till skolor och äldreomsorg. En annan oro är att bussarna kan bli överfulla om kommunen inte samtidigt köper in fler fordon och anställer fler chaufförer. Kanske finns en kompromiss? Istället för helt gratis resor för alla skulle kommunen kunna sänka priset kraftigt för ungdomar, S F I-elever och äldre, samtidigt som turtätheten förbättras i ytterområdena.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-4",
+    "raw": "Att börja en ny anställning i Sverige innebär ofta nya ord och regler. De första sex månaderna är det vanligt att ha en så kallad provanställning. Under den tiden får både du och arbetsgivaren se hur arbetet fungerar. Om allt går bra övergår anställningen automatiskt till en tillsvidareanställning, som många kallar fast jobb.\n\nInnan du börjar ska du alltid få ett skriftligt anställningsavtal. Där står det bland annat vilken lön du får, hur många timmar du ska arbeta varje vecka och hur lång uppsägningstid som gäller. Det är viktigt att läsa avtalet noggrant innan du skriver under.\n\nPå många svenska arbetsplatser finns också ett fackförbund och ett skyddsombud. Fackförbundet kan ge råd om lön och rättigheter, medan skyddsombudet kontrollerar att arbetsmiljön är säker. Dessutom förväntas du som anställd säga till i tid om du blir sjuk eller behöver VAB, alltså vara hemma med ett sjukt barn.",
+    "spoken": "Att börja en ny anställning i Sverige innebär ofta nya ord och regler. De första sex månaderna är det vanligt att ha en så kallad provanställning. Under den tiden får både du och arbetsgivaren se hur arbetet fungerar. Om allt går bra övergår anställningen automatiskt till en tillsvidareanställning, som många kallar fast jobb. Innan du börjar ska du alltid få ett skriftligt anställningsavtal. Där står det bland annat vilken lön du får, hur många timmar du ska arbeta varje vecka och hur lång uppsägningstid som gäller. Det är viktigt att läsa avtalet noggrant innan du skriver under. På många svenska arbetsplatser finns också ett fackförbund och ett skyddsombud. Fackförbundet kan ge råd om lön och rättigheter, medan skyddsombudet kontrollerar att arbetsmiljön är säker. Dessutom förväntas du som anställd säga till i tid om du blir sjuk eller behöver VAB, alltså vara hemma med ett sjukt barn.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-5",
+    "raw": "Hej vårdnadshavare i klass 4B!\n\nNu är det dags för terminens utvecklingssamtal. Under samtalet träffar du som förälder klassläraren tillsammans med ditt barn i cirka 25 minuter. Vi pratar om hur barnet trivs i skolan, hur det går i ämnena och vad vi kan träna extra på framöver.\n\nSamtalen hålls i klassrum 12 på plan 2 mellan den 10 och 19 mars. Du bokar en tid via skolans digitala plattform senast nu på fredag. Om du behöver en tolk måste du kryssa i rutan \"Tolk\" vid bokningen, så ordnar skolan det kostnadsfritt.\n\nOm tiden inte passar kan du mejla mig direkt så försöker vi hitta en annan lösning.\n\nVänliga hälsningar,\nMaria Bergström, Klasslärare",
+    "spoken": "Hej vårdnadshavare i klass 4B! Nu är det dags för terminens utvecklingssamtal. Under samtalet träffar du som förälder klassläraren tillsammans med ditt barn i cirka 25 minuter. Vi pratar om hur barnet trivs i skolan, hur det går i ämnena och vad vi kan träna extra på framöver. Samtalen hålls i klassrum 12 på plan 2 mellan den 10 och 19 mars. Du bokar en tid via skolans digitala plattform senast nu på fredag. Om du behöver en tolk måste du kryssa i rutan \"Tolk\" vid bokningen, så ordnar skolan det kostnadsfritt. Om tiden inte passar kan du mejla mig direkt så försöker vi hitta en annan lösning. Vänliga hälsningar, Maria Bergström, Klasslärare",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-6",
+    "raw": "I Sverige använder nästan alla BankID för att logga in hos myndigheter, betala räkningar och boka vård. Eftersom BankID är lika viktigt som ett pass eller en nyckel till ditt bankkonto försöker bedragare ibland lura människor via telefon eller SMS.\n\nEn viktig regel är att aldrig använda ditt BankID om någon ringer och säger att du måste \"stoppa ett lån\" eller \"flytta pengar till ett säkert konto\". Banken och polisen ber dig aldrig att logga in med BankID när de ringer upp dig.\n\nOm du får ett misstänkt SMS med en länk ska du inte klicka på länken. Gå istället själv till bankens riktiga webbplats eller app. Misstänker du bedrägeri ska du omedelbart ringa din bank för att spärra ditt kort och ditt BankID.",
+    "spoken": "I Sverige använder nästan alla BankID för att logga in hos myndigheter, betala räkningar och boka vård. Eftersom BankID är lika viktigt som ett pass eller en nyckel till ditt bankkonto försöker bedragare ibland lura människor via telefon eller SMS. En viktig regel är att aldrig använda ditt BankID om någon ringer och säger att du måste \"stoppa ett lån\" eller \"flytta pengar till ett säkert konto\". Banken och polisen ber dig aldrig att logga in med BankID när de ringer upp dig. Om du får ett misstänkt SMS med en länk ska du inte klicka på länken. Gå istället själv till bankens riktiga webbplats eller app. Misstänker du bedrägeri ska du omedelbart ringa din bank för att spärra ditt kort och ditt BankID.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "listen-1",
+    "raw": "Välkommen till Solbackens vårdcentral. Alla våra sköterskor sitter just nu i samtal, men vi ringer upp dig så snart vi kan.\nVill du boka eller avboka en tid hos läkare eller sjuksköterska? Tryck 1.\nVill du förnya ett recept? Tryck 2.\nFör rådgivning vid akuta besvär dygnet runt, ring 1177.\nOm du vill att vi ringer upp dig, knappa in ditt personnummer följt av fyrkant. Vår telefonlinje för återuppringning är öppen måndag till fredag mellan klockan åtta och sexton.",
+    "spoken": "Välkommen till Solbackens vårdcentral. Alla våra sköterskor sitter just nu i samtal, men vi ringer upp dig så snart vi kan. Vill du boka eller avboka en tid hos läkare eller sjuksköterska? Tryck 1. Vill du förnya ett recept? Tryck 2. För rådgivning vid akuta besvär dygnet runt, ring elva sjuttiosju. Om du vill att vi ringer upp dig, knappa in ditt personnummer följt av fyrkant. Vår telefonlinje för återuppringning är öppen måndag till fredag mellan klockan åtta och sexton.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "listen-2",
+    "raw": "Uppmärksamhet resenärer! Detta är ett meddelande angående pendeltåg 41 mot Uppsala.\nPå grund av ett signalfel norr om stationen är tåget cirka femton minuter försenat.\nObservera också spårändringen: tåget avgår idag från spår 7 istället för spår 3.\nVi ber er att gå ner till plattform 7 och visa hänsyn vid påstigningen. Resenärer med byte i Märsta rekommenderas att kontrollera avgångstavlan innan de byter tåg.",
+    "spoken": "Uppmärksamhet resenärer! Detta är ett meddelande angående pendeltåg 41 mot Uppsala. På grund av ett signalfel norr om stationen är tåget cirka femton minuter försenat. Observera också spårändringen: tåget avgår idag från spår 7 istället för spår 3. Vi ber er att gå ner till plattform 7 och visa hänsyn vid påstigningen. Resenärer med byte i Märsta rekommenderas att kontrollera avgångstavlan innan de byter tåg.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "listen-3",
+    "raw": "Hej! Det är Anders, din lärare på SFI kurs D. Jag ringer för att påminna om att vi har övning inför det muntliga provet på torsdag klockan tio i sal B204.\nDu kommer att prata i par med en annan elev i ungefär femton minuter. Ni får ett samtalskort med ett tema från vardagslivet, till exempel boende, miljö eller arbete.\nDet viktigaste är inte att prata helt utan fel, utan att du lyssnar på din partner, ställer följdfrågor och kan förklara varför du tycker som du gör.\nOm du inte kan komma på torsdag måste du mejla mig senast imorgon eftermiddag. Vi ses i skolan!",
+    "spoken": "Hej! Det är Anders, din lärare på S F I kurs D. Jag ringer för att påminna om att vi har övning inför det muntliga provet på torsdag klockan tio i sal B204. Du kommer att prata i par med en annan elev i ungefär femton minuter. Ni får ett samtalskort med ett tema från vardagslivet, till exempel boende, miljö eller arbete. Det viktigaste är inte att prata helt utan fel, utan att du lyssnar på din partner, ställer följdfrågor och kan förklara varför du tycker som du gör. Om du inte kan komma på torsdag måste du mejla mig senast imorgon eftermiddag. Vi ses i skolan!",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "listen-4",
+    "raw": "Hej och välkommen in! Jag heter Lena och arbetar som studie- och yrkesvägledare här på skolan.\nJag ser att du snart är klar med SFI kurs D. Efter D finns flera bra vägar vidare.\nOm du vill börja arbeta snabbt kan du välja en yrkesutbildning på Komvux, till exempel till undersköterska, elektriker eller barnskötare. Där kombinerar du svenska som andraspråk med yrkeskurser och praktik.\nVill du däremot läsa vidare på universitetet behöver du först läsa svenska som andraspråk på grundläggande och gymnasial nivå.\nBoka gärna ett individuellt samtal nästa vecka, så gör vi en tydlig studieplan utifrån din tidigare utbildning.",
+    "spoken": "Hej och välkommen in! Jag heter Lena och arbetar som studie- och yrkesvägledare här på skolan. Jag ser att du snart är klar med S F I kurs D. Efter D finns flera bra vägar vidare. Om du vill börja arbeta snabbt kan du välja en yrkesutbildning på Komvux, till exempel till undersköterska, elektriker eller barnskötare. Där kombinerar du svenska som andraspråk med yrkeskurser och praktik. Vill du däremot läsa vidare på universitetet behöver du först läsa svenska som andraspråk på grundläggande och gymnasial nivå. Boka gärna ett individuellt samtal nästa vecka, så gör vi en tydlig studieplan utifrån din tidigare utbildning.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "listen-5",
+    "raw": "Hej, välkommen till apoteket! Vad kan jag hjälpa dig med?\nJag ser att du är förkyld och har täppt näsa. Den här nässprayen hjälper snabbt, men kom ihåg att man inte ska använda den i mer än tio dagar i sträck.\nHar du feber eller ont i kroppen kan du ta värktabletter vid behov. Glöm inte att dricka mycket vatten och vila. Om besvären inte blir bättre inom en vecka bör du kontakta din vårdcentral.",
+    "spoken": "Hej, välkommen till apoteket! Vad kan jag hjälpa dig med? Jag ser att du är förkyld och har täppt näsa. Den här nässprayen hjälper snabbt, men kom ihåg att man inte ska använda den i mer än tio dagar i sträck. Har du feber eller ont i kroppen kan du ta värktabletter vid behov. Glöm inte att dricka mycket vatten och vila. Om besvären inte blir bättre inom en vecka bör du kontakta din vårdcentral.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "listen-6",
+    "raw": "Hej, du pratar med Kundservice på NordFiber. Just nu har vi tyvärr ett tekniskt fel i området kring Östra station, vilket gör att internet inte fungerar som det ska.\nVåra tekniker arbetar redan med att laga felet, och uppkopplingen beräknas komma tillbaka klockan sjutton idag.\nDu behöver inte starta om routern flera gånger. Som kompensation drar vi automatiskt av femtio kronor på nästa månads faktura. Tack för ditt tålamod!",
+    "spoken": "Hej, du pratar med Kundservice på NordFiber. Just nu har vi tyvärr ett tekniskt fel i området kring Östra station, vilket gör att internet inte fungerar som det ska. Våra tekniker arbetar redan med att laga felet, och uppkopplingen beräknas komma tillbaka klockan sjutton idag. Du behöver inte starta om routern flera gånger. Som kompensation drar vi automatiskt av femtio kronor på nästa månads faktura. Tack för ditt tålamod!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-0",
+    "raw": "Hej! Jag heter Nadia och jag kommer från Syrien. Jag bor i en lägenhet i Uppsala sedan fyra år tillbaka. Just nu studerar jag svenska på SFI eftersom jag vill arbeta inom vården. På fritiden gillar jag att laga mat och promenera med min familj.",
+    "spoken": "Hej! Jag heter Nadia och jag kommer från Syrien. Jag bor i en lägenhet i Uppsala sedan fyra år tillbaka. Just nu studerar jag svenska på S F I eftersom jag vill arbeta inom vården. På fritiden gillar jag att laga mat och promenera med min familj.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-1",
+    "raw": "Hej!\n\nJag heter Sara Ahmed och bor i lägenhet 1204 på Tallgatan 8.\n\nJag skriver till er eftersom jag har två problem i min lägenhet som behöver lagas. För det första blir elementet i mitt sovrum inte varmt alls, och det har varit väldigt kallt där i tre dagar nu. För det andra droppar det vatten från kranen i badrummet, även när den är helt stängd.\n\nEftersom jag studerar på SFI på förmiddagarna passar det bäst om fastighetsskötaren kan komma mellan klockan 13.00 och 17.00 på måndag eller onsdag. Om det behövs får ni gärna använda huvudnyckeln när jag inte är hemma.\n\nTack på förhand för hjälpen!\n\nMed vänliga hälsningar,\nSara Ahmed\nTelefon: 070-123 45 67",
+    "spoken": "Hej! Jag heter Sara Ahmed och bor i lägenhet 1204 på Tallgatan 8. Jag skriver till er eftersom jag har två problem i min lägenhet som behöver lagas. För det första blir elementet i mitt sovrum inte varmt alls, och det har varit väldigt kallt där i tre dagar nu. För det andra droppar det vatten från kranen i badrummet, även när den är helt stängd. Eftersom jag studerar på S F I på förmiddagarna passar det bäst om fastighetsskötaren kan komma mellan klockan 13 00 och 17 00 på måndag eller onsdag. Om det behövs får ni gärna använda huvudnyckeln när jag inte är hemma. Tack på förhand för hjälpen! Med vänliga hälsningar, Sara Ahmed Telefon: 070-123 45 67",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-2",
+    "raw": "Betald språktid på jobbet hjälper hela samhället\n\nIdag arbetar många personer i Sverige trots att de fortfarande lär sig svenska. Efter ett tungt arbetspass är det ofta svårt att orka gå till skolan på kvällen. Därför tycker jag att anställda bör få några timmar betald arbetstid i veckan för att studera svenska.\n\nFör det första blir säkerheten på arbetsplatsen mycket bättre när alla förstår instruktioner och regler. Dessutom kan personalen kommunicera bättre med både kunder och kollegor, vilket gör arbetet snabbare och trevligare.\n\nÅ andra sidan säger vissa arbetsgivare att det kostar för mycket pengar om personalen studerar på arbetstid. Det stämmer att det blir en kostnad i början. Men på lång sikt tjänar företaget på att ha personal som stannar kvar, utvecklas och kan ta mer ansvar.\n\nSammanfattningsvis anser jag att språkträning på arbetstid är en smart investering för både individen, företagen och samhället.\n\n/ En SFI-studerande",
+    "spoken": "Betald språktid på jobbet hjälper hela samhället Idag arbetar många personer i Sverige trots att de fortfarande lär sig svenska. Efter ett tungt arbetspass är det ofta svårt att orka gå till skolan på kvällen. Därför tycker jag att anställda bör få några timmar betald arbetstid i veckan för att studera svenska. För det första blir säkerheten på arbetsplatsen mycket bättre när alla förstår instruktioner och regler. Dessutom kan personalen kommunicera bättre med både kunder och kollegor, vilket gör arbetet snabbare och trevligare. Å andra sidan säger vissa arbetsgivare att det kostar för mycket pengar om personalen studerar på arbetstid. Det stämmer att det blir en kostnad i början. Men på lång sikt tjänar företaget på att ha personal som stannar kvar, utvecklas och kan ta mer ansvar. Sammanfattningsvis anser jag att språkträning på arbetstid är en smart investering för både individen, företagen och samhället. eller En S F I-studerande",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-3",
+    "raw": "Hej Karin!\n\nJag skriver till dig för att ansöka om två dagars ledighet den 14 och 15 maj.\n\nAnledningen är att min syster ska gifta sig i Göteborg den helgen, och hela familjen behöver resa dit på torsdagen. Eftersom jag normalt arbetar torsdag och fredag ville jag fråga i god tid om det går bra att jag är ledig.\n\nJag har redan pratat med min kollega Lukas, och han säger att han gärna kan ta mina arbetspass de två dagarna om du godkänner bytet.\n\nTack på förhand och hör gärna av dig om du behöver mer information.\n\nMed vänliga hälsningar,\nAli Hassan",
+    "spoken": "Hej Karin! Jag skriver till dig för att ansöka om två dagars ledighet den 14 och 15 maj. Anledningen är att min syster ska gifta sig i Göteborg den helgen, och hela familjen behöver resa dit på torsdagen. Eftersom jag normalt arbetar torsdag och fredag ville jag fråga i god tid om det går bra att jag är ledig. Jag har redan pratat med min kollega Lukas, och han säger att han gärna kan ta mina arbetspass de två dagarna om du godkänner bytet. Tack på förhand och hör gärna av dig om du behöver mer information. Med vänliga hälsningar, Ali Hassan",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-1-prompt",
+    "raw": "Berätta vad du arbetade med eller studerade tidigare, och vad du vill göra i framtiden i Sverige. Vad tycker du är viktigast för att få ett arbete: att kunna språket, ha kontakter eller ha rätt utbildning?",
+    "spoken": "Berätta vad du arbetade med eller studerade tidigare, och vad du vill göra i framtiden i Sverige. Vad tycker du är viktigast för att få ett arbete: att kunna språket, ha kontakter eller ha rätt utbildning?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "speak-1-turn1",
+    "raw": "Hej! Ska vi börja? Jag tycker att språket är absolut viktigast för att få jobb i Sverige. Vad tycker du?",
+    "spoken": "Hej! Ska vi börja? Jag tycker att språket är absolut viktigast för att få jobb i Sverige. Vad tycker du?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-1-followup",
+    "raw": "Intressant! Har du gjort praktik eller jobbat här i Sverige än, eller vad vill du arbeta med?",
+    "spoken": "Intressant! Har du gjort praktik eller jobbat här i Sverige än, eller vad vill du arbeta med?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-2-prompt",
+    "raw": "Hur bor du idag och hur trivs du i ditt område? Vad gör en person till en bra granne i Sverige, och hur bör man lösa problem om en granne spelar hög musik sent på kvällen?",
+    "spoken": "Hur bor du idag och hur trivs du i ditt område? Vad gör en person till en bra granne i Sverige, och hur bör man lösa problem om en granne spelar hög musik sent på kvällen?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "speak-2-turn1",
+    "raw": "Hej! Jag bor i lägenhet och trivs bra, men ibland hör man grannarna på kvällen. Hur tycker du att en bra granne ska vara?",
+    "spoken": "Hej! Jag bor i lägenhet och trivs bra, men ibland hör man grannarna på kvällen. Hur tycker du att en bra granne ska vara?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-2-followup",
+    "raw": "Precis! Föredrar du att bo i en storstad eller på en lugnare mindre ort?",
+    "spoken": "Precis! Föredrar du att bo i en storstad eller på en lugnare mindre ort?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-3-prompt",
+    "raw": "I Sverige pratar man mycket om miljö och sortering av sopor. Hur sorterar du hemma och hur reser du oftast — med buss, cykel eller bil? Tycker du att det är lätt eller svårt att leva miljövänligt?",
+    "spoken": "I Sverige pratar man mycket om miljö och sortering av sopor. Hur sorterar du hemma och hur reser du oftast — med buss, cykel eller bil? Tycker du att det är lätt eller svårt att leva miljövänligt?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "speak-3-turn1",
+    "raw": "Hej! Jag försöker sortera allt hemma och åker buss till jobbet, även om det tar lite längre tid. Hur gör du i vardagen?",
+    "spoken": "Hej! Jag försöker sortera allt hemma och åker buss till jobbet, även om det tar lite längre tid. Hur gör du i vardagen?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-3-followup",
+    "raw": "Bra! Tycker du att det är lätt eller ibland svårt att leva miljövänligt i Sverige?",
+    "spoken": "Bra! Tycker du att det är lätt eller ibland svårt att leva miljövänligt i Sverige?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-4-prompt",
+    "raw": "Vad brukar du göra på din fritid för att må bra? Idag har mat och el blivit dyrare. Vilka smarta tips har du för att spara pengar i vardagen utan att må sämre?",
+    "spoken": "Vad brukar du göra på din fritid för att må bra? Idag har mat och el blivit dyrare. Vilka smarta tips har du för att spara pengar i vardagen utan att må sämre?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "speak-4-turn1",
+    "raw": "Hej! Allt har blivit dyrare nu, särskilt mat. Jag lagar mer mat hemma och promenerar istället för att gå på gym. Hur gör du?",
+    "spoken": "Hej! Allt har blivit dyrare nu, särskilt mat. Jag lagar mer mat hemma och promenerar istället för att gå på gym. Hur gör du?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "speak-4-followup",
+    "raw": "Smart! Hur hinner man ta hand om sin hälsa när man samtidigt studerar eller jobbar mycket?",
+    "spoken": "Smart! Hur hinner man ta hand om sin hälsa när man samtidigt studerar eller jobbar mycket?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "rp-vardcentral",
+    "raw": "Hej, Solbackens vårdcentral, vad kan jag hjälpa dig med?. Hej! Jag har haft feber och ont i halsen i tre dagar och vill boka en tid.. Okej, vad är ditt personnummer?",
+    "spoken": "Hej, Solbackens vårdcentral, vad kan jag hjälpa dig med?. Hej! Jag har haft feber och ont i halsen i tre dagar och vill boka en tid.. Okej, vad är ditt personnummer?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "rp-intervju",
+    "raw": "Välkommen! Kan du berätta lite kort om dig själv?. Tack! Jag bor i Sverige sedan fyra år och läser nu SFI D.. Vad bra! Varför vill du jobba hos oss?",
+    "spoken": "Välkommen! Kan du berätta lite kort om dig själv?. Tack! Jag bor i Sverige sedan fyra år och läser nu S F I D.. Vad bra! Varför vill du jobba hos oss?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "rp-vab",
+    "raw": "Hej, det är Nadia. Min son är sjuk idag så jag måste vabba.. Tack för att du hör av dig i tid. Krya på honom! Vet du hur det blir imorgon?",
+    "spoken": "Hej, det är Nadia. Min son är sjuk idag så jag måste vabba.. Tack för att du hör av dig i tid. Krya på honom! Vet du hur det blir imorgon?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "rp-kassa",
+    "raw": "Hej! Vill du ha påse eller kvitto?",
+    "spoken": "Hej! Vill du ha påse eller kvitto?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "me4",
+    "raw": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
+    "spoken": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
+    "voice": "sv-SE-SofieNeural"
+  }
+]
