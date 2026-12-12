@@ -14,6 +14,7 @@ workflows:
         XCODE_SCHEME: "App"
         BUNDLE_ID: "se.klarasfi.app"
         APP_STORE_APPLE_ID: 6846253376
+        VITE_REVENUECAT_IOS_KEY: "appl_IJXWfoEQNfSUfnQmjxTZSlYvELF"
       node: 22
       xcode: latest
       cocoapods: default
