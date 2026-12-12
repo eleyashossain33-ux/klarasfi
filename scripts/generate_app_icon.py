@@ -36,11 +36,11 @@ def create_icon():
 
     big_font, small_font = load_fonts(380, 110)
 
-    k_bbox = draw.textbbox((0, 0), "K", font=big_font)
+    k_bbox = draw.textbbox((0, 0), "L", font=big_font)
     kw = k_bbox[2] - k_bbox[0]
-    draw.text(((SIZE - kw) / 2 - k_bbox[0], 240 - k_bbox[1]), "K", fill=(246, 201, 69), font=big_font)
+    draw.text(((SIZE - kw) / 2 - k_bbox[0], 240 - k_bbox[1]), "L", fill=(246, 201, 69), font=big_font)
 
-    sub_text = "SFI D"
+    sub_text = "LÄTT SFI"
     s_bbox = draw.textbbox((0, 0), sub_text, font=small_font)
     sw = s_bbox[2] - s_bbox[0]
     draw.text(((SIZE - sw) / 2 - s_bbox[0], 665 - s_bbox[1]), sub_text, fill=(255, 255, 255), font=small_font)
@@ -70,12 +70,12 @@ def create_splash():
         draw.line([(0, y), (S, y)], fill=(r, g, b))
 
     title_font, sub_font = load_fonts(150, 64)
-    title = "KlaraSFI"
+    title = "LättSFI"
     tb = draw.textbbox((0, 0), title, font=title_font)
     tw = tb[2] - tb[0]
     draw.text(((S - tw) / 2 - tb[0], 1210 - tb[1]), title, fill=(246, 201, 69), font=title_font)
 
-    sub = "Zero to SFI D Pass"
+    sub = "Easy Swedish • Zero to SFI D"
     sb = draw.textbbox((0, 0), sub, font=sub_font)
     sw = sb[2] - sb[0]
     draw.text(((S - sw) / 2 - sb[0], 1410 - sb[1]), sub, fill=(255, 255, 255), font=sub_font)

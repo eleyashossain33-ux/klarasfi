@@ -1,4 +1,4 @@
-// Native Swedish (sv-SE) Speech Engine for KlaraSFI
+// Native Swedish (sv-SE) Speech Engine for LättSFI
 // 1. Primary: Plays pre-generated native Swedish MP3 audio clips (works on ALL devices/browsers with zero OS voice setup).
 // 2. Fallback for custom text: Strictly selects sv-SE browser voices (never falls back to English/non-Swedish accents).
 

@@ -126,31 +126,34 @@ try {
   // 2. Dashboard + Daily Challenge
   await cdp.snap('02-dashboard.png');
 
-  // 3. Learn -> Day 1 Basics
+  // 3. Svea Voice AI Coach
+  await cdp.eval(`
+    (() => {
+      const btn = [...document.querySelectorAll('button, div.card')].find(b => b.textContent.includes('Start Voice Chat'));
+      if (btn) btn.click();
+    })()
+  `);
+  await cdp.snap('03-day1-basics.png');
+
+  // Close Voice AI & open Learn -> Match & Build
+  await cdp.eval(`
+    (() => {
+      const closeBtn = document.querySelector('button[aria-label="Close Voice Coach"]');
+      if (closeBtn) closeBtn.click();
+    })()
+  `);
+  await sleep(250);
   await cdp.eval(`
     (() => {
       const btns = [...document.querySelectorAll('.mobile-nav-btn')];
       if (btns[1]) btns[1].click();
     })()
   `);
-  await cdp.snap('03-day1-basics.png');
-
-  // 4. Writing V2 Grader
+  await sleep(300);
   await cdp.eval(`
     (() => {
-      const btns = [...document.querySelectorAll('.mobile-nav-btn')];
-      if (btns[3]) btns[3].click();
-    })()
-  `);
-  await sleep(400);
-  await cdp.eval(`
-    (() => {
-      const ta = document.querySelector('textarea');
-      if (ta) {
-        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
-        setter.call(ta, 'Hej! Jag heter Nadia och bor i Uppsala.\\n\\nIdag jag studerar svenska på SFI eftersom jag vill klara kurs D.');
-        ta.dispatchEvent(new Event('input', { bubbles: true }));
-      }
+      const btn = [...document.querySelectorAll('.seg-btn')].find(b => b.textContent.includes('Match & Build'));
+      if (btn) btn.click();
     })()
   `);
   await cdp.snap('04-writing-v2.png');

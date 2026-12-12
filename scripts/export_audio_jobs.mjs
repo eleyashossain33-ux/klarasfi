@@ -13,6 +13,7 @@ import {
   SWEDEN_ROLEPLAYS,
   MOCK_EXAM_QUESTIONS,
 } from '../src/data/curriculum.js';
+import { VOICE_SCENARIOS } from '../src/data/voiceScenarios.js';
 
 function normalizeKey(rawText) {
   return rawText
@@ -77,6 +78,15 @@ for (const rp of SWEDEN_ROLEPLAYS) {
 }
 for (const mq of MOCK_EXAM_QUESTIONS) {
   if (mq.audioScript) add(mq.id, mq.audioScript);
+}
+for (const vc of VOICE_SCENARIOS) {
+  vc.turns.forEach((turn, idx) => {
+    add(`${vc.id}-t${idx + 1}-ai`, turn.aiPrompt, vc.voice);
+    add(`${vc.id}-t${idx + 1}-gradea`, turn.gradeAUpgrade, vc.voice);
+    turn.quickReplies.forEach((qr, qIdx) => {
+      add(`${vc.id}-t${idx + 1}-qr${qIdx + 1}`, qr.sv, 'sv-SE-SofieNeural');
+    });
+  });
 }
 
 const outPath = path.resolve('scripts/audio_jobs.json');

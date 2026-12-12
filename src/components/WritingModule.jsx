@@ -90,6 +90,7 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
   const [selectedId, setSelectedId] = useState(WRITING_TASKS[0].id);
   const [drafts, setDrafts] = useState({});
   const [showModel, setShowModel] = useState(false);
+  const [showWhyV2, setShowWhyV2] = useState(false);
 
   const task = WRITING_TASKS.find((w) => w.id === selectedId) || WRITING_TASKS[0];
   const currentDraft = drafts[task.id] || '';
@@ -188,6 +189,18 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
                     : `V2 Warning: Found "${analysis.v2Matches.join('", "')}" — put the VERB right after the first phrase (e.g., "Idag jobbar jag").`
                 }
               />
+              {!analysis.v2Clean && (
+                <div>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShowWhyV2((v) => !v)}>
+                    {showWhyV2 ? 'Hide V2 Rule' : 'Why? (See V2 Fix)'}
+                  </button>
+                  {showWhyV2 && (
+                    <div style={{ padding: '8px 10px', borderRadius: '10px', background: 'var(--amber-soft)', color: '#7a4405', fontSize: '13px', marginTop: '4px' }}>
+                      In Swedish main clauses, the verb MUST sit in slot #2. Wrong: <em>Idag jag jobbar</em>. Right: <strong>Idag jobbar jag</strong>.
+                    </div>
+                  )}
+                </div>
+              )}
               <CheckRow
                 ok={analysis.hasParagraphs}
                 label="Clear paragraphs (2+ paragraphs)"
@@ -218,12 +231,23 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="card">
             <div style={{ fontWeight: 700, fontSize: '13.5px', marginBottom: '8px', color: 'var(--text-muted)' }}>
-              Tap a Swedish sentence starter to insert:
+              Tap a starter or Grade-A connector to insert:
             </div>
             <div className="chip-row" style={{ marginBottom: '12px' }}>
               {task.starterChips.map((chip) => (
                 <button key={chip} type="button" className="starter-chip" onClick={() => insertChip(chip)}>
                   + {chip}
+                </button>
+              ))}
+              {['eftersom', 'därför', 'dessutom', 'å andra sidan'].map((conn) => (
+                <button
+                  key={conn}
+                  type="button"
+                  className="starter-chip"
+                  style={{ background: 'var(--green-soft)', borderColor: '#b7e2c9', color: '#0b4f31' }}
+                  onClick={() => insertChip(conn)}
+                >
+                  + Grade A: {conn}
                 </button>
               ))}
             </div>

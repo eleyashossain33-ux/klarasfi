@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>KlaraSFI</string>
+        <string>LättSFI</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -49,9 +49,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>KlaraSFI uses your microphone so you can record and practice Swedish pronunciation for the SFI speaking exam.</string>
+	<string>LättSFI uses your microphone so you can practice Swedish pronunciation and live voice conversations.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>KlaraSFI uses speech recognition so you can practice Swedish speaking dialogues.</string>
+	<string>LättSFI uses speech recognition so you can talk with the Swedish Voice Coach and practice SFI speaking dialogues.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

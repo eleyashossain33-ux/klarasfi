@@ -177,7 +177,7 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate, isPro 
             <div>
               <strong style={{ color: '#6b3f04' }}>Free Preview (5 of {MOCK_EXAM_QUESTIONS.length} questions)</strong>
               <div style={{ fontSize: '13.5px', color: '#7a4405' }}>
-                Unlock all 10 timed SFI D mock questions with KlaraSFI Pro.
+                Unlock all 10 timed SFI D mock questions with LättSFI Pro.
               </div>
             </div>
           </div>

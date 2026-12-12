@@ -841,9 +841,12 @@ textarea {
 }
 
 @media (max-width: 560px) {
-  .grid-4,
   .lang-grid {
     grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .card,
@@ -881,4 +884,211 @@ textarea {
     grid-column: 1 / -1;
     order: -1;
   }
+}
+
+/* Futuristic Voice AI Coach & Interactive Games */
+.mini-voice-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b3b60 0%, #196eb0 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 4px rgba(25, 110, 176, 0.14);
+}
+
+.voice-modal-card {
+  max-width: 580px;
+}
+
+.voice-stage {
+  background: linear-gradient(145deg, #092c48 0%, #145384 100%);
+  border-radius: 20px;
+  padding: 20px 16px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.voice-orb {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle, rgba(246, 201, 69, 0.35) 0%, rgba(255, 255, 255, 0.08) 70%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voice-orb.idle {
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.09);
+}
+
+.voice-orb.speaking {
+  animation: orbPulse 1.3s ease-in-out infinite;
+}
+
+.voice-orb.listening {
+  background: radial-gradient(circle, rgba(17, 170, 102, 0.5) 0%, rgba(17, 122, 75, 0.18) 70%);
+  animation: orbListen 1s ease-in-out infinite;
+}
+
+.voice-orb-core {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1b6eb2 0%, #0b3b60 100%);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.voice-orb.listening .voice-orb-core {
+  background: linear-gradient(135deg, #15975c 0%, #0d683f 100%);
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(246, 201, 69, 0.24), 0 0 0 14px rgba(246, 201, 69, 0.08);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(246, 201, 69, 0.36), 0 0 0 22px rgba(246, 201, 69, 0.12);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orbListen {
+  0%, 100% {
+    box-shadow: 0 0 0 8px rgba(46, 213, 134, 0.28), 0 0 0 16px rgba(46, 213, 134, 0.1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(46, 213, 134, 0.42), 0 0 0 24px rgba(46, 213, 134, 0.14);
+    transform: scale(1.06);
+  }
+}
+
+.voice-state-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffe399;
+  margin-bottom: 6px;
+}
+
+.voice-ai-bubble {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.match-tile {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: #fcfbf8;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.match-tile.selected {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+  box-shadow: 0 0 0 2px rgba(11, 59, 96, 0.14);
+}
+
+.match-tile.matched {
+  border-color: #9ed9ba;
+  background: var(--green-soft);
+  color: #0b4f31;
+  opacity: 0.72;
+  cursor: default;
+}
+
+.gender-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.gender-en {
+  background: #e2effc;
+  color: #0b4a82;
+}
+
+.gender-ett {
+  background: #fdf0d5;
+  color: #8f4f05;
+}
+
+.gender-verb {
+  background: #e7f6ee;
+  color: #0d5b38;
+}
+
+.sentence-tray {
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px dashed #b9cde0;
+  background: #f6fafe;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.word-chip {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.word-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.word-chip.active.v2-slot {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.srs-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
 }

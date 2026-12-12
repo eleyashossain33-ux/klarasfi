@@ -16,14 +16,14 @@ export default function LegalPlansModule({ isPro = false, onOpenPaywall, onProCh
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-      {/* KlaraSFI Pro Subscription Card (Apple In-App Purchase) */}
+      {/* LättSFI Pro Subscription Card (Apple In-App Purchase) */}
       <div className="card" style={{ borderColor: isPro ? '#b7e2c9' : '#f1cf95', background: isPro ? '#f6fbf8' : '#fffdf8' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
               <Crown size={21} color={isPro ? 'var(--green)' : 'var(--amber)'} />
               <h2 style={{ margin: 0, fontSize: '20px', color: 'var(--navy)' }}>
-                {isPro ? 'KlaraSFI Pro — Active ✓' : 'KlaraSFI Pro Subscription'}
+                {isPro ? 'LättSFI Pro — Active ✓' : 'LättSFI Pro Subscription'}
               </h2>
             </div>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
@@ -62,7 +62,7 @@ export default function LegalPlansModule({ isPro = false, onOpenPaywall, onProCh
           </h2>
         </div>
         <p style={{ margin: '0 0 14px', fontSize: '14.5px', color: 'var(--text)' }}>
-          KlaraSFI is an independent Swedish learning app built specifically around public SFI syllabus themes so learners can study safely and effectively:
+          LättSFI is an independent Swedish learning app built specifically around public SFI syllabus themes so learners can study safely and effectively:
         </p>
 
         <div className="grid-3">
@@ -80,7 +80,7 @@ export default function LegalPlansModule({ isPro = false, onOpenPaywall, onProCh
               <CheckCircle2 size={17} color="var(--green)" /> Independent Study Tool
             </div>
             <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
-              KlaraSFI is not affiliated with, endorsed by, or connected to Skolverket, Migrationsverket, or any municipality.
+              LättSFI is not affiliated with, endorsed by, or connected to Skolverket, Migrationsverket, or any municipality.
             </p>
           </div>
 

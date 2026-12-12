@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Mic, Square, MessageCircle, CheckCircle2, Play, Users, RotateCcw, Lock } from 'lucide-react';
+import { Mic, Square, MessageCircle, CheckCircle2, Play, Users, RotateCcw, Lock, Sparkles, Lightbulb } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { SPEAKING_TASKS } from '../data/curriculum';
@@ -7,7 +7,15 @@ import { t } from '../data/languages';
 import { speakSwedish } from '../utils/speech';
 import AudioButton from './AudioButton';
 
-export default function SpeakingModule({ langCode, onAwardXp, completedIds, markCompleted, isPro = false, onOpenPaywall }) {
+export default function SpeakingModule({
+  langCode,
+  onAwardXp,
+  completedIds,
+  markCompleted,
+  isPro = false,
+  onOpenPaywall,
+  onOpenVoiceCoach,
+}) {
   const [selectedId, setSelectedId] = useState(SPEAKING_TASKS[0].id);
   const [recording, setRecording] = useState(false);
   const [audioUrls, setAudioUrls] = useState({});
@@ -17,6 +25,7 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
   const [chosenReply, setChosenReply] = useState('');
   const [speechText, setSpeechText] = useState('');
   const [listeningLive, setListeningLive] = useState(false);
+  const [showWhyTip, setShowWhyTip] = useState(false);
 
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
@@ -140,7 +149,7 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
         }
         const perms = await SpeechRecognition.requestPermissions();
         if (perms.speechRecognition !== 'granted') {
-          setMicError('Please allow Microphone & Speech Recognition in iPhone Settings -> KlaraSFI.');
+          setMicError('Please allow Microphone & Speech Recognition in iPhone Settings -> LättSFI.');
           return;
         }
 
@@ -217,6 +226,27 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {/* Futuristic Voice AI Coach Banner */}
+      <div className="card" style={{ borderColor: '#bfd4e6', background: 'linear-gradient(135deg, #0b3b60 0%, #145485 100%)', color: '#ffffff' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <span className="hero-badge" style={{ marginBottom: '6px' }}>
+              <Sparkles size={13} /> New • Interactive AI Voice Partner
+            </span>
+            <h2 style={{ margin: '0 0 4px', fontSize: '19px', color: '#ffffff' }}>
+              Talk Live with Svea Voice AI
+            </h2>
+            <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(255,255,255,0.86)' }}>
+              Multi-turn Swedish conversations (Café, Doctor, Interview, SFI D) with instant Grade-A tips.
+            </p>
+          </div>
+          <button type="button" className="btn btn-gold" onClick={() => onOpenVoiceCoach?.()}>
+            <Mic size={16} />
+            <span>Open Voice Coach</span>
+          </button>
+        </div>
+      </div>
+
       <div className="card" style={{ padding: '16px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -349,6 +379,31 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
                   “{task.partnerFollowUp}”
                 </div>
                 <AudioButton text={task.partnerFollowUp} langCode={langCode} compact />
+              </div>
+
+              <div style={{ padding: '12px 14px', borderRadius: '14px', background: '#fffdf7', border: '1px solid #f1cf95' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '12px', fontWeight: 800, color: '#8f5306' }}>
+                    SFI D GRADE A TIP:
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setShowWhyTip((v) => !v)}
+                  >
+                    <Lightbulb size={14} /> Why?
+                  </button>
+                </div>
+                <div style={{ fontSize: '14px', fontWeight: 600, marginTop: '4px' }} dir="ltr">
+                  {/(eftersom|därför|å ena sidan)/i.test(chosenReply)
+                    ? 'Great linking words! Add a closing question ("Vad tycker du?") to earn full discussion points.'
+                    : `Try expanding with a reason: "${task.partnerReplies[1] || task.starters[0]}"`}
+                </div>
+                {showWhyTip && (
+                  <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid #f3dfb8', fontSize: '13px', color: '#7a4405' }}>
+                    In the SFI D speaking test, examiners look for 2 things: (1) explaining why with <em>eftersom / därför</em>, and (2) interacting with your partner!
+                  </div>
+                )}
               </div>
             </>
           )}

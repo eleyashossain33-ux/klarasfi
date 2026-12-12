@@ -62,7 +62,7 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
       onProChanged(unlocked);
       setStatusMsg(
         unlocked
-          ? 'Your KlaraSFI Pro subscription has been restored!'
+          ? 'Your LättSFI Pro subscription has been restored!'
           : 'No active Pro subscription found for this account.'
       );
       if (unlocked) setTimeout(onClose, 900);
@@ -74,7 +74,7 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="KlaraSFI Pro Subscription">
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="LättSFI Pro Subscription">
       <div className="modal-card" style={{ maxWidth: '580px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -82,7 +82,7 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
               <Crown size={20} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '20px', color: 'var(--navy)' }}>KlaraSFI Pro — SFI D Pass</h2>
+              <h2 style={{ margin: 0, fontSize: '20px', color: 'var(--navy)' }}>LättSFI Pro — SFI D Pass</h2>
               <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
                 {nativeReady
                   ? 'Apple In-App Purchase'
@@ -100,7 +100,7 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
         {/* Pro Benefits */}
         <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--navy-soft)', marginBottom: '14px' }}>
           <div style={{ fontWeight: 800, color: 'var(--navy)', marginBottom: '8px', fontSize: '14.5px' }}>
-            Everything included in KlaraSFI Pro:
+            Everything included in LättSFI Pro:
           </div>
           <div style={{ display: 'grid', gap: '6px', fontSize: '13.5px' }}>
             {[
@@ -164,11 +164,11 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
           {!isPro ? (
             <button type="button" className="btn btn-primary" disabled={busy} onClick={handleSubscribe}>
               <Crown size={17} />
-              <span>{busy ? 'Processing...' : nativeReady ? 'Subscribe via Apple ID' : 'Start KlaraSFI Pro (Preview)'}</span>
+              <span>{busy ? 'Processing...' : nativeReady ? 'Subscribe via Apple ID' : 'Start LättSFI Pro (Preview)'}</span>
             </button>
           ) : (
             <div style={{ padding: '12px', borderRadius: '12px', background: 'var(--green-soft)', color: '#0b4f31', fontWeight: 700, textAlign: 'center' }}>
-              ✓ KlaraSFI Pro is Active
+              ✓ LättSFI Pro is Active
             </div>
           )}
 

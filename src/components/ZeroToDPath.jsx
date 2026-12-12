@@ -13,11 +13,15 @@ import {
   MessageSquare,
   Lightbulb,
   Lock,
+  Puzzle,
+  RotateCcw,
 } from 'lucide-react';
 import { TRACKS, VOCAB_CARDS, GRAMMAR_DRILLS, SWEDEN_ROLEPLAYS } from '../data/curriculum';
 import { t, tVocab, getLangMeta } from '../data/languages';
 import AudioButton from './AudioButton';
 import Day1Playground from './Day1Playground';
+import MatchAndBuildGame from './MatchAndBuildGame';
+import { getWordArticleTag } from '../data/voiceScenarios';
 
 export default function ZeroToDPath({
   langCode,
@@ -28,11 +32,14 @@ export default function ZeroToDPath({
   onAwardXp,
   completedIds,
   markCompleted,
+  srsLevels = {},
+  onRateWord,
   isPro = false,
   onOpenPaywall,
 }) {
-  const [subMode, setSubMode] = useState(activeStage === 1 ? 'day1' : 'words'); // 'day1' | 'words' | 'grammar' | 'roleplay'
+  const [subMode, setSubMode] = useState(activeStage === 1 ? 'day1' : 'words'); // 'day1' | 'words' | 'games' | 'grammar' | 'roleplay'
   const [cardView, setCardView] = useState('focus'); // 'focus' | 'list'
+  const [wordFilter, setWordFilter] = useState('all'); // 'all' | 'due'
   const [wordIndex, setWordIndex] = useState(0);
   const [drillIndex, setDrillIndex] = useState(0);
   const [drillAnswers, setDrillAnswers] = useState({});
@@ -41,7 +48,9 @@ export default function ZeroToDPath({
   const [roleplayAnswers, setRoleplayAnswers] = useState({});
 
   const langMeta = getLangMeta(langCode);
-  const stageWords = VOCAB_CARDS.filter((w) => w.stage === activeStage);
+  const allStageWords = VOCAB_CARDS.filter((w) => w.stage === activeStage);
+  const dueStageWords = allStageWords.filter((w) => (srsLevels[w.id] || 'new') !== 'mastered');
+  const stageWords = wordFilter === 'due' && dueStageWords.length > 0 ? dueStageWords : allStageWords;
   const activeTrack = TRACKS.find((tr) => tr.stage === activeStage) || TRACKS[0];
 
   const safeWordIndex = Math.min(wordIndex, Math.max(0, stageWords.length - 1));
@@ -57,14 +66,17 @@ export default function ZeroToDPath({
     setWordIndex(0);
   };
 
-  const handleMarkWord = (word) => {
+  const handleMarkWord = (word, rating = 'mastered') => {
     const key = `vocab-${word.id}`;
-    if (!completedIds.includes(key)) {
+    onRateWord?.(word.id, rating);
+    if (rating !== 'hard' && !completedIds.includes(key)) {
       markCompleted(key);
       onAwardXp(5);
     }
     if (safeWordIndex < stageWords.length - 1) {
       setWordIndex(safeWordIndex + 1);
+    } else if (stageWords.length > 0) {
+      setWordIndex(0);
     }
   };
 
@@ -123,7 +135,15 @@ export default function ZeroToDPath({
               onClick={() => setSubMode('words')}
             >
               <Volume2 size={15} />
-              <span>Words ({stageWords.length})</span>
+              <span>Words ({allStageWords.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${subMode === 'games' ? 'active' : ''}`}
+              onClick={() => setSubMode('games')}
+            >
+              <Puzzle size={15} />
+              <span>Match & Build</span>
             </button>
             <button
               type="button"
@@ -164,13 +184,36 @@ export default function ZeroToDPath({
         />
       )}
 
+      {/* MATCH & BUILD GAMES */}
+      {subMode === 'games' && (
+        <MatchAndBuildGame
+          langCode={langCode}
+          activeStage={activeStage}
+          onAwardXp={onAwardXp}
+          completedIds={completedIds}
+          markCompleted={markCompleted}
+        />
+      )}
+
       {/* WORDS MODE */}
       {subMode === 'words' && currentWord && (
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
-            <span className="tag">
-              Stage {activeStage} • {safeWordIndex + 1} / {stageWords.length}
-            </span>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <span className="tag">
+                Stage {activeStage} • {safeWordIndex + 1} / {stageWords.length}
+              </span>
+              <button
+                type="button"
+                className={`btn btn-sm ${wordFilter === 'due' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => {
+                  setWordFilter((f) => (f === 'all' ? 'due' : 'all'));
+                  setWordIndex(0);
+                }}
+              >
+                {wordFilter === 'due' ? `Due Review (${dueStageWords.length})` : `Due Today: ${dueStageWords.length}`}
+              </button>
+            </div>
 
             <div className="segmented">
               <button
@@ -202,6 +245,21 @@ export default function ZeroToDPath({
                 />
               </div>
 
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
+                {getWordArticleTag(currentWord.swedish) && (
+                  <span className={`gender-badge gender-${getWordArticleTag(currentWord.swedish)}`}>
+                    {getWordArticleTag(currentWord.swedish)}-word
+                  </span>
+                )}
+                <span className="tag" style={{ fontSize: '11.5px' }}>
+                  {srsLevels[currentWord.id] === 'mastered'
+                    ? 'Mastered ✓'
+                    : srsLevels[currentWord.id] === 'hard'
+                      ? 'Review Again'
+                      : 'Learning'}
+                </span>
+              </div>
+
               <div className="flashcard-word">{currentWord.swedish}</div>
               <div className="flashcard-phonetic">/{currentWord.phonetic}/</div>
 
@@ -220,11 +278,38 @@ export default function ZeroToDPath({
                 <span>{currentWord.example}</span>
               </div>
 
-              {/* Thumb-friendly Bottom Controls */}
+              {/* Smart Spaced Review Actions */}
+              <div className="srs-row">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => handleMarkWord(currentWord, 'hard')}
+                >
+                  <RotateCcw size={14} />
+                  <span>Hard (Again)</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => handleMarkWord(currentWord, 'good')}
+                >
+                  <span>Good (+5 XP)</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => handleMarkWord(currentWord, 'mastered')}
+                >
+                  <CheckCircle2 size={14} />
+                  <span>Mastered ✓</span>
+                </button>
+              </div>
+
+              {/* Prev / Next Navigation */}
               <div className="flashcard-actions">
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-ghost btn-sm"
                   disabled={safeWordIndex === 0}
                   onClick={() => setWordIndex((i) => Math.max(0, i - 1))}
                 >
@@ -234,20 +319,7 @@ export default function ZeroToDPath({
 
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  onClick={() => handleMarkWord(currentWord)}
-                >
-                  <CheckCircle2 size={16} />
-                  <span>
-                    {completedIds.includes(`vocab-${currentWord.id}`)
-                      ? t(langCode, 'learned')
-                      : t(langCode, 'iKnowThis')}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-ghost btn-sm"
                   disabled={safeWordIndex >= stageWords.length - 1}
                   onClick={() => setWordIndex((i) => Math.min(stageWords.length - 1, i + 1))}
                 >

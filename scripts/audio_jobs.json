@@ -694,5 +694,425 @@
     "raw": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
     "spoken": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
     "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t1-ai",
+    "raw": "Hej och välkommen! Vad får det lov att vara idag?",
+    "spoken": "Hej och välkommen! Vad får det lov att vara idag?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t1-gradea",
+    "raw": "Hej! Jag skulle vilja ha en kopp kaffe med mjölk och en kanelbulle, tack så mycket.",
+    "spoken": "Hej! Jag skulle vilja ha en kopp kaffe med mjölk och en kanelbulle, tack så mycket.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t1-qr1",
+    "raw": "Hej! Jag skulle vilja ha en kaffe och en kanelbulle, tack.",
+    "spoken": "Hej! Jag skulle vilja ha en kaffe och en kanelbulle, tack.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t1-qr2",
+    "raw": "Hej! Vad har ni för goda smörgåsar idag? Jag tar gärna en bryggkaffe också.",
+    "spoken": "Hej! Vad har ni för goda smörgåsar idag? Jag tar gärna en bryggkaffe också.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t2-ai",
+    "raw": "Självklart! Vill du sitta här eller ta med? Och vill du ha kvitto?",
+    "spoken": "Självklart! Vill du sitta här eller ta med? Och vill du ha kvitto?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t2-gradea",
+    "raw": "Jag sitter här vid fönstret, tack! Ja, jag tar gärna kvitto om det går bra.",
+    "spoken": "Jag sitter här vid fönstret, tack! Ja, jag tar gärna kvitto om det går bra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t2-qr1",
+    "raw": "Jag sitter gärna här, och inget kvitto behövs, tack!",
+    "spoken": "Jag sitter gärna här, och inget kvitto behövs, tack!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t2-qr2",
+    "raw": "Jag tar med mig, tack! Ja tack, gärna kvitto.",
+    "spoken": "Jag tar med mig, tack! Ja tack, gärna kvitto.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t3-ai",
+    "raw": "Toppen, här kommer din beställning! Trevlig dag på dig!",
+    "spoken": "Toppen, här kommer din beställning! Trevlig dag på dig!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t3-gradea",
+    "raw": "Tack så mycket! Detsamma, ha en riktigt fin dag!",
+    "spoken": "Tack så mycket! Detsamma, ha en riktigt fin dag!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t3-qr1",
+    "raw": "Tack så mycket, trevlig dag till dig också!",
+    "spoken": "Tack så mycket, trevlig dag till dig också!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-cafe-t3-qr2",
+    "raw": "Tack, detsamma! Ha en fin dag!",
+    "spoken": "Tack, detsamma! Ha en fin dag!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t1-ai",
+    "raw": "Hej, Solbackens vårdcentral. Vad kan jag hjälpa dig med idag?",
+    "spoken": "Hej, Solbackens vårdcentral. Vad kan jag hjälpa dig med idag?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t1-gradea",
+    "raw": "Hej! Jag har haft feber och ont i halsen i tre dagar, därför skulle jag vilja boka en tid hos läkare.",
+    "spoken": "Hej! Jag har haft feber och ont i halsen i tre dagar, därför skulle jag vilja boka en tid hos läkare.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t1-qr1",
+    "raw": "Hej! Jag har haft feber och ont i halsen i tre dagar och vill boka en tid.",
+    "spoken": "Hej! Jag har haft feber och ont i halsen i tre dagar och vill boka en tid.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t1-qr2",
+    "raw": "Hej! Jag mår inte bra eftersom jag har hög feber sedan i måndags. Har ni någon ledig läkartid?",
+    "spoken": "Hej! Jag mår inte bra eftersom jag har hög feber sedan i måndags. Har ni någon ledig läkartid?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t2-ai",
+    "raw": "Det låter jobbigt. Vi har en tid imorgon klockan tio. Passar den tiden dig?",
+    "spoken": "Det låter jobbigt. Vi har en tid imorgon klockan tio. Passar den tiden dig?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t2-gradea",
+    "raw": "Ja, klockan tio imorgon passar perfekt. Behöver jag ta med mig legitimation?",
+    "spoken": "Ja, klockan tio imorgon passar perfekt. Behöver jag ta med mig legitimation?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t2-qr1",
+    "raw": "Ja, imorgon klockan tio passar jättebra. Tack!",
+    "spoken": "Ja, imorgon klockan tio passar jättebra. Tack!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t2-qr2",
+    "raw": "Tyvärr jobbar jag då. Har ni en tid på eftermiddagen istället?",
+    "spoken": "Tyvärr jobbar jag då. Har ni en tid på eftermiddagen istället?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t3-ai",
+    "raw": "Ja, ta med giltig legitimation. Välkommen imorgon och krya på dig!",
+    "spoken": "Ja, ta med giltig legitimation. Välkommen imorgon och krya på dig!",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t3-gradea",
+    "raw": "Tack snälla för hjälpen! Jag kommer i god tid imorgon. Hej då!",
+    "spoken": "Tack snälla för hjälpen! Jag kommer i god tid imorgon. Hej då!",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-clinic-t3-qr1",
+    "raw": "Tack så mycket! Vi ses imorgon, hej då!",
+    "spoken": "Tack så mycket! Vi ses imorgon, hej då!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-clinic-t3-qr2",
+    "raw": "Stort tack för hjälpen! Vi ses klockan tio imorgon.",
+    "spoken": "Stort tack för hjälpen! Vi ses klockan tio imorgon.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t1-ai",
+    "raw": "Välkommen hit! Kan du berätta kort om dig själv och vad du har gjort tidigare?",
+    "spoken": "Välkommen hit! Kan du berätta kort om dig själv och vad du har gjort tidigare?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t1-gradea",
+    "raw": "Tack! Tidigare arbetade jag i fem år med logistik, och dessutom läser jag nu SFI D för att utveckla min svenska.",
+    "spoken": "Tack! Tidigare arbetade jag i fem år med logistik, och dessutom läser jag nu S F I D för att utveckla min svenska.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t1-qr1",
+    "raw": "Tack! Jag bor i Sverige och läser SFI D. Tidigare arbetade jag med service.",
+    "spoken": "Tack! Jag bor i Sverige och läser S F I D. Tidigare arbetade jag med service.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t1-qr2",
+    "raw": "Tack så mycket! I mitt hemland arbetade jag i fem år, och nu studerar jag svenska intensivt på SFI D.",
+    "spoken": "Tack så mycket! I mitt hemland arbetade jag i fem år, och nu studerar jag svenska intensivt på S F I D.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t2-ai",
+    "raw": "Vad bra! Varför vill du jobba hos oss, och vad är dina starka sidor?",
+    "spoken": "Vad bra! Varför vill du jobba hos oss, och vad är dina starka sidor?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t2-gradea",
+    "raw": "Jag vill gärna jobba hos er eftersom jag tar stort ansvar, är alltid i tid och samarbetar bra med kollegor.",
+    "spoken": "Jag vill gärna jobba hos er eftersom jag tar stort ansvar, är alltid i tid och samarbetar bra med kollegor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t2-qr1",
+    "raw": "Jag vill jobba här eftersom jag är punktlig och gillar att samarbeta.",
+    "spoken": "Jag vill jobba här eftersom jag är punktlig och gillar att samarbeta.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t2-qr2",
+    "raw": "Jag söker jobbet eftersom jag är noggrann, lär mig snabbt och tycker om att hjälpa kunder.",
+    "spoken": "Jag söker jobbet eftersom jag är noggrann, lär mig snabbt och tycker om att hjälpa kunder.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t3-ai",
+    "raw": "Det låter riktigt bra! Har du någon fråga till oss om arbetstider eller praktik?",
+    "spoken": "Det låter riktigt bra! Har du någon fråga till oss om arbetstider eller praktik?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t3-gradea",
+    "raw": "Ja tack! Hur ser introduktionen ut för nya medarbetare, och vilka arbetstider gäller?",
+    "spoken": "Ja tack! Hur ser introduktionen ut för nya medarbetare, och vilka arbetstider gäller?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t3-qr1",
+    "raw": "Ja, hur ser en vanlig arbetsdag ut här hos er?",
+    "spoken": "Ja, hur ser en vanlig arbetsdag ut här hos er?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-interview-t3-qr2",
+    "raw": "Tack! När planerar ni att nästa person ska börja, och får man introduktion första veckan?",
+    "spoken": "Tack! När planerar ni att nästa person ska börja, och får man introduktion första veckan?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t1-ai",
+    "raw": "Hej! Idag ska vi diskutera: Vad är viktigast för att trivas och lära sig svenska i Sverige?",
+    "spoken": "Hej! Idag ska vi diskutera: Vad är viktigast för att trivas och lära sig svenska i Sverige?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t1-gradea",
+    "raw": "Jag anser att man måste våga prata mycket i vardagen, eftersom språket blir lättare när man använder det på jobbet.",
+    "spoken": "Jag anser att man måste våga prata mycket i vardagen, eftersom språket blir lättare när man använder det på jobbet.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t1-qr1",
+    "raw": "Jag tycker att våga prata svenska varje dag är viktigast.",
+    "spoken": "Jag tycker att våga prata svenska varje dag är viktigast.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t1-qr2",
+    "raw": "Å ena sidan är skolan viktig, å andra sidan lär man sig snabbast när man pratar med kollegor.",
+    "spoken": "Å ena sidan är skolan viktig, å andra sidan lär man sig snabbast när man pratar med kollegor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t2-ai",
+    "raw": "Jag håller med! Men många är blyga och rädda för att säga fel. Hur kan man hjälpa dem?",
+    "spoken": "Jag håller med! Men många är blyga och rädda för att säga fel. Hur kan man hjälpa dem?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t2-gradea",
+    "raw": "Det är viktigt att komma ihåg att alla gör fel i början; därför borde fler våga gå på språkcafé eller träna med grannar.",
+    "spoken": "Det är viktigt att komma ihåg att alla gör fel i början; därför borde fler våga gå på språkcafé eller träna med grannar.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t2-qr1",
+    "raw": "Man kan gå på språkcafé och öva tillsammans med andra i lugn och ro.",
+    "spoken": "Man kan gå på språkcafé och öva tillsammans med andra i lugn och ro.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t2-qr2",
+    "raw": "Det är helt normalt att göra fel i början; därför bör svenskar ha tålamod och prata tydligt.",
+    "spoken": "Det är helt normalt att göra fel i början; därför bör svenskar ha tålamod och prata tydligt.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t3-ai",
+    "raw": "Mycket bra poäng! Vad tycker du själv hjälper dig mest just nu? Och vad tycker du om vår idé?",
+    "spoken": "Mycket bra poäng! Vad tycker du själv hjälper dig mest just nu? Och vad tycker du om vår idé?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t3-gradea",
+    "raw": "För mig gör femton minuters daglig träning störst skillnad, eftersom man då inte glömmer orden. Vad tycker du?",
+    "spoken": "För mig gör femton minuters daglig träning störst skillnad, eftersom man då inte glömmer orden. Vad tycker du?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t3-qr1",
+    "raw": "För mig hjälper det mest att lyssna och prata femton minuter varje dag.",
+    "spoken": "För mig hjälper det mest att lyssna och prata femton minuter varje dag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-sfi-exam-t3-qr2",
+    "raw": "Jag håller helt med dig! Att öva lite varje dag gör stor skillnad. Håller du med om det?",
+    "spoken": "Jag håller helt med dig! Att öva lite varje dag gör stor skillnad. Håller du med om det?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-housing-t1-ai",
+    "raw": "Hej, Nordhem Fastighetsservice. Du har anmält ett fel i lägenheten — vad har hänt?",
+    "spoken": "Hej, Nordhem Fastighetsservice. Du har anmält ett fel i lägenheten — vad har hänt?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t1-gradea",
+    "raw": "Hej! Sedan igår fungerar inte elementet i sovrummet, så det är väldigt kallt i lägenheten.",
+    "spoken": "Hej! Sedan igår fungerar inte elementet i sovrummet, så det är väldigt kallt i lägenheten.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t1-qr1",
+    "raw": "Hej! Elementet i vardagsrummet är helt kallt och det är bara sexton grader inne.",
+    "spoken": "Hej! Elementet i vardagsrummet är helt kallt och det är bara sexton grader inne.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-housing-t1-qr2",
+    "raw": "Hej! Kranen i köket droppar hela tiden, så vi behöver hjälp av en fastighetsskötare.",
+    "spoken": "Hej! Kranen i köket droppar hela tiden, så vi behöver hjälp av en fastighetsskötare.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-housing-t2-ai",
+    "raw": "Vi förstår! Kan vår fastighetsskötare komma imorgon mellan klockan nio och tolv? Är du hemma då?",
+    "spoken": "Vi förstår! Kan vår fastighetsskötare komma imorgon mellan klockan nio och tolv? Är du hemma då?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t2-gradea",
+    "raw": "Tyvärr är jag på jobbet då, men jag godkänner att ni använder huvudnyckel mellan nio och tolv.",
+    "spoken": "Tyvärr är jag på jobbet då, men jag godkänner att ni använder huvudnyckel mellan nio och tolv.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t2-qr1",
+    "raw": "Ja, jag är hemma mellan nio och tolv imorgon. Välkommen!",
+    "spoken": "Ja, jag är hemma mellan nio och tolv imorgon. Välkommen!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-housing-t2-qr2",
+    "raw": "Jag jobbar då, men ni får gärna använda huvudnyckel om det går bra.",
+    "spoken": "Jag jobbar då, men ni får gärna använda huvudnyckel om det går bra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-housing-t3-ai",
+    "raw": "Perfekt, vi noterar det och kommer imorgon förmiddag. Ha en bra dag!",
+    "spoken": "Perfekt, vi noterar det och kommer imorgon förmiddag. Ha en bra dag!",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t3-gradea",
+    "raw": "Stort tack för den snabba hjälpen! Vi hörs om något behövs. Hej då!",
+    "spoken": "Stort tack för den snabba hjälpen! Vi hörs om något behövs. Hej då!",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "vc-housing-t3-qr1",
+    "raw": "Tack för snabb hjälp! Ha en bra dag!",
+    "spoken": "Tack för snabb hjälp! Ha en bra dag!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t1-ai",
+    "raw": "Hej! Välkommen till Apoteket. Hur kan jag hjälpa dig idag?",
+    "spoken": "Hej! Välkommen till Apoteket. Hur kan jag hjälpa dig idag?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t1-gradea",
+    "raw": "Hej! Jag har haft torrhosta i flera dagar — kan du rekommendera något receptfritt?",
+    "spoken": "Hej! Jag har haft torrhosta i flera dagar — kan du rekommendera något receptfritt?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t1-qr1",
+    "raw": "Hej! Jag har mycket hosta och behöver något receptfritt som hjälper.",
+    "spoken": "Hej! Jag har mycket hosta och behöver något receptfritt som hjälper.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t1-qr2",
+    "raw": "Hej! Jag ska hämta ut medicin på recept. Här är mitt ID-kort.",
+    "spoken": "Hej! Jag ska hämta ut medicin på recept. Här är mitt ID-kort.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t2-ai",
+    "raw": "Absolut! Är medicinen till dig själv, och tar du några andra läkemedel just nu?",
+    "spoken": "Absolut! Är medicinen till dig själv, och tar du några andra läkemedel just nu?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t2-gradea",
+    "raw": "Den är till mig själv, och jag tar inga andra läkemedel eller har några allergier.",
+    "spoken": "Den är till mig själv, och jag tar inga andra läkemedel eller har några allergier.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t2-qr1",
+    "raw": "Ja, den är till mig själv och jag tar inga andra mediciner.",
+    "spoken": "Ja, den är till mig själv och jag tar inga andra mediciner.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t2-qr2",
+    "raw": "Nej, den är till min son som är fem år gammal.",
+    "spoken": "Nej, den är till min son som är fem år gammal.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t3-ai",
+    "raw": "Då rekommenderar jag den här. Ta en tablett vid behov, högst tre gånger om dagen. Krya på dig!",
+    "spoken": "Då rekommenderar jag den här. Ta en tablett vid behov, högst tre gånger om dagen. Krya på dig!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t3-gradea",
+    "raw": "Tack för tydliga råd! Jag betalar gärna med kort.",
+    "spoken": "Tack för tydliga råd! Jag betalar gärna med kort.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vc-pharmacy-t3-qr1",
+    "raw": "Tack så mycket för rådet! Det ska jag komma ihåg.",
+    "spoken": "Tack så mycket för rådet! Det ska jag komma ihåg.",
+    "voice": "sv-SE-SofieNeural"
   }
 ]

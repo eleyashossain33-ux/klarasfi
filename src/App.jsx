@@ -10,13 +10,12 @@ import {
   ShieldCheck,
   Flame,
   Globe,
-  Clock,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
   Crown,
   Zap,
-  Trophy,
+  Sparkles,
 } from 'lucide-react';
 import { getLangMeta, t } from './data/languages';
 import { VOCAB_CARDS } from './data/curriculum';
@@ -25,6 +24,7 @@ import PlacementModal from './components/PlacementModal';
 import LanguageWelcomeModal from './components/LanguageWelcomeModal';
 import SubscriptionModal from './components/SubscriptionModal';
 import DailyChallengeModal from './components/DailyChallengeModal';
+import VoiceCoachModal from './components/VoiceCoachModal';
 import ZeroToDPath from './components/ZeroToDPath';
 import ReadingModule from './components/ReadingModule';
 import ListeningModule from './components/ListeningModule';
@@ -34,7 +34,8 @@ import MockExamModule from './components/MockExamModule';
 import LegalPlansModule from './components/LegalPlansModule';
 import AudioButton from './components/AudioButton';
 
-const STORAGE_KEY = 'klarasfi_progress_v1';
+const STORAGE_KEY = 'lattsfi_progress_v1';
+const LEGACY_STORAGE_KEY = 'klarasfi_progress_v1';
 const DAILY_GOAL_XP = 30;
 
 function getTodayStr() {
@@ -50,7 +51,7 @@ function getYesterdayStr() {
 export default function App() {
   const [savedState] = useState(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
@@ -72,8 +73,10 @@ export default function App() {
   const [lastStudyDate, setLastStudyDate] = useState(savedState.lastStudyDate || '');
   const [proTrialUntil, setProTrialUntil] = useState(savedState.proTrialUntil || 0);
   const [completedIds, setCompletedIds] = useState(savedState.completedIds || []);
+  const [srsLevels, setSrsLevels] = useState(savedState.srsLevels || {});
   const [placementOpen, setPlacementOpen] = useState(false);
   const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false);
+  const [voiceCoachOpen, setVoiceCoachOpen] = useState(false);
   const [isPro, setIsPro] = useState(false);
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [xpToast, setXpToast] = useState('');
@@ -103,12 +106,13 @@ export default function App() {
           lastStudyDate,
           proTrialUntil,
           completedIds,
+          srsLevels,
         })
       );
     } catch {
       // Ignore storage quota errors
     }
-  }, [langCode, langChosen, langMeta.dir, activeStage, xp, dailyXp, streak, lastStudyDate, proTrialUntil, completedIds]);
+  }, [langCode, langChosen, langMeta.dir, activeStage, xp, dailyXp, streak, lastStudyDate, proTrialUntil, completedIds, srsLevels]);
 
   const onAwardXp = (amount) => {
     const nextXp = xp + amount;
@@ -145,6 +149,11 @@ export default function App() {
     setCompletedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
 
+  const handleRateWord = (wordId, level) => {
+    setSrsLevels((prev) => ({ ...prev, [wordId]: level }));
+  };
+
+  const dueWordsCount = VOCAB_CARDS.filter((w) => (srsLevels[w.id] || 'new') !== 'mastered').length;
   const totalLearnableItems = VOCAB_CARDS.length + 5 + 9 + 6 + 2 + 4;
   const readinessPct = Math.min(100, Math.round((completedIds.length / totalLearnableItems) * 100));
 
@@ -170,9 +179,9 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand" onClick={() => setActiveTab('home')}>
-            <div className="brand-mark">K</div>
+            <div className="brand-mark">L</div>
             <div>
-              <div className="brand-name">KlaraSFI</div>
+              <div className="brand-name">LättSFI</div>
               <div className="brand-sub">{t(langCode, 'brandSub')}</div>
             </div>
           </div>
@@ -301,8 +310,8 @@ export default function App() {
         )}
 
         {activeTab === 'home' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-            {/* Hero */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            {/* 1. Calm 1-Focus Nordic Hero */}
             <section className="hero-card">
               <div>
                 <div className="hero-badge">
@@ -317,7 +326,7 @@ export default function App() {
                     className="btn btn-gold"
                     onClick={() => setActiveTab('path')}
                   >
-                    <span>{t(langCode, 'startTrack')}</span>
+                    <span>Continue Stage {activeStage}</span>
                     <ArrowRight size={16} />
                   </button>
                   <button
@@ -332,16 +341,21 @@ export default function App() {
               </div>
 
               <div className="hero-side">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontWeight: 700, fontSize: '14px' }}>{t(langCode, 'readiness')}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '13.5px' }}>{t(langCode, 'readiness')}</span>
                   <span style={{ fontWeight: 800, color: '#ffe399' }}>{readinessPct}%</span>
                 </div>
-                <div className="progress-track" style={{ marginBottom: '12px' }}>
+                <div className="progress-track" style={{ marginBottom: '10px' }}>
                   <div className="progress-fill" style={{ width: `${Math.max(6, readinessPct)}%` }} />
                 </div>
-                <div style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.9)', marginBottom: '10px' }}>
-                  {langMeta.flag} {langMeta.nativeName} • Stage {activeStage}
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'rgba(255,255,255,0.9)', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
+                  <span>{langMeta.flag} Stage {activeStage} • {leagueName}</span>
+                  <span style={{ fontWeight: 800, color: '#ffe399' }}>
+                    {Math.min(DAILY_GOAL_XP, dailyXp)}/{DAILY_GOAL_XP} Daily XP
+                  </span>
                 </div>
+
                 <div dir="ltr" style={{ background: 'rgba(255,255,255,0.12)', padding: '10px 12px', borderRadius: '10px', fontSize: '13.5px', marginBottom: '10px' }}>
                   <strong>“Hej! Jag heter Nadia och jag lär mig svenska.”</strong>
                 </div>
@@ -349,114 +363,94 @@ export default function App() {
               </div>
             </section>
 
-            {/* Daily Habit & 60s Challenge Strip */}
-            <section className="card" style={{ borderColor: '#f1cf95', background: 'linear-gradient(135deg, #fffdf7 0%, #fdf6e6 100%)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-                <div style={{ flex: '1 1 280px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                    <span className="tag tag-amber">
-                      <Flame size={13} /> {streak} Day Streak
-                    </span>
+            {/* 2. Two Interactive Power Modes: Voice AI + Quick Practice */}
+            <div className="grid-2">
+              <div
+                className="card"
+                onClick={() => setVoiceCoachOpen(true)}
+                style={{ cursor: 'pointer', borderColor: '#bfd4e6', background: 'linear-gradient(135deg, #f6fbff 0%, #eaf3fb 100%)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <span className="tag">
-                      <Trophy size={13} /> {leagueName}
+                      <Sparkles size={13} /> New • Live Voice AI
+                    </span>
+                    <div className="mini-voice-dot" aria-hidden="true">
+                      <Mic size={16} color="#ffffff" />
+                    </div>
+                  </div>
+                  <h2 style={{ margin: '0 0 4px', fontSize: '18px', color: 'var(--navy)' }}>
+                    Talk with Svea Voice Coach
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
+                    Real Swedish dialogues (Café, Doctor, Interview, SFI D) with instant Grade-A tips.
+                  </p>
+                </div>
+                <div>
+                  <span className="btn btn-primary btn-sm">
+                    <Mic size={14} /> Start Voice Chat
+                  </span>
+                </div>
+              </div>
+
+              <div
+                className="card"
+                style={{ borderColor: '#f1cf95', background: 'linear-gradient(135deg, #fffdf7 0%, #fdf6e6 100%)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                    <span className="tag tag-amber">
+                      <Flame size={13} /> {streak}d Streak
+                    </span>
+                    <span className="tag tag-green">
+                      {dueWordsCount} Words Due
                     </span>
                     {!isPro && !proTrialActive && (
-                      <span className="tag tag-green">
-                        {Math.max(0, 150 - xp)} XP to 24h Free Pro
+                      <span className="tag">
+                        {Math.max(0, 150 - xp)} XP to Free Pro
                       </span>
                     )}
                   </div>
-                  <div style={{ fontWeight: 800, fontSize: '16px', color: 'var(--navy)', marginBottom: '6px' }}>
-                    Today’s Goal: {Math.min(DAILY_GOAL_XP, dailyXp)} / {DAILY_GOAL_XP} XP
-                  </div>
-                  <div className="progress-track progress-track-light">
-                    <div
-                      className="progress-fill progress-fill-green"
-                      style={{ width: `${Math.min(100, Math.round((dailyXp / DAILY_GOAL_XP) * 100))}%` }}
-                    />
-                  </div>
+                  <h2 style={{ margin: '0 0 4px', fontSize: '18px', color: 'var(--navy)' }}>
+                    60s Daily Challenge & Word Games
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
+                    Keep your streak alive or play 45s Word Match & V2 Sentence Builder.
+                  </p>
                 </div>
-
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => setDailyChallengeOpen(true)}
-                >
-                  <Zap size={16} />
-                  <span>Play 60s Daily Challenge (+30 XP)</span>
-                </button>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-gold btn-sm"
+                    onClick={() => setDailyChallengeOpen(true)}
+                  >
+                    <Zap size={14} /> 60s Quiz (+30 XP)
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setActiveTab('path')}
+                  >
+                    <BookOpen size={14} /> Learn & Games
+                  </button>
+                </div>
               </div>
-            </section>
-
-            {/* Reassurance Banner for Placed-in-D Learners */}
-            <div className="banner-info">
-              <span>{t(langCode, 'placedInDBanner')}</span>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => {
-                  setActiveStage(1);
-                  setActiveTab('path');
-                }}
-              >
-                {t(langCode, 'startTrack')}
-              </button>
             </div>
 
-            {/* Today's 15-Minute Plan */}
-            <section className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Clock size={20} color="var(--navy)" />
-                  <h2 style={{ margin: 0, fontSize: '19px' }}>{t(langCode, 'dailyPlanTitle')}</h2>
-                </div>
-                <span className="tag tag-green">15 min / day</span>
-              </div>
-
-              <div className="grid-3">
-                <div
-                  className="card"
-                  onClick={() => setActiveTab('path')}
-                  style={{ cursor: 'pointer', background: '#fcfbf8', padding: '16px' }}
-                >
-                  <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--navy)', marginBottom: '4px' }}>1 • 5 MIN</div>
-                  <h3 style={{ margin: '0 0 4px', fontSize: '15.5px' }}>{t(langCode, 'stepWords')}</h3>
-                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-                    {langMeta.flag} {langMeta.nativeName}
-                  </p>
-                </div>
-
-                <div
-                  className="card"
-                  onClick={() => setActiveTab('path')}
-                  style={{ cursor: 'pointer', background: '#fcfbf8', padding: '16px' }}
-                >
-                  <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--amber)', marginBottom: '4px' }}>2 • 4 MIN</div>
-                  <h3 style={{ margin: '0 0 4px', fontSize: '15.5px' }}>{t(langCode, 'stepGrammar')}</h3>
-                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-                    {t(langCode, 'v2Title')}
-                  </p>
-                </div>
-
-                <div
-                  className="card"
-                  onClick={() => setActiveTab('read')}
-                  style={{ cursor: 'pointer', background: '#fcfbf8', padding: '16px' }}
-                >
-                  <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--green)', marginBottom: '4px' }}>3 • 6 MIN</div>
-                  <h3 style={{ margin: '0 0 4px', fontSize: '15.5px' }}>{t(langCode, 'stepPractice')}</h3>
-                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-                    {t(langCode, 'navRead')} / {t(langCode, 'navListen')}
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* All 4 Exam Parts */}
+            {/* 3. Clean 4-Skill Exam Grid (2x2 on Phone) + Mock Exam */}
             <section>
-              <h2 style={{ margin: '0 0 12px', fontSize: '19px', color: 'var(--navy)' }}>
-                {t(langCode, 'examSkillsTitle')}
-              </h2>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
+                <h2 style={{ margin: 0, fontSize: '18px', color: 'var(--navy)' }}>
+                  {t(langCode, 'examSkillsTitle')}
+                </h2>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => setActiveTab('mock')}
+                >
+                  <Award size={15} /> {t(langCode, 'navMock')} →
+                </button>
+              </div>
               <div className="grid-4">
                 <SkillTile
                   icon={FileText}
@@ -476,14 +470,14 @@ export default function App() {
                   icon={PenLine}
                   title={t(langCode, 'navWrite')}
                   desc={t(langCode, 'writeDesc')}
-                  tag="C/A Model"
+                  tag="V2 Grader"
                   onClick={() => setActiveTab('write')}
                 />
                 <SkillTile
                   icon={Mic}
                   title={t(langCode, 'navSpeak')}
                   desc={t(langCode, 'speakDesc')}
-                  tag="Mic Check"
+                  tag="Live sv-SE"
                   onClick={() => setActiveTab('speak')}
                 />
               </div>
@@ -501,6 +495,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            srsLevels={srsLevels}
+            onRateWord={handleRateWord}
             isPro={hasProAccess}
             onOpenPaywall={() => setPaywallOpen(true)}
           />
@@ -547,6 +543,7 @@ export default function App() {
             markCompleted={markCompleted}
             isPro={hasProAccess}
             onOpenPaywall={() => setPaywallOpen(true)}
+            onOpenVoiceCoach={() => setVoiceCoachOpen(true)}
           />
         )}
 
@@ -662,6 +659,19 @@ export default function App() {
         onClose={() => setDailyChallengeOpen(false)}
         langCode={langCode}
         onCompleteChallenge={(pts) => onAwardXp(pts)}
+      />
+
+      <VoiceCoachModal
+        isOpen={voiceCoachOpen}
+        onClose={() => setVoiceCoachOpen(false)}
+        isPro={hasProAccess}
+        onOpenPaywall={() => {
+          setVoiceCoachOpen(false);
+          setPaywallOpen(true);
+        }}
+        onAwardXp={onAwardXp}
+        completedIds={completedIds}
+        markCompleted={markCompleted}
       />
 
       <SubscriptionModal
