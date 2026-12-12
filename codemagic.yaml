@@ -6,33 +6,38 @@ workflows:
     integrations:
       app_store_connect: Codemagic API Key
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: se.klarasfi.app
+      groups:
+        - ios_signing
       vars:
         XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "se.klarasfi.app"
         APP_STORE_APPLE_ID: 6846253376
         VITE_REVENUECAT_IOS_KEY: "appl_IJXWfoEQNfSUfnQmjxTZSlYvELF"
-      node: 22
+      node: 24
       xcode: latest
-      cocoapods: default
     scripts:
-      - name: Install npm dependencies
-        script: npm ci
-      - name: Build KlaraSFI web bundle
-        script: npm run build
-      - name: Sync Capacitor iOS project
-        script: npx cap sync ios
-      - name: Set up code signing settings on Xcode project
-        script: xcode-project use-profiles
+      - name: Initialize keychain and create/fetch App Store signing files
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
+          keychain add-certificates
+      - name: Install npm dependencies, build, and sync Capacitor iOS
+        script: |
+          npm ci
+          npm run build
+          npx cap sync ios
       - name: Increment build number
         script: |
           cd ios/App
           LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
           agvtool new-version -all $(($LATEST_BUILD + 1))
-      - name: Build iOS IPA
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Build iOS IPA for App Store Connect
         script: |
           xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
