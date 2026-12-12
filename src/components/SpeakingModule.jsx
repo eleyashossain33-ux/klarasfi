@@ -1,24 +1,44 @@
-import React, { useState, useRef } from 'react';
-import { Mic, Square, MessageCircle, CheckCircle2, Play, Users, RotateCcw } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Mic, Square, MessageCircle, CheckCircle2, Play, Users, RotateCcw, Lock } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { SPEAKING_TASKS } from '../data/curriculum';
 import { t } from '../data/languages';
 import { speakSwedish } from '../utils/speech';
 import AudioButton from './AudioButton';
 
-export default function SpeakingModule({ langCode, onAwardXp, completedIds, markCompleted }) {
+export default function SpeakingModule({ langCode, onAwardXp, completedIds, markCompleted, isPro = false, onOpenPaywall }) {
   const [selectedId, setSelectedId] = useState(SPEAKING_TASKS[0].id);
   const [recording, setRecording] = useState(false);
   const [audioUrls, setAudioUrls] = useState({});
   const [micError, setMicError] = useState('');
   const [rubricChecks, setRubricChecks] = useState({});
-  const [partnerStep, setPartnerStep] = useState(0); // 0 = intro, 1 = user replied, 2 = partner follow-up
+  const [partnerStep, setPartnerStep] = useState(0); // 0 = intro, 2 = partner follow-up
   const [chosenReply, setChosenReply] = useState('');
   const [speechText, setSpeechText] = useState('');
+  const [listeningLive, setListeningLive] = useState(false);
 
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
+  const liveTranscriptRef = useRef('');
+  const webRecRef = useRef(null);
 
   const task = SPEAKING_TASKS.find((s) => s.id === selectedId) || SPEAKING_TASKS[0];
+
+  useEffect(() => {
+    return () => {
+      if (Capacitor.isNativePlatform()) {
+        SpeechRecognition.removeAllListeners().catch(() => {});
+      }
+      if (webRecRef.current) {
+        try {
+          webRecRef.current.stop();
+        } catch {
+          // ignore
+        }
+      }
+    };
+  }, []);
 
   const startRecording = async () => {
     setMicError('');
@@ -66,27 +86,113 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
     }
   };
 
-  const startSwedishRecognition = () => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      setMicError('Live Swedish speech-to-text requires Chrome/Edge. Use the voice recorder or tap a reply below!');
+  const finishLiveSpeech = (transcript) => {
+    setListeningLive(false);
+    const cleaned = (transcript || '').trim();
+    if (cleaned) {
+      setSpeechText(cleaned);
+      setChosenReply(cleaned);
+      setPartnerStep(2);
+      speakSwedish(task.partnerFollowUp);
+    } else {
+      setMicError('No Swedish words detected. Speak clearly near the mic or tap a reply card below!');
+    }
+  };
+
+  const stopSwedishRecognition = async () => {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await SpeechRecognition.stop();
+        await SpeechRecognition.removeAllListeners();
+      } catch {
+        // ignore stop errors
+      }
+      finishLiveSpeech(liveTranscriptRef.current);
       return;
     }
+
+    if (webRecRef.current) {
+      try {
+        webRecRef.current.stop();
+      } catch {
+        // ignore
+      }
+      setListeningLive(false);
+    }
+  };
+
+  const startSwedishRecognition = async () => {
+    if (listeningLive) {
+      await stopSwedishRecognition();
+      return;
+    }
+
     setMicError('');
+    liveTranscriptRef.current = '';
+
+    // 1. Native iOS / Android path using Apple SFSpeechRecognizer (sv-SE)
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const { available } = await SpeechRecognition.available();
+        if (!available) {
+          setMicError('Speech recognition is not available on this device. Use the voice recorder or tap a reply below!');
+          return;
+        }
+        const perms = await SpeechRecognition.requestPermissions();
+        if (perms.speechRecognition !== 'granted') {
+          setMicError('Please allow Microphone & Speech Recognition in iPhone Settings -> KlaraSFI.');
+          return;
+        }
+
+        await SpeechRecognition.removeAllListeners();
+        await SpeechRecognition.addListener('partialResults', (data) => {
+          const text = data?.matches?.[0] || '';
+          if (text) {
+            liveTranscriptRef.current = text;
+            setSpeechText(text);
+          }
+        });
+
+        setListeningLive(true);
+        const result = await SpeechRecognition.start({
+          language: 'sv-SE',
+          maxResults: 3,
+          partialResults: true,
+          popup: false,
+        });
+
+        if (result?.matches?.[0]) {
+          liveTranscriptRef.current = result.matches[0];
+        }
+      } catch (err) {
+        setListeningLive(false);
+        setMicError(err?.message || 'Could not start Swedish speech recognition. Try tapping a reply card below!');
+      }
+      return;
+    }
+
+    // 2. Desktop Web Speech API fallback (Chrome / Edge)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setMicError('Live Swedish speech-to-text requires the iOS app, Chrome, or Edge. Tap a reply card or use Record!');
+      return;
+    }
     const rec = new SpeechRec();
     rec.lang = 'sv-SE';
     rec.interimResults = false;
+    webRecRef.current = rec;
+    setListeningLive(true);
+
     rec.onresult = (e) => {
       const transcript = e.results?.[0]?.[0]?.transcript || '';
-      setSpeechText(transcript);
-      if (transcript) {
-        setChosenReply(transcript);
-        setPartnerStep(2);
-        speakSwedish(task.partnerFollowUp);
-      }
+      finishLiveSpeech(transcript);
     };
     rec.onerror = () => {
+      setListeningLive(false);
       setMicError('Could not hear Swedish speech. Try tapping one of the Swedish reply cards below!');
+    };
+    rec.onend = () => {
+      setListeningLive(false);
     };
     rec.start();
   };
@@ -121,23 +227,32 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {SPEAKING_TASKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-              onClick={() => {
-                if (recording) stopRecording();
-                setSelectedId(item.id);
-                setMicError('');
-                setPartnerStep(0);
-                setChosenReply('');
-                setSpeechText('');
-              }}
-            >
-              <span>{item.theme}</span>
-            </button>
-          ))}
+          {SPEAKING_TASKS.map((item, idx) => {
+            const locked = idx > 1 && !isPro;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenPaywall?.();
+                    return;
+                  }
+                  if (recording) stopRecording();
+                  if (listeningLive) stopSwedishRecognition();
+                  setSelectedId(item.id);
+                  setMicError('');
+                  setPartnerStep(0);
+                  setChosenReply('');
+                  setSpeechText('');
+                }}
+              >
+                {locked && <Lock size={13} />}
+                <span>{item.theme}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -154,9 +269,11 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
             type="button"
             className="btn btn-ghost btn-sm"
             onClick={() => {
+              if (listeningLive) stopSwedishRecognition();
               setPartnerStep(0);
               setChosenReply('');
               setSpeechText('');
+              setMicError('');
             }}
           >
             <RotateCcw size={14} /> Restart Dialogue
@@ -194,12 +311,24 @@ export default function SpeakingModule({ langCode, onAwardXp, completedIds, mark
                   </button>
                 ))}
               </div>
-              <div style={{ marginTop: '10px' }}>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={startSwedishRecognition}>
-                  <Mic size={15} />
-                  <span>Speak Swedish Live (sv-SE)</span>
+              <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${listeningLive ? 'btn-danger' : 'btn-primary'}`}
+                  onClick={startSwedishRecognition}
+                >
+                  {listeningLive ? <Square size={14} /> : <Mic size={15} />}
+                  <span>{listeningLive ? 'Stop & Send Swedish' : 'Speak Swedish Live (sv-SE)'}</span>
                 </button>
+                {listeningLive && speechText && (
+                  <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--navy)' }} dir="ltr">
+                    “{speechText}”
+                  </span>
+                )}
               </div>
+              {micError && (
+                <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--amber)' }}>{micError}</p>
+              )}
             </div>
           )}
 

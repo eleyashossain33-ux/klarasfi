@@ -11,8 +11,10 @@
     "ios:copy": "npm run build && npx cap copy ios"
   },
   "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
+    "@revenuecat/purchases-capacitor": "^15.2.0",
     "lucide-react": "^1.90.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
