@@ -13,6 +13,7 @@ workflows:
         XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "se.klarasfi.app"
+        APP_STORE_APPLE_ID: 6846253376
       node: 22
       xcode: latest
       cocoapods: default
