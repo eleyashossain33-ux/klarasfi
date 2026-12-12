@@ -851,6 +851,27 @@ textarea {
     padding: 16px;
   }
 
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .lang-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+
+  .xp-pill {
+    min-height: 34px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
   .flashcard-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -1,10 +1,58 @@
 import React from 'react';
-import { ShieldCheck, Scale, Globe, CheckCircle2, HelpCircle, Lock } from 'lucide-react';
+import { ShieldCheck, Scale, Globe, CheckCircle2, HelpCircle, Lock, Crown, RotateCcw } from 'lucide-react';
 import { LANGUAGES } from '../data/languages';
+import { isNativeIos, restorePurchases, resetPreviewPro } from '../utils/purchases';
 
-export default function LegalPlansModule() {
+export default function LegalPlansModule({ isPro = false, onOpenPaywall, onProChanged }) {
+  const handleRestore = async () => {
+    const unlocked = await restorePurchases();
+    onProChanged?.(unlocked);
+  };
+
+  const handleResetPreview = () => {
+    resetPreviewPro();
+    onProChanged?.(false);
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      {/* KlaraSFI Pro Subscription Card (Apple In-App Purchase) */}
+      <div className="card" style={{ borderColor: isPro ? '#b7e2c9' : '#f1cf95', background: isPro ? '#f6fbf8' : '#fffdf8' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <Crown size={21} color={isPro ? 'var(--green)' : 'var(--amber)'} />
+              <h2 style={{ margin: 0, fontSize: '20px', color: 'var(--navy)' }}>
+                {isPro ? 'KlaraSFI Pro — Active ✓' : 'KlaraSFI Pro Subscription'}
+              </h2>
+            </div>
+            <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
+              {isPro
+                ? 'All SFI B/C/D tracks, reading passages, listening exams, writing tasks, speaking dialogues, and mock tests are unlocked.'
+                : 'Start free with Day 1 Basics and sample exams. Subscribe via Apple In-App Purchase (79 SEK/month or 399 SEK/year) to unlock all SFI D prep.'}
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {!isPro && (
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => onOpenPaywall?.()}>
+                <Crown size={15} />
+                <span>Upgrade to Pro</span>
+              </button>
+            )}
+            <button type="button" className="btn btn-secondary btn-sm" onClick={handleRestore}>
+              <RotateCcw size={14} />
+              <span>Restore Purchases</span>
+            </button>
+            {isPro && !isNativeIos() && (
+              <button type="button" className="btn btn-ghost btn-sm" onClick={handleResetPreview}>
+                Reset Preview
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* Original Content & Legal Compliance */}
       <div className="card" style={{ borderColor: '#b7e2c9', background: '#f8fcfa' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
@@ -67,20 +115,23 @@ export default function LegalPlansModule() {
         </div>
       </div>
 
-      {/* App Version, Privacy Policy & Support */}
+      {/* App Version, Privacy Policy, Terms & Support */}
       <div className="card">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
           <HelpCircle size={19} color="var(--navy)" />
           <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--navy)' }}>
-            App Information, Privacy & Support (v1.0.0)
+            App Information, Terms & Support (v1.0.0)
           </h3>
         </div>
         <p style={{ margin: '0 0 14px', fontSize: '14px', color: 'var(--text-muted)' }}>
-          All Day 1 Basics, 100 Swedish audio recordings, Reading, Listening, Writing V2 Grader, Speaking Partner Simulator, and Mock Exam are included completely free in v1.0.0 with no ads or tracking.
+          Subscriptions are billed through your Apple ID via Apple In-App Purchase and renew automatically unless canceled at least 24 hours before renewal.
         </p>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <a href="./privacy.html" target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ textDecoration: 'none' }}>
-            View Privacy Policy
+            Privacy Policy
+          </a>
+          <a href="./terms.html" target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ textDecoration: 'none' }}>
+            Terms of Use (EULA)
           </a>
           <a href="./support.html" target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" style={{ textDecoration: 'none' }}>
             Help & Support

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Headphones, Eye, EyeOff, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Headphones, Eye, EyeOff, CheckCircle2, ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import { LISTENING_TASKS } from '../data/curriculum';
 import { t } from '../data/languages';
 import AudioButton from './AudioButton';
 import SwedishVoicePicker from './SwedishVoicePicker';
 
-export default function ListeningModule({ langCode, onAwardXp, completedIds, markCompleted }) {
+export default function ListeningModule({ langCode, onAwardXp, completedIds, markCompleted, isPro = false, onOpenPaywall }) {
   const [selectedId, setSelectedId] = useState(LISTENING_TASKS[0].id);
   const [showTranscript, setShowTranscript] = useState(false);
   const [qIndex, setQIndex] = useState(0);
@@ -40,20 +40,28 @@ export default function ListeningModule({ langCode, onAwardXp, completedIds, mar
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {LISTENING_TASKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-              onClick={() => {
-                setSelectedId(item.id);
-                setShowTranscript(false);
-                setQIndex(0);
-              }}
-            >
-              <span>{item.level}: {item.topic}</span>
-            </button>
-          ))}
+          {LISTENING_TASKS.map((item, idx) => {
+            const locked = idx > 2 && !isPro;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenPaywall?.();
+                    return;
+                  }
+                  setSelectedId(item.id);
+                  setShowTranscript(false);
+                  setQIndex(0);
+                }}
+              >
+                {locked && <Lock size={13} />}
+                <span>{item.level}: {item.topic}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

@@ -14,11 +14,17 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
+  Crown,
+  Zap,
+  Trophy,
 } from 'lucide-react';
 import { getLangMeta, t } from './data/languages';
 import { VOCAB_CARDS } from './data/curriculum';
+import { getProStatus } from './utils/purchases';
 import PlacementModal from './components/PlacementModal';
 import LanguageWelcomeModal from './components/LanguageWelcomeModal';
+import SubscriptionModal from './components/SubscriptionModal';
+import DailyChallengeModal from './components/DailyChallengeModal';
 import ZeroToDPath from './components/ZeroToDPath';
 import ReadingModule from './components/ReadingModule';
 import ListeningModule from './components/ListeningModule';
@@ -29,6 +35,17 @@ import LegalPlansModule from './components/LegalPlansModule';
 import AudioButton from './components/AudioButton';
 
 const STORAGE_KEY = 'klarasfi_progress_v1';
+const DAILY_GOAL_XP = 30;
+
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getYesterdayStr() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
 
 export default function App() {
   const [savedState] = useState(() => {
@@ -40,6 +57,7 @@ export default function App() {
     }
   });
 
+  const todayStr = getTodayStr();
   const [langCode, setLangCode] = useState(savedState.langCode || 'en');
   const [langChosen, setLangChosen] = useState(Boolean(savedState.langChosen));
   const [langModalOpen, setLangModalOpen] = useState(!savedState.langChosen);
@@ -47,10 +65,27 @@ export default function App() {
   const [activeStage, setActiveStage] = useState(savedState.activeStage || 1);
   const [showNative, setShowNative] = useState(true);
   const [xp, setXp] = useState(savedState.xp || 0);
+  const [dailyXp, setDailyXp] = useState(
+    savedState.lastStudyDate === todayStr ? savedState.dailyXp || 0 : 0
+  );
+  const [streak, setStreak] = useState(savedState.streak || 0);
+  const [lastStudyDate, setLastStudyDate] = useState(savedState.lastStudyDate || '');
+  const [proTrialUntil, setProTrialUntil] = useState(savedState.proTrialUntil || 0);
   const [completedIds, setCompletedIds] = useState(savedState.completedIds || []);
   const [placementOpen, setPlacementOpen] = useState(false);
+  const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false);
+  const [isPro, setIsPro] = useState(false);
+  const [paywallOpen, setPaywallOpen] = useState(false);
+  const [xpToast, setXpToast] = useState('');
+  const [mountNow, setMountNow] = useState(() => Date.now());
 
   const langMeta = getLangMeta(langCode);
+  const proTrialActive = proTrialUntil > mountNow;
+  const hasProAccess = isPro || proTrialActive;
+
+  useEffect(() => {
+    getProStatus().then((pro) => setIsPro(pro));
+  }, []);
 
   useEffect(() => {
     document.documentElement.dir = langMeta.dir;
@@ -58,14 +93,53 @@ export default function App() {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ langCode, langChosen, activeStage, xp, completedIds })
+        JSON.stringify({
+          langCode,
+          langChosen,
+          activeStage,
+          xp,
+          dailyXp,
+          streak,
+          lastStudyDate,
+          proTrialUntil,
+          completedIds,
+        })
       );
     } catch {
       // Ignore storage quota errors
     }
-  }, [langCode, langChosen, langMeta.dir, activeStage, xp, completedIds]);
+  }, [langCode, langChosen, langMeta.dir, activeStage, xp, dailyXp, streak, lastStudyDate, proTrialUntil, completedIds]);
 
-  const onAwardXp = (amount) => setXp((prev) => prev + amount);
+  const onAwardXp = (amount) => {
+    const nextXp = xp + amount;
+    const today = getTodayStr();
+    const yesterday = getYesterdayStr();
+    const nextDailyXp = (lastStudyDate === today ? dailyXp : 0) + amount;
+
+    setXp(nextXp);
+    setDailyXp(nextDailyXp);
+
+    if (lastStudyDate !== today) {
+      setStreak((s) => (lastStudyDate === yesterday ? s + 1 : 1));
+      setLastStudyDate(today);
+    }
+
+    let toastMsg = `+${amount} XP!`;
+    if (nextDailyXp >= DAILY_GOAL_XP && dailyXp < DAILY_GOAL_XP) {
+      toastMsg = `+${amount} XP • Daily Goal Complete! 🔥`;
+    }
+    if (!isPro && !proTrialActive && nextXp >= 150) {
+      const now = Date.now();
+      setMountNow(now);
+      setProTrialUntil(now + 24 * 60 * 60 * 1000);
+      toastMsg = '🎉 150 XP Milestone! 24h Free Pro Unlocked!';
+    }
+    setXpToast(toastMsg);
+    setTimeout(() => setXpToast(''), 3200);
+  };
+
+  const leagueName =
+    xp >= 300 ? 'SFI D Gold' : xp >= 150 ? 'Silver League' : xp >= 50 ? 'Bronze League' : 'Starter';
 
   const markCompleted = (id) => {
     setCompletedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -115,10 +189,19 @@ export default function App() {
               <ChevronDown size={14} />
             </button>
 
-            <div className="xp-pill" title="Study XP">
+            <div className="xp-pill" title="Daily streak & XP">
               <Flame size={15} />
-              <span>{xp} XP</span>
+              <span>{streak > 0 ? `${streak}d • ` : ''}{xp} XP</span>
             </div>
+
+            <button
+              type="button"
+              className={`btn btn-sm ${hasProAccess ? 'btn-secondary' : 'btn-gold'}`}
+              onClick={() => setPaywallOpen(true)}
+            >
+              <Crown size={14} />
+              <span>{isPro ? 'Pro ✓' : proTrialActive ? 'Trial ✓' : 'Pro'}</span>
+            </button>
 
             <button
               type="button"
@@ -266,6 +349,45 @@ export default function App() {
               </div>
             </section>
 
+            {/* Daily Habit & 60s Challenge Strip */}
+            <section className="card" style={{ borderColor: '#f1cf95', background: 'linear-gradient(135deg, #fffdf7 0%, #fdf6e6 100%)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                <div style={{ flex: '1 1 280px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                    <span className="tag tag-amber">
+                      <Flame size={13} /> {streak} Day Streak
+                    </span>
+                    <span className="tag">
+                      <Trophy size={13} /> {leagueName}
+                    </span>
+                    {!isPro && !proTrialActive && (
+                      <span className="tag tag-green">
+                        {Math.max(0, 150 - xp)} XP to 24h Free Pro
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontWeight: 800, fontSize: '16px', color: 'var(--navy)', marginBottom: '6px' }}>
+                    Today’s Goal: {Math.min(DAILY_GOAL_XP, dailyXp)} / {DAILY_GOAL_XP} XP
+                  </div>
+                  <div className="progress-track progress-track-light">
+                    <div
+                      className="progress-fill progress-fill-green"
+                      style={{ width: `${Math.min(100, Math.round((dailyXp / DAILY_GOAL_XP) * 100))}%` }}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setDailyChallengeOpen(true)}
+                >
+                  <Zap size={16} />
+                  <span>Play 60s Daily Challenge (+30 XP)</span>
+                </button>
+              </div>
+            </section>
+
             {/* Reassurance Banner for Placed-in-D Learners */}
             <div className="banner-info">
               <span>{t(langCode, 'placedInDBanner')}</span>
@@ -379,6 +501,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
@@ -388,6 +512,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
@@ -397,6 +523,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
@@ -406,6 +534,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
@@ -415,6 +545,8 @@ export default function App() {
             onAwardXp={onAwardXp}
             completedIds={completedIds}
             markCompleted={markCompleted}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
@@ -423,10 +555,18 @@ export default function App() {
             langCode={langCode}
             onAwardXp={onAwardXp}
             onNavigate={setActiveTab}
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
           />
         )}
 
-        {activeTab === 'plans' && <LegalPlansModule />}
+        {activeTab === 'plans' && (
+          <LegalPlansModule
+            isPro={hasProAccess}
+            onOpenPaywall={() => setPaywallOpen(true)}
+            onProChanged={setIsPro}
+          />
+        )}
       </main>
 
       <footer className="footer">
@@ -508,10 +648,51 @@ export default function App() {
         onClose={() => setPlacementOpen(false)}
         langCode={langCode}
         onRecommendTrack={(stage) => {
+          if (stage > 2 && !hasProAccess) {
+            setPaywallOpen(true);
+            return;
+          }
           setActiveStage(stage);
           setActiveTab('path');
         }}
       />
+
+      <DailyChallengeModal
+        isOpen={dailyChallengeOpen}
+        onClose={() => setDailyChallengeOpen(false)}
+        langCode={langCode}
+        onCompleteChallenge={(pts) => onAwardXp(pts)}
+      />
+
+      <SubscriptionModal
+        isOpen={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+        isPro={isPro}
+        onProChanged={setIsPro}
+      />
+
+      {xpToast && (
+        <div
+          role="status"
+          style={{
+            position: 'fixed',
+            top: '72px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 70,
+            background: '#0b3b60',
+            color: '#ffe399',
+            padding: '10px 18px',
+            borderRadius: '999px',
+            fontWeight: 800,
+            fontSize: '14px',
+            boxShadow: '0 10px 25px rgba(11, 59, 96, 0.28)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {xpToast}
+        </div>
+      )}
     </div>
   );
 }

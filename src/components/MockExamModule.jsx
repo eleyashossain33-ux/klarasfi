@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Clock, RotateCcw, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Award, Clock, RotateCcw, CheckCircle2, AlertTriangle, Lock } from 'lucide-react';
 import { MOCK_EXAM_QUESTIONS } from '../data/curriculum';
 import AudioButton from './AudioButton';
 
-export default function MockExamModule({ langCode, onAwardXp, onNavigate }) {
+export default function MockExamModule({ langCode, onAwardXp, onNavigate, isPro = false, onOpenPaywall }) {
   const [started, setStarted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(600); // 10 min mini mock
   const [answers, setAnswers] = useState({});
@@ -26,11 +26,13 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate }) {
   const mins = Math.floor(secondsLeft / 60);
   const secs = String(secondsLeft % 60).padStart(2, '0');
 
-  const score = MOCK_EXAM_QUESTIONS.reduce(
+  const visibleQuestions = isPro ? MOCK_EXAM_QUESTIONS : MOCK_EXAM_QUESTIONS.slice(0, 5);
+
+  const score = visibleQuestions.reduce(
     (acc, q) => (answers[q.id] === q.correctIndex ? acc + 1 : acc),
     0
   );
-  const pct = Math.round((score / MOCK_EXAM_QUESTIONS.length) * 100);
+  const pct = Math.round((score / visibleQuestions.length) * 100);
 
   const handleSubmit = () => {
     setSubmitted(true);
@@ -91,7 +93,7 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate }) {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, fontSize: '20px' }}>
                 {pct >= 65 ? <CheckCircle2 size={22} color="var(--green)" /> : <AlertTriangle size={22} color="var(--amber)" />}
-                <span>Result: {score} / {MOCK_EXAM_QUESTIONS.length} ({pct}%)</span>
+                <span>Result: {score} / {visibleQuestions.length} ({pct}%)</span>
               </div>
               <p style={{ margin: '6px 0 0', fontSize: '14.5px' }}>
                 {pct >= 80
@@ -113,7 +115,7 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate }) {
         </div>
       )}
 
-      {MOCK_EXAM_QUESTIONS.map((q, idx) => {
+      {visibleQuestions.map((q, idx) => {
         const picked = answers[q.id];
         return (
           <div key={q.id} className="card">
@@ -167,6 +169,23 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate }) {
           </div>
         );
       })}
+
+      {!isPro && (
+        <div className="card" style={{ borderColor: '#f1cf95', background: 'var(--amber-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Lock size={19} color="#8f5306" />
+            <div>
+              <strong style={{ color: '#6b3f04' }}>Free Preview (5 of {MOCK_EXAM_QUESTIONS.length} questions)</strong>
+              <div style={{ fontSize: '13.5px', color: '#7a4405' }}>
+                Unlock all 10 timed SFI D mock questions with KlaraSFI Pro.
+              </div>
+            </div>
+          </div>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => onOpenPaywall?.()}>
+            Unlock Full Mock Exam
+          </button>
+        </div>
+      )}
 
       {!submitted && (
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

@@ -12,6 +12,7 @@ import {
   List,
   MessageSquare,
   Lightbulb,
+  Lock,
 } from 'lucide-react';
 import { TRACKS, VOCAB_CARDS, GRAMMAR_DRILLS, SWEDEN_ROLEPLAYS } from '../data/curriculum';
 import { t, tVocab, getLangMeta } from '../data/languages';
@@ -27,6 +28,8 @@ export default function ZeroToDPath({
   onAwardXp,
   completedIds,
   markCompleted,
+  isPro = false,
+  onOpenPaywall,
 }) {
   const [subMode, setSubMode] = useState(activeStage === 1 ? 'day1' : 'words'); // 'day1' | 'words' | 'grammar' | 'roleplay'
   const [cardView, setCardView] = useState('focus'); // 'focus' | 'list'
@@ -46,6 +49,10 @@ export default function ZeroToDPath({
   const currentDrill = GRAMMAR_DRILLS[drillIndex];
 
   const handleStageSwitch = (stage) => {
+    if (stage > 2 && !isPro) {
+      onOpenPaywall?.();
+      return;
+    }
     setActiveStage(stage);
     setWordIndex(0);
   };
@@ -85,7 +92,10 @@ export default function ZeroToDPath({
                 className={`stage-pill ${isActive ? 'active' : ''}`}
                 onClick={() => handleStageSwitch(track.stage)}
               >
-                <span className="stage-pill-tag">{track.levelTag}</span>
+                <span className="stage-pill-tag">
+                  {track.stage > 2 && !isPro ? '🔒 Pro • ' : ''}
+                  {track.levelTag}
+                </span>
                 <strong>{track.title}</strong>
               </button>
             );
@@ -443,16 +453,20 @@ export default function ZeroToDPath({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div className="card" style={{ padding: '14px' }}>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {SWEDEN_ROLEPLAYS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`btn btn-sm ${item.id === rp.id ? 'btn-primary' : 'btn-secondary'}`}
-                    onClick={() => setRoleplayId(item.id)}
-                  >
-                    <span>{item.place}</span>
-                  </button>
-                ))}
+                {SWEDEN_ROLEPLAYS.map((item, idx) => {
+                  const locked = idx > 1 && !isPro;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`btn btn-sm ${item.id === rp.id ? 'btn-primary' : 'btn-secondary'}`}
+                      onClick={() => (locked ? onOpenPaywall?.() : setRoleplayId(item.id))}
+                    >
+                      {locked && <Lock size={13} />}
+                      <span>{item.place}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

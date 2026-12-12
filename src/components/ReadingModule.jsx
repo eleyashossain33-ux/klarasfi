@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { FileText, CheckCircle2, HelpCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { FileText, CheckCircle2, HelpCircle, ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import { READING_TASKS } from '../data/curriculum';
 import { t } from '../data/languages';
 import AudioButton from './AudioButton';
 
-export default function ReadingModule({ langCode, onAwardXp, completedIds, markCompleted }) {
+export default function ReadingModule({ langCode, onAwardXp, completedIds, markCompleted, isPro = false, onOpenPaywall }) {
   const [selectedId, setSelectedId] = useState(READING_TASKS[0].id);
   const [qIndex, setQIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -37,19 +37,27 @@ export default function ReadingModule({ langCode, onAwardXp, completedIds, markC
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {READING_TASKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-              onClick={() => {
-                setSelectedId(item.id);
-                setQIndex(0);
-              }}
-            >
-              <span>{item.level}: {item.topic}</span>
-            </button>
-          ))}
+          {READING_TASKS.map((item, idx) => {
+            const locked = idx > 2 && !isPro;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenPaywall?.();
+                    return;
+                  }
+                  setSelectedId(item.id);
+                  setQIndex(0);
+                }}
+              >
+                {locked && <Lock size={13} />}
+                <span>{item.level}: {item.topic}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

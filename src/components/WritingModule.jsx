@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PenLine, CheckCircle2, AlertCircle, Sparkles, Eye, EyeOff, Award } from 'lucide-react';
+import { PenLine, CheckCircle2, AlertCircle, Sparkles, Eye, EyeOff, Award, Lock } from 'lucide-react';
 import { WRITING_TASKS } from '../data/curriculum';
 import { t } from '../data/languages';
 import AudioButton from './AudioButton';
@@ -86,7 +86,7 @@ function analyzeWriting(text, task) {
   };
 }
 
-export default function WritingModule({ langCode, onAwardXp, completedIds, markCompleted }) {
+export default function WritingModule({ langCode, onAwardXp, completedIds, markCompleted, isPro = false, onOpenPaywall }) {
   const [selectedId, setSelectedId] = useState(WRITING_TASKS[0].id);
   const [drafts, setDrafts] = useState({});
   const [showModel, setShowModel] = useState(false);
@@ -123,19 +123,27 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {WRITING_TASKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-              onClick={() => {
-                setSelectedId(item.id);
-                setShowModel(false);
-              }}
-            >
-              <span>{item.level}</span>
-            </button>
-          ))}
+          {WRITING_TASKS.map((item, idx) => {
+            const locked = idx > 2 && !isPro;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`btn ${item.id === task.id ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenPaywall?.();
+                    return;
+                  }
+                  setSelectedId(item.id);
+                  setShowModel(false);
+                }}
+              >
+                {locked && <Lock size={13} />}
+                <span>{item.level}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
