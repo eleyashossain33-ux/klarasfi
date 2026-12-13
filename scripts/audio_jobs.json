@@ -612,6 +612,366 @@
     "voice": "sv-SE-SofieNeural"
   },
   {
+    "id": "vocab-vanner",
+    "raw": "en vän / vänner. Jag träffar mina vänner på biblioteket.",
+    "spoken": "en vän eller vänner. Jag träffar mina vänner på biblioteket.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-vanner",
+    "raw": "en vän / vänner",
+    "spoken": "en vän eller vänner",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-mat",
+    "raw": "mat. Vi lagar god mat tillsammans varje kväll.",
+    "spoken": "mat. Vi lagar god mat tillsammans varje kväll.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-mat",
+    "raw": "mat",
+    "spoken": "mat",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-vatten",
+    "raw": "vatten. Kan jag få ett glas kallt vatten, tack?",
+    "spoken": "vatten. Kan jag få ett glas kallt vatten, tack?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-vatten",
+    "raw": "vatten",
+    "spoken": "vatten",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-nyckel",
+    "raw": "en nyckel. Glöm inte din lägenhetsnyckel på bordet.",
+    "spoken": "en nyckel. Glöm inte din lägenhetsnyckel på bordet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-nyckel",
+    "raw": "en nyckel",
+    "spoken": "en nyckel",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-klader",
+    "raw": "kläder. Barnen behöver varma kläder i november.",
+    "spoken": "kläder. Barnen behöver varma kläder i november.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-klader",
+    "raw": "kläder",
+    "spoken": "kläder",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-telefon",
+    "raw": "en telefon. Ring till vårdcentralen på telefon 1177.",
+    "spoken": "en telefon. Ring till vårdcentralen på telefon elva sjuttiosju.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-telefon",
+    "raw": "en telefon",
+    "spoken": "en telefon",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-stad",
+    "raw": "en stad. Uppsala är en gammal och vacker stad.",
+    "spoken": "en stad. Uppsala är en gammal och vacker stad.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-stad",
+    "raw": "en stad",
+    "spoken": "en stad",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-land",
+    "raw": "ett land. Sverige är ett land i norra Europa.",
+    "spoken": "ett land. Sverige är ett land i norra Europa.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-land",
+    "raw": "ett land",
+    "spoken": "ett land",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-granne",
+    "raw": "en granne. En bra granne hälsar vänligt i trapphuset.",
+    "spoken": "en granne. En bra granne hälsar vänligt i trapphuset.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-granne",
+    "raw": "en granne",
+    "spoken": "en granne",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-tvattstuga",
+    "raw": "en tvättstuga. Kom ihåg att rengöra torktumlaren i tvättstugan.",
+    "spoken": "en tvättstuga. Kom ihåg att rengöra torktumlaren i tvättstugan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-tvattstuga",
+    "raw": "en tvättstuga",
+    "spoken": "en tvättstuga",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-hyra",
+    "raw": "en hyra. Hyran ska betalas den sista dagen i månaden.",
+    "spoken": "en hyra. Hyran ska betalas den sista dagen i månaden.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-hyra",
+    "raw": "en hyra",
+    "spoken": "en hyra",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-rakning",
+    "raw": "en räkning. Många betalar varje räkning via sin bankapp.",
+    "spoken": "en räkning. Många betalar varje räkning via sin bankapp.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-rakning",
+    "raw": "en räkning",
+    "spoken": "en räkning",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-bankkonto",
+    "raw": "ett bankkonto. Lönen betalas direkt till ditt bankkonto.",
+    "spoken": "ett bankkonto. Lönen betalas direkt till ditt bankkonto.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-bankkonto",
+    "raw": "ett bankkonto",
+    "spoken": "ett bankkonto",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-forsakring",
+    "raw": "en försäkring. Alla borde ha en hemförsäkring i sin lägenhet.",
+    "spoken": "en försäkring. Alla borde ha en hemförsäkring i sin lägenhet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-forsakring",
+    "raw": "en försäkring",
+    "spoken": "en försäkring",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-fika",
+    "raw": "att fika / en fika. På jobbet tar vi en gemensam fika klockan tio.",
+    "spoken": "att fika eller en fika. På jobbet tar vi en gemensam fika klockan tio.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-fika",
+    "raw": "att fika / en fika",
+    "spoken": "att fika eller en fika",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-sjukhus",
+    "raw": "ett sjukhus. Vid allvarliga olyckor åker man till sjukhuset.",
+    "spoken": "ett sjukhus. Vid allvarliga olyckor åker man till sjukhuset.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-sjukhus",
+    "raw": "ett sjukhus",
+    "spoken": "ett sjukhus",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-lon",
+    "raw": "en lön. Lönen kommer den tjugofemte varje månad.",
+    "spoken": "en lön. Lönen kommer den tjugofemte varje månad.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-lon",
+    "raw": "en lön",
+    "spoken": "en lön",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-semester",
+    "raw": "en semester. I Sverige har man oftast fem veckors semester.",
+    "spoken": "en semester. I Sverige har man oftast fem veckors semester.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-semester",
+    "raw": "en semester",
+    "spoken": "en semester",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-praktik",
+    "raw": "en praktik. Praktik hjälper dig att få kontakter i arbetslivet.",
+    "spoken": "en praktik. Praktik hjälper dig att få kontakter i arbetslivet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-praktik",
+    "raw": "en praktik",
+    "spoken": "en praktik",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-erfarenhet",
+    "raw": "en erfarenhet. Har du någon erfarenhet av lager eller butik?",
+    "spoken": "en erfarenhet. Har du någon erfarenhet av lager eller butik?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-erfarenhet",
+    "raw": "en erfarenhet",
+    "spoken": "en erfarenhet",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kommun",
+    "raw": "en kommun. Kommunen ordnar SFI, skolor och återvinning.",
+    "spoken": "en kommun. Kommunen ordnar S F I, skolor och återvinning.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kommun",
+    "raw": "en kommun",
+    "spoken": "en kommun",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-myndighet",
+    "raw": "en myndighet. Skatteverket är en viktig svensk myndighet.",
+    "spoken": "en myndighet. Skatteverket är en viktig svensk myndighet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-myndighet",
+    "raw": "en myndighet",
+    "spoken": "en myndighet",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-medborgarskap",
+    "raw": "ett medborgarskap. Godkänd SFI D hjälper inför ansökan om medborgarskap.",
+    "spoken": "ett medborgarskap. Godkänd S F I D hjälper inför ansökan om medborgarskap.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-medborgarskap",
+    "raw": "ett medborgarskap",
+    "spoken": "ett medborgarskap",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-lag",
+    "raw": "en lag. I Sverige gäller samma lag för alla människor.",
+    "spoken": "en lag. I Sverige gäller samma lag för alla människor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-lag",
+    "raw": "en lag",
+    "spoken": "en lag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-demokrati",
+    "raw": "en demokrati. I en demokrati får medborgarna rösta i fria val.",
+    "spoken": "en demokrati. I en demokrati får medborgarna rösta i fria val.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-demokrati",
+    "raw": "en demokrati",
+    "spoken": "en demokrati",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-rattighet",
+    "raw": "en rättighet. Varje anställd har rättigheter enligt kollektivavtal.",
+    "spoken": "en rättighet. Varje anställd har rättigheter enligt kollektivavtal.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-rattighet",
+    "raw": "en rättighet",
+    "spoken": "en rättighet",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-skyldighet",
+    "raw": "en skyldighet. Vi har en skyldighet att följa reglerna i huset.",
+    "spoken": "en skyldighet. Vi har en skyldighet att följa reglerna i huset.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-skyldighet",
+    "raw": "en skyldighet",
+    "spoken": "en skyldighet",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-for_det_forsta",
+    "raw": "för det första. För det första är språket viktigt för tryggheten.",
+    "spoken": "för det första. För det första är språket viktigt för tryggheten.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-for_det_forsta",
+    "raw": "för det första",
+    "spoken": "för det första",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-a_andra_sidan",
+    "raw": "å andra sidan. Å andra sidan kan det ta tid att hitta rätt jobb.",
+    "spoken": "å andra sidan. Å andra sidan kan det ta tid att hitta rätt jobb.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-a_andra_sidan",
+    "raw": "å andra sidan",
+    "spoken": "å andra sidan",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-enligt",
+    "raw": "enligt. Enligt reglerna ska man sortera matavfall separat.",
+    "spoken": "enligt. Enligt reglerna ska man sortera matavfall separat.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-enligt",
+    "raw": "enligt",
+    "spoken": "enligt",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
     "id": "snd-aa",
     "raw": "år, åtta, gå",
     "spoken": "år, åtta, gå",
@@ -2170,5 +2530,245 @@
     "raw": "Håller du med mig om att språket är avgörande?",
     "spoken": "Håller du med mig om att språket är avgörande?",
     "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-vara",
+    "raw": "vara, är, var, har varit",
+    "spoken": "vara, är, var, har varit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-ha",
+    "raw": "ha, har, hade, har haft",
+    "spoken": "ha, har, hade, har haft",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-bli",
+    "raw": "bli, blir, blev, har blivit",
+    "spoken": "bli, blir, blev, har blivit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-ga",
+    "raw": "gå, går, gick, har gått",
+    "spoken": "gå, går, gick, har gått",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-komma",
+    "raw": "komma, kommer, kom, har kommit",
+    "spoken": "komma, kommer, kom, har kommit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-gora",
+    "raw": "göra, gör, gjorde, har gjort",
+    "spoken": "göra, gör, gjorde, har gjort",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-se",
+    "raw": "se, ser, såg, har sett",
+    "spoken": "se, ser, såg, har sett",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-saga",
+    "raw": "säga, säger, sa / sade, har sagt",
+    "spoken": "säga, säger, sa eller sade, har sagt",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-ta",
+    "raw": "ta, tar, tog, har tagit",
+    "spoken": "ta, tar, tog, har tagit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-ge",
+    "raw": "ge, ger, gav, har gett",
+    "spoken": "ge, ger, gav, har gett",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-fa",
+    "raw": "få, får, fick, har fått",
+    "spoken": "få, får, fick, har fått",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-kunna",
+    "raw": "kunna, kan, kunde, har kunnat",
+    "spoken": "kunna, kan, kunde, har kunnat",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-vilja",
+    "raw": "vilja, vill, ville, har velat",
+    "spoken": "vilja, vill, ville, har velat",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-veta",
+    "raw": "veta, vet, visste, har vetat",
+    "spoken": "veta, vet, visste, har vetat",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-skriva",
+    "raw": "skriva, skriver, skrev, har skrivit",
+    "spoken": "skriva, skriver, skrev, har skrivit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-ata",
+    "raw": "äta, äter, åt, har ätit",
+    "spoken": "äta, äter, åt, har ätit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-dricka",
+    "raw": "dricka, dricker, drack, har druckit",
+    "spoken": "dricka, dricker, drack, har druckit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-sova",
+    "raw": "sova, sover, sov, har sovit",
+    "spoken": "sova, sover, sov, har sovit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-finna",
+    "raw": "finnas, finns, fanns, har funnits",
+    "spoken": "finnas, finns, fanns, har funnits",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-forsta",
+    "raw": "förstå, förstår, förstod, har förstått",
+    "spoken": "förstå, förstår, förstod, har förstått",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-hitta",
+    "raw": "stå, står, stod, har stått",
+    "spoken": "stå, står, stod, har stått",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-sitta",
+    "raw": "sitta, sitter, satt, har suttit",
+    "spoken": "sitta, sitter, satt, har suttit",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-lagga",
+    "raw": "lägga, lägger, la / lade, har lagt",
+    "spoken": "lägga, lägger, la eller lade, har lagt",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "v-valja",
+    "raw": "välja, väljer, valde, har valt",
+    "spoken": "välja, väljer, valde, har valt",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-v2",
+    "raw": "Idag jobbar jag hemma.",
+    "spoken": "Idag jobbar jag hemma.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-biff",
+    "raw": "Jag stannar hemma eftersom jag inte mår bra.",
+    "spoken": "Jag stannar hemma eftersom jag inte mår bra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-prep",
+    "raw": "i Sverige, på jobbet, till skolan, hos läkaren, om tio minuter.",
+    "spoken": "i Sverige, på jobbet, till skolan, hos läkaren, om tio minuter.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-en-ett",
+    "raw": "en bok, boken, böcker. ett hus, huset, hus.",
+    "spoken": "en bok, boken, böcker. ett hus, huset, hus.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-tenses",
+    "raw": "Jag arbetar nu. Igår arbetade jag. Jag har arbetat i tre år. Imorgon ska jag arbeta.",
+    "spoken": "Jag arbetar nu. Igår arbetade jag. Jag har arbetat i tre år. Imorgon ska jag arbeta.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-adj",
+    "raw": "en stor lägenhet, ett stort kök, två stora rum, den stora lägenheten.",
+    "spoken": "en stor lägenhet, ett stort kök, två stora rum, den stora lägenheten.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-pron",
+    "raw": "Sara kör sin bil. Sara kör hennes bil.",
+    "spoken": "Sara kör sin bil. Sara kör hennes bil.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "gm-passiv",
+    "raw": "Tvättstugan stängs klockan 22. Ansökan skickas in digitalt.",
+    "spoken": "Tvättstugan stängs klockan 22. Ansökan skickas in digitalt.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "soc-1",
+    "raw": "Sverige är en demokrati med allmänna val vart fjärde år. Medborgare väljer till riksdagen, regionen och kommunen. Kommunen ansvarar för skola, SFI, äldreomsorg och sophämtning, medan regionen ansvarar för sjukvård och kollektivtrafik.",
+    "spoken": "Sverige är en demokrati med allmänna val vart fjärde år. Medborgare väljer till riksdagen, regionen och kommunen. Kommunen ansvarar för skola, S F I, äldreomsorg och sophämtning, medan regionen ansvarar för sjukvård och kollektivtrafik.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "soc-2",
+    "raw": "Vid akut livsfara, brand eller pågående brott ringer man alltid larmnumret 112. Om du blir sjuk men det inte är akut ringer du sjukvårdsrådgivningen på 1177 eller kontaktar din vårdcentral för att boka läkartid.",
+    "spoken": "Vid akut livsfara, brand eller pågående brott ringer man alltid larmnumret 112. Om du blir sjuk men det inte är akut ringer du sjukvårdsrådgivningen på elva sjuttiosju eller kontaktar din vårdcentral för att boka läkartid.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "soc-3",
+    "raw": "När du arbetar och blir sjuk betalar arbetsgivaren sjuklön de första fjorton dagarna (efter en karensdag). Om ditt barn är sjukt kan du stanna hemma och vabba (Vård av barn) och ansöka om ersättning från Försäkringskassan.",
+    "spoken": "När du arbetar och blir sjuk betalar arbetsgivaren sjuklön de första fjorton dagarna (efter en karensdag). Om ditt barn är sjukt kan du stanna hemma och vabba (Vård av barn) och ansöka om ersättning från Försäkringskassan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "soc-4",
+    "raw": "Alla som bor i Sverige mer än ett år ska vara folkbokförda hos Skatteverket på sin riktiga adress. Om du flyttar måste du göra en gratis flyttanmälan hos Skatteverket. Med BankID kan du sedan logga in säkert hos nästan alla myndigheter och banker.",
+    "spoken": "Alla som bor i Sverige mer än ett år ska vara folkbokförda hos Skatteverket på sin riktiga adress. Om du flyttar måste du göra en gratis flyttanmälan hos Skatteverket. Med BankID kan du sedan logga in säkert hos nästan alla myndigheter och banker.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "soc-5",
+    "raw": "På den svenska arbetsmarknaden spelar fackförbund och arbetsgivare en stor roll. Många arbetsplatser har kollektivavtal som ger trygga regler om lön, semester och pension. En a-kassa är en arbetslöshetsförsäkring om du skulle förlora jobbet.",
+    "spoken": "På den svenska arbetsmarknaden spelar fackförbund och arbetsgivare en stor roll. Många arbetsplatser har kollektivavtal som ger trygga regler om lön, semester och pension. En a-kassa är en arbetslöshetsförsäkring om du skulle förlora jobbet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "soc-6",
+    "raw": "Allemansrätten ger alla rätt att vistas i naturen, plocka vilda bär och svamp samt tälta en natt på avstånd från bostadshus. Regeln är enkel: inte störa och inte förstöra. Du får till exempel aldrig slänga skräp eller skada växande träd.",
+    "spoken": "Allemansrätten ger alla rätt att vistas i naturen, plocka vilda bär och svamp samt tälta en natt på avstånd från bostadshus. Regeln är enkel: inte störa och inte förstöra. Du får till exempel aldrig slänga skräp eller skada växande träd.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "soc-7",
+    "raw": "I Sverige har barn rätt till förskola från ett års ålder när föräldrarna arbetar eller studerar. Från sex års ålder (förskoleklass) är skolan obligatorisk och avgiftsfri, inklusive skollunch. Två gånger om året bjuds föräldrar in till utvecklingssamtal.",
+    "spoken": "I Sverige har barn rätt till förskola från ett års ålder när föräldrarna arbetar eller studerar. Från sex års ålder (förskoleklass) är skolan obligatorisk och avgiftsfri, inklusive skollunch. Två gånger om året bjuds föräldrar in till utvecklingssamtal.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "soc-8",
+    "raw": "Viktiga högtider i Sverige är jul i december, påsk på våren, valborgsmässoafton den 30 april och midsommar i juni. På vardagar är \"fika\" och att komma i exakt tid till möten och tider mycket viktiga i svensk kultur.",
+    "spoken": "Viktiga högtider i Sverige är jul i december, påsk på våren, valborgsmässoafton den 30 april och midsommar i juni. På vardagar är \"fika\" och att komma i exakt tid till möten och tider mycket viktiga i svensk kultur.",
+    "voice": "sv-SE-MattiasNeural"
   }
 ]

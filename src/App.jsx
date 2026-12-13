@@ -18,8 +18,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getLangMeta, t } from './data/languages';
-import { VOCAB_CARDS } from './data/curriculum';
+import { VOCAB_CARDS, GRAMMAR_DRILLS } from './data/curriculum';
 import { GUIDED_LESSONS } from './data/lessons';
+import { GRAMMAR_MASTERBOOK, SWEDEN_SOCIETY_MODULES } from './data/proMasterPack';
 import { getProStatus } from './utils/purchases';
 import PlacementModal from './components/PlacementModal';
 import LanguageWelcomeModal from './components/LanguageWelcomeModal';
@@ -155,7 +156,16 @@ export default function App() {
   };
 
   const dueWordsCount = VOCAB_CARDS.filter((w) => (srsLevels[w.id] || 'new') !== 'mastered').length;
-  const totalLearnableItems = VOCAB_CARDS.length + GUIDED_LESSONS.length + 12 + 10 + 6 + 6 + 4;
+  const totalLearnableItems =
+    VOCAB_CARDS.length +
+    GUIDED_LESSONS.length +
+    GRAMMAR_DRILLS.length +
+    GRAMMAR_MASTERBOOK.length +
+    SWEDEN_SOCIETY_MODULES.length +
+    8 +
+    6 +
+    6 +
+    4;
   const readinessPct = Math.min(100, Math.round((completedIds.length / totalLearnableItems) * 100));
 
   const navItems = [
@@ -555,6 +565,10 @@ export default function App() {
             onNavigate={setActiveTab}
             isPro={hasProAccess}
             onOpenPaywall={() => setPaywallOpen(true)}
+            completedIds={completedIds}
+            readinessPct={readinessPct}
+            xp={xp}
+            streak={streak}
           />
         )}
 

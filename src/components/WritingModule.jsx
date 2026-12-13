@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { PenLine, CheckCircle2, AlertCircle, Sparkles, Eye, EyeOff, Award, Lock } from 'lucide-react';
+import { PenLine, CheckCircle2, AlertCircle, Sparkles, Eye, EyeOff, Award, Lock, FileText } from 'lucide-react';
 import { WRITING_TASKS } from '../data/curriculum';
+import { WRITING_BLUEPRINTS } from '../data/proMasterPack';
 import { t } from '../data/languages';
 import AudioButton from './AudioButton';
 
@@ -234,8 +235,26 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
         {/* Right: Editor + Starters + Model Answer */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="card">
-            <div style={{ fontWeight: 700, fontSize: '13.5px', marginBottom: '8px', color: 'var(--text-muted)' }}>
-              Tap a starter or SFI D connector to insert:
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text-muted)' }}>
+                Tap a starter, SFI D connector, or Blueprint template:
+              </div>
+              {WRITING_BLUEPRINTS[task.id] && (
+                <button
+                  type="button"
+                  className="btn btn-amber btn-sm"
+                  onClick={() => {
+                    if (!isPro && task.id !== 'write-0') {
+                      onOpenPaywall?.();
+                      return;
+                    }
+                    setDrafts((prev) => ({ ...prev, [task.id]: WRITING_BLUEPRINTS[task.id] }));
+                  }}
+                >
+                  {!isPro && task.id !== 'write-0' ? <Lock size={13} /> : <FileText size={13} />}
+                  <span>Load Blueprint</span>
+                </button>
+              )}
             </div>
             <div className="chip-row" style={{ marginBottom: '12px' }}>
               {task.starterChips.map((chip) => (

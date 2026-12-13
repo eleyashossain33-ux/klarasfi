@@ -17,6 +17,11 @@ import {
 } from '../src/data/curriculum.js';
 import { VOICE_SCENARIOS } from '../src/data/voiceScenarios.js';
 import { GUIDED_LESSONS } from '../src/data/lessons.js';
+import {
+  IRREGULAR_VERBS,
+  GRAMMAR_MASTERBOOK,
+  SWEDEN_SOCIETY_MODULES,
+} from '../src/data/proMasterPack.js';
 
 function normalizeKey(rawText) {
   return rawText
@@ -102,6 +107,15 @@ for (const lesson of GUIDED_LESSONS) {
     add(`${lesson.id}-p${idx + 1}`, p.sv, idx % 2 === 1 ? 'sv-SE-MattiasNeural' : 'sv-SE-SofieNeural');
   });
 }
+for (const verb of IRREGULAR_VERBS) {
+  add(verb.id, `${verb.inf}, ${verb.pres}, ${verb.pret}, ${verb.sup}`);
+}
+for (const rule of GRAMMAR_MASTERBOOK) {
+  add(rule.id, rule.audioExample || rule.example);
+}
+SWEDEN_SOCIETY_MODULES.forEach((mod, idx) => {
+  add(mod.id, mod.swedishText, idx % 2 === 1 ? 'sv-SE-MattiasNeural' : 'sv-SE-SofieNeural');
+});
 
 const outPath = path.resolve('scripts/audio_jobs.json');
 fs.writeFileSync(outPath, JSON.stringify(items, null, 2), 'utf8');

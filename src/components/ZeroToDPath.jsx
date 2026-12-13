@@ -15,14 +15,18 @@ import {
   Lock,
   Puzzle,
   RotateCcw,
+  Globe2,
 } from 'lucide-react';
 import { TRACKS, VOCAB_CARDS, GRAMMAR_DRILLS, SWEDEN_ROLEPLAYS } from '../data/curriculum';
+import { SWEDEN_SOCIETY_MODULES } from '../data/proMasterPack';
 import { GUIDED_LESSONS } from '../data/lessons';
 import { t, tVocab, getLangMeta } from '../data/languages';
 import AudioButton from './AudioButton';
 import Day1Playground from './Day1Playground';
 import MatchAndBuildGame from './MatchAndBuildGame';
 import LessonAcademy from './LessonAcademy';
+import GrammarMasterbook from './GrammarMasterbook';
+import SocietyPack from './SocietyPack';
 import { getWordArticleTag } from '../data/voiceScenarios';
 
 export default function ZeroToDPath({
@@ -39,7 +43,8 @@ export default function ZeroToDPath({
   isPro = false,
   onOpenPaywall,
 }) {
-  const [subMode, setSubMode] = useState('lessons'); // 'lessons' | 'day1' | 'words' | 'games' | 'grammar' | 'roleplay'
+  const [subMode, setSubMode] = useState('lessons'); // 'lessons' | 'day1' | 'words' | 'games' | 'grammar' | 'roleplay' | 'society'
+  const [grammarView, setGrammarView] = useState('drills'); // 'drills' | 'masterbook'
   const [activeCourseId, setActiveCourseId] = useState(() =>
     activeStage >= 3 ? 'kurs-d' : activeStage === 2 ? 'kurs-c' : 'kurs-a'
   );
@@ -177,6 +182,14 @@ export default function ZeroToDPath({
             >
               <MessageSquare size={15} />
               <span>Sweden Life ({SWEDEN_ROLEPLAYS.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${subMode === 'society' ? 'active' : ''}`}
+              onClick={() => setSubMode('society')}
+            >
+              <Globe2 size={15} />
+              <span>Sweden Society ({SWEDEN_SOCIETY_MODULES.length})</span>
             </button>
           </div>
 
@@ -415,6 +428,36 @@ export default function ZeroToDPath({
       {/* GRAMMAR MODE */}
       {subMode === 'grammar' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="segmented" style={{ width: 'fit-content' }}>
+            <button
+              type="button"
+              className={`seg-btn ${grammarView === 'drills' ? 'active' : ''}`}
+              onClick={() => setGrammarView('drills')}
+            >
+              <BookOpen size={15} />
+              <span>Practice Drills ({GRAMMAR_DRILLS.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${grammarView === 'masterbook' ? 'active' : ''}`}
+              onClick={() => setGrammarView('masterbook')}
+            >
+              <Sparkles size={15} />
+              <span>Masterbook &amp; 24 Verbs</span>
+            </button>
+          </div>
+
+          {grammarView === 'masterbook' ? (
+            <GrammarMasterbook
+              langCode={langCode}
+              isPro={isPro}
+              onOpenPaywall={onOpenPaywall}
+              completedIds={completedIds}
+              markCompleted={markCompleted}
+              onAwardXp={onAwardXp}
+            />
+          ) : (
+            <>
           {/* Visual V2 + En/Ett + Tense Cards */}
           <div className="card">
             <h2 style={{ margin: '0 0 12px', fontSize: '19px', color: 'var(--navy)' }}>
@@ -547,6 +590,8 @@ export default function ZeroToDPath({
               )}
             </div>
           )}
+            </>
+          )}
         </div>
       )}
 
@@ -656,6 +701,18 @@ export default function ZeroToDPath({
           </div>
         );
       })()}
+
+      {/* SWEDEN SOCIETY & CITIZENSHIP PREP */}
+      {subMode === 'society' && (
+        <SocietyPack
+          langCode={langCode}
+          isPro={isPro}
+          onOpenPaywall={onOpenPaywall}
+          completedIds={completedIds}
+          markCompleted={markCompleted}
+          onAwardXp={onAwardXp}
+        />
+      )}
     </div>
   );
 }
