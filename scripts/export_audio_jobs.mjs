@@ -22,6 +22,7 @@ import {
   GRAMMAR_MASTERBOOK,
   SWEDEN_SOCIETY_MODULES,
 } from '../src/data/proMasterPack.js';
+import { REAL_LIFE_MISSIONS } from '../src/data/realLifeMissions.js';
 
 function normalizeKey(rawText) {
   return rawText
@@ -115,6 +116,13 @@ for (const rule of GRAMMAR_MASTERBOOK) {
 }
 SWEDEN_SOCIETY_MODULES.forEach((mod, idx) => {
   add(mod.id, mod.swedishText, idx % 2 === 1 ? 'sv-SE-MattiasNeural' : 'sv-SE-SofieNeural');
+});
+REAL_LIFE_MISSIONS.forEach((mission, mIdx) => {
+  mission.steps.forEach((step) => {
+    if (step.audioText) {
+      add(`mission-${step.id}`, step.audioText, mIdx % 2 === 1 ? 'sv-SE-MattiasNeural' : 'sv-SE-SofieNeural');
+    }
+  });
 });
 
 const outPath = path.resolve('scripts/audio_jobs.json');

@@ -42,8 +42,12 @@ export default function ZeroToDPath({
   onRateWord,
   isPro = false,
   onOpenPaywall,
+  subMode: controlledSubMode,
+  setSubMode: setControlledSubMode,
 }) {
-  const [subMode, setSubMode] = useState('lessons'); // 'lessons' | 'day1' | 'words' | 'games' | 'grammar' | 'roleplay' | 'society'
+  const [localSubMode, setLocalSubMode] = useState('lessons');
+  const subMode = controlledSubMode ?? localSubMode;
+  const setSubMode = setControlledSubMode ?? setLocalSubMode;
   const [grammarView, setGrammarView] = useState('drills'); // 'drills' | 'masterbook'
   const [activeCourseId, setActiveCourseId] = useState(() =>
     activeStage >= 3 ? 'kurs-d' : activeStage === 2 ? 'kurs-c' : 'kurs-a'
@@ -165,7 +169,7 @@ export default function ZeroToDPath({
               onClick={() => setSubMode('games')}
             >
               <Puzzle size={15} />
-              <span>Match & Build</span>
+              <span>Fun Practice</span>
             </button>
             <button
               type="button"
@@ -233,7 +237,7 @@ export default function ZeroToDPath({
         />
       )}
 
-      {/* MATCH & BUILD GAMES */}
+      {/* FUN PRACTICE: REAL MISSIONS & MATCH/BUILD */}
       {subMode === 'games' && (
         <MatchAndBuildGame
           langCode={langCode}
@@ -241,6 +245,8 @@ export default function ZeroToDPath({
           onAwardXp={onAwardXp}
           completedIds={completedIds}
           markCompleted={markCompleted}
+          isPro={isPro}
+          onOpenPaywall={onOpenPaywall}
         />
       )}
 
@@ -510,7 +516,13 @@ export default function ZeroToDPath({
                     type="button"
                     className="btn btn-secondary btn-sm"
                     disabled={drillIndex >= GRAMMAR_DRILLS.length - 1}
-                    onClick={() => setDrillIndex((i) => Math.min(GRAMMAR_DRILLS.length - 1, i + 1))}
+                    onClick={() => {
+                      if (!isPro && drillIndex >= 9) {
+                        onOpenPaywall?.();
+                        return;
+                      }
+                      setDrillIndex((i) => Math.min(GRAMMAR_DRILLS.length - 1, i + 1));
+                    }}
                     aria-label="Next question"
                   >
                     <ChevronRight size={15} />

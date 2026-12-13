@@ -28,8 +28,8 @@ export default function LegalPlansModule({ isPro = false, onOpenPaywall, onProCh
             </div>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
               {isPro
-                ? 'All 32 Guided Lessons, 80 words in 22 languages, 24 Irregular Verbs, Grammar Masterbook, 8 Sweden Society modules, 6 Writing Blueprints, and Kurs B/C/D Mock Exams are unlocked.'
-                : 'Start free with Day 1 Basics and sample exams. Subscribe via Apple In-App Purchase (79 SEK/month or 399 SEK/year) to unlock 32 lessons, 80 words in 22 languages, 24 verbs, 8 Society modules, 6 Writing Blueprints & Kurs B/C/D Mock Exams.'}
+                ? 'All 32 Guided Lessons, 6 Real Sweden Missions, 80 words in 22 languages, 24 Verbs, Grammar Masterbook, 8 Society modules, 6 Writing Blueprints & Kurs B/C/D Mocks are unlocked.'
+                : '50% of the course is Free (Kurs A–B, 3 Real Sweden Missions, 12 Verbs, 4 Society modules & sample exams). Upgrade via Apple In-App Purchase (79 SEK/mo or 399 SEK/yr) to unlock full Kurs C–D & SFI Exam Mastery.'}
             </p>
           </div>
 

@@ -119,7 +119,7 @@ export const SWEDEN_SOCIETY_MODULES = [
   },
   {
     id: 'soc-2',
-    free: false,
+    free: true,
     topic: 'Akut & Vård',
     title: '112 vs 1177 & Vårdcentral',
     swedishText: 'Vid akut livsfara, brand eller pågående brott ringer man alltid larmnumret 112. Om du blir sjuk men det inte är akut ringer du sjukvårdsrådgivningen på 1177 eller kontaktar din vårdcentral för att boka läkartid.',
@@ -130,7 +130,7 @@ export const SWEDEN_SOCIETY_MODULES = [
   },
   {
     id: 'soc-3',
-    free: false,
+    free: true,
     topic: 'Arbete & VAB',
     title: 'Försäkringskassan, Sjukpenning & VAB',
     swedishText: 'När du arbetar och blir sjuk betalar arbetsgivaren sjuklön de första fjorton dagarna (efter en karensdag). Om ditt barn är sjukt kan du stanna hemma och vabba (Vård av barn) och ansöka om ersättning från Försäkringskassan.',
@@ -141,7 +141,7 @@ export const SWEDEN_SOCIETY_MODULES = [
   },
   {
     id: 'soc-4',
-    free: false,
+    free: true,
     topic: 'Skatt & ID',
     title: 'Skatteverket, Folkbokföring & BankID',
     swedishText: 'Alla som bor i Sverige mer än ett år ska vara folkbokförda hos Skatteverket på sin riktiga adress. Om du flyttar måste du göra en gratis flyttanmälan hos Skatteverket. Med BankID kan du sedan logga in säkert hos nästan alla myndigheter och banker.',

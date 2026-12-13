@@ -78,7 +78,7 @@ export default function GrammarMasterbook({
       {subTab === 'rules' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {GRAMMAR_MASTERBOOK.map((rule, idx) => {
-            const locked = idx >= 2 && !isPro;
+            const locked = idx >= 4 && !isPro;
             const isDone = completedIds.includes(rule.id);
 
             if (locked) {
@@ -104,7 +104,7 @@ export default function GrammarMasterbook({
                     </div>
                   </div>
                   <button type="button" className="btn btn-primary btn-sm" onClick={() => onOpenPaywall?.()}>
-                    <Lock size={14} /> Unlock Pro
+                    <Lock size={14} /> Unlock Rules 5–8 in Pro
                   </button>
                 </div>
               );
@@ -188,8 +188,8 @@ export default function GrammarMasterbook({
           </div>
 
           {filteredVerbs.map((verb, idx) => {
-            if (!isPro && idx >= 6) {
-              if (idx === 6) {
+            if (!isPro && idx >= 12) {
+              if (idx === 12) {
                 return (
                   <div
                     key="verbs-pro-gate"
@@ -201,10 +201,10 @@ export default function GrammarMasterbook({
                     }}
                   >
                     <div style={{ fontWeight: 800, fontSize: '16px', color: '#7a4405', marginBottom: '6px' }}>
-                      Unlock All 24 Irregular Verbs ({filteredVerbs.length - 6} More)
+                      12 of 24 Verbs Unlocked (50% Free) — Unlock All 24 Verbs
                     </div>
                     <p style={{ margin: '0 0 12px', fontSize: '13.5px', color: '#7a4405' }}>
-                      Includes se, säga, ta, ge, få, skriva, äta, dricka, förstå, välja &amp; more with all 4 tenses read aloud.
+                      Includes veta, skriva, äta, dricka, förstå, stå, sitta, lägga, välja &amp; more with all 4 tenses read aloud.
                     </p>
                     <button type="button" className="btn btn-primary btn-sm" onClick={() => onOpenPaywall?.()}>
                       <Lock size={14} /> Unlock LättSFI Pro

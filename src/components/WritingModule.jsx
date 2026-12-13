@@ -244,14 +244,15 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
                   type="button"
                   className="btn btn-amber btn-sm"
                   onClick={() => {
-                    if (!isPro && task.id !== 'write-0') {
+                    const freeBlueprints = ['write-0', 'write-0b', 'write-0c'];
+                    if (!isPro && !freeBlueprints.includes(task.id)) {
                       onOpenPaywall?.();
                       return;
                     }
                     setDrafts((prev) => ({ ...prev, [task.id]: WRITING_BLUEPRINTS[task.id] }));
                   }}
                 >
-                  {!isPro && task.id !== 'write-0' ? <Lock size={13} /> : <FileText size={13} />}
+                  {!isPro && !['write-0', 'write-0b', 'write-0c'].includes(task.id) ? <Lock size={13} /> : <FileText size={13} />}
                   <span>Load Blueprint</span>
                 </button>
               )}

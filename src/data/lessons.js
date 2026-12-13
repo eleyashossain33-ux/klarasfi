@@ -314,7 +314,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b3',
     courseId: 'kurs-b',
     number: 3,
-    free: false,
+    free: true,
     title: 'Weather & Swedish Seasons',
     topic: 'Väder',
     phrases: [
@@ -341,7 +341,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b4',
     courseId: 'kurs-b',
     number: 4,
-    free: false,
+    free: true,
     title: 'Health, 1177 & Pharmacy',
     topic: 'Hälsa',
     phrases: [
@@ -368,7 +368,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b5',
     courseId: 'kurs-b',
     number: 5,
-    free: false,
+    free: true,
     title: 'V2 Rule: Time & Place First',
     topic: 'Ordföljd V2',
     phrases: [
@@ -395,7 +395,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b6',
     courseId: 'kurs-b',
     number: 6,
-    free: false,
+    free: true,
     title: 'Definite & Plural Nouns',
     topic: 'Substantiv',
     phrases: [
@@ -422,7 +422,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b7',
     courseId: 'kurs-b',
     number: 7,
-    free: false,
+    free: true,
     title: 'Hobbies, Leisure & Föreningsliv',
     topic: 'Fritid',
     phrases: [
@@ -449,7 +449,7 @@ export const GUIDED_LESSONS = [
     id: 'lesson-b8',
     courseId: 'kurs-b',
     number: 8,
-    free: false,
+    free: true,
     title: 'Short SMS & School Absence Messages',
     topic: 'Meddelanden',
     phrases: [

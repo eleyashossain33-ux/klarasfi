@@ -2770,5 +2770,149 @@
     "raw": "Viktiga högtider i Sverige är jul i december, påsk på våren, valborgsmässoafton den 30 april och midsommar i juni. På vardagar är \"fika\" och att komma i exakt tid till möten och tider mycket viktiga i svensk kultur.",
     "spoken": "Viktiga högtider i Sverige är jul i december, påsk på våren, valborgsmässoafton den 30 april och midsommar i juni. På vardagar är \"fika\" och att komma i exakt tid till möten och tider mycket viktiga i svensk kultur.",
     "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-ica-1",
+    "raw": "Hej! Vill du ha en påse eller kvitto?",
+    "spoken": "Hej! Vill du ha en påse eller kvitto?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-ica-2",
+    "raw": "Jag betalar med kort, tack.",
+    "spoken": "Jag betalar med kort, tack.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-ica-3",
+    "raw": "Nej tack, inget kvitto.",
+    "spoken": "Nej tack, inget kvitto.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-ica-4",
+    "raw": "Det blir femtiotvå kronor. Trevlig helg!",
+    "spoken": "Det blir femtiotvå kronor. Trevlig helg!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-sl-1",
+    "raw": "Ursäkta, går den här bussen till Centralen?",
+    "spoken": "Ursäkta, går den här bussen till Centralen?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-sl-2",
+    "raw": "Man blippar sitt SL-kort längst fram i bussen.",
+    "spoken": "Man blippar sitt SL-kort längst fram i bussen.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-sl-3",
+    "raw": "Ursäkta, kan jag sitta här?",
+    "spoken": "Ursäkta, kan jag sitta här?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-sl-4",
+    "raw": "Nästa station är Slussen. Tänk på avståndet mellan vagn och plattform.",
+    "spoken": "Nästa station är Slussen. Tänk på avståndet mellan vagn och plattform.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-med-1",
+    "raw": "Hej, du har ringt till 1177. Vad kan jag hjälpa dig med idag?",
+    "spoken": "Hej, du har ringt till elva sjuttiosju. Vad kan jag hjälpa dig med idag?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-med-2",
+    "raw": "Jag har haft hög feber sedan igår kväll.",
+    "spoken": "Jag har haft hög feber sedan igår kväll.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-med-3",
+    "raw": "Jag behöver boka en läkartid.",
+    "spoken": "Jag behöver boka en läkartid.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-med-4",
+    "raw": "Ta febernedsättande och drick mycket vatten. Ring tillbaka om du blir sämre.",
+    "spoken": "Ta febernedsättande och drick mycket vatten. Ring tillbaka om du blir sämre.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-boss-1",
+    "raw": "God morgon! Hur mår du idag?",
+    "spoken": "God morgon! Hur mår du idag?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-boss-2",
+    "raw": "Idag kan jag tyvärr inte komma till jobbet.",
+    "spoken": "Idag kan jag tyvärr inte komma till jobbet.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-boss-3",
+    "raw": "Jag hör av mig imorgon bitti.",
+    "spoken": "Jag hör av mig imorgon bitti.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-boss-4",
+    "raw": "Krya på dig! Skicka gärna ett meddelande i eftermiddag så vi kan planera morgondagen.",
+    "spoken": "Krya på dig! Skicka gärna ett meddelande i eftermiddag så vi kan planera morgondagen.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-tvatt-1",
+    "raw": "Tvättstugan stängs klockan tjugotvå. Glöm inte att göra rent luddfiltret!",
+    "spoken": "Tvättstugan stängs klockan tjugotvå. Glöm inte att göra rent luddfiltret!",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-tvatt-2",
+    "raw": "Vi kan inte tvätta idag eftersom maskinen inte fungerar.",
+    "spoken": "Vi kan inte tvätta idag eftersom maskinen inte fungerar.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-tvatt-3",
+    "raw": "Elementet fungerar inte i mitt sovrum.",
+    "spoken": "Elementet fungerar inte i mitt sovrum.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-tvatt-4",
+    "raw": "Vi skickar en tekniker på torsdag förmiddag mellan klockan nio och elva.",
+    "spoken": "Vi skickar en tekniker på torsdag förmiddag mellan klockan nio och elva.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "mission-deb-1",
+    "raw": "Vad tycker du om att kollektivtrafiken borde vara gratis för studenter?",
+    "spoken": "Vad tycker du om att kollektivtrafiken borde vara gratis för studenter?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-deb-2",
+    "raw": "För det första blir miljön bättre. Dessutom sparar familjer mycket pengar.",
+    "spoken": "För det första blir miljön bättre. Dessutom sparar familjer mycket pengar.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-deb-3",
+    "raw": "Å andra sidan kostar det mycket.",
+    "spoken": "Å andra sidan kostar det mycket.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "mission-deb-4",
+    "raw": "Sammanfattningsvis tycker jag att alla vuxna bör ha möjlighet till betald språkträning.",
+    "spoken": "Sammanfattningsvis tycker jag att alla vuxna bör ha möjlighet till betald språkträning.",
+    "voice": "sv-SE-MattiasNeural"
   }
 ]

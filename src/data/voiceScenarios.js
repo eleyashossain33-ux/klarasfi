@@ -94,7 +94,7 @@ export const VOICE_SCENARIOS = [
     place: 'Arbetsintervju',
     title: 'Job Interview & Strengths',
     voice: 'sv-SE-SofieNeural',
-    free: false,
+    free: true,
     turns: [
       {
         aiPrompt: 'Välkommen hit! Kan du berätta kort om dig själv och vad du har gjort tidigare?',

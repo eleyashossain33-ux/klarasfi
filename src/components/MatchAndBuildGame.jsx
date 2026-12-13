@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, CheckCircle2, RotateCcw, Volume2, Puzzle, Layers, Keyboard } from 'lucide-react';
+import { Sparkles, CheckCircle2, RotateCcw, Volume2, Puzzle, Layers, Keyboard, Flame } from 'lucide-react';
 import { VOCAB_CARDS, SENTENCE_PUZZLES } from '../data/curriculum';
 import { getWordArticleTag } from '../data/voiceScenarios';
 import { t, tVocab, tSentence, getLangMeta } from '../data/languages';
 import { speakSwedish } from '../utils/speech';
+import RealLifeSprint from './RealLifeSprint';
 
 function getSpellTarget(swedish) {
   return (swedish || '')
@@ -28,8 +29,10 @@ export default function MatchAndBuildGame({
   onAwardXp,
   completedIds = [],
   markCompleted,
+  isPro = false,
+  onOpenPaywall,
 }) {
-  const [gameMode, setGameMode] = useState('match'); // 'match' | 'build' | 'spell'
+  const [gameMode, setGameMode] = useState('missions'); // 'missions' | 'match' | 'build' | 'spell'
   const [roundSeed, setRoundSeed] = useState(0);
   const [pickedSvId, setPickedSvId] = useState(null);
   const [matchedIds, setMatchedIds] = useState([]);
@@ -132,6 +135,14 @@ export default function MatchAndBuildGame({
         <div className="segmented">
           <button
             type="button"
+            className={`seg-btn ${gameMode === 'missions' ? 'active' : ''}`}
+            onClick={() => setGameMode('missions')}
+          >
+            <Flame size={14} />
+            <span>Real Missions (6)</span>
+          </button>
+          <button
+            type="button"
             className={`seg-btn ${gameMode === 'match' ? 'active' : ''}`}
             onClick={() => setGameMode('match')}
           >
@@ -158,13 +169,26 @@ export default function MatchAndBuildGame({
 
         <span className="tag tag-amber">
           <Sparkles size={13} />{' '}
-          {gameMode === 'match'
-            ? `${matchedIds.length} / ${matchWords.length} Matched`
-            : gameMode === 'build'
-              ? `Puzzle ${puzzleIdx + 1} / ${SENTENCE_PUZZLES.length}`
-              : `Word ${(spellIdx % VOCAB_CARDS.length) + 1} / ${VOCAB_CARDS.length}`}
+          {gameMode === 'missions'
+            ? 'Fun Practice • Real Sweden'
+            : gameMode === 'match'
+              ? `${matchedIds.length} / ${matchWords.length} Matched`
+              : gameMode === 'build'
+                ? `Puzzle ${puzzleIdx + 1} / ${SENTENCE_PUZZLES.length}`
+                : `Word ${(spellIdx % VOCAB_CARDS.length) + 1} / ${VOCAB_CARDS.length}`}
         </span>
       </div>
+
+      {gameMode === 'missions' && (
+        <RealLifeSprint
+          langCode={langCode}
+          isPro={isPro}
+          onOpenPaywall={onOpenPaywall}
+          completedIds={completedIds}
+          markCompleted={markCompleted}
+          onAwardXp={onAwardXp}
+        />
+      )}
 
       {gameMode === 'match' && (
         <div>

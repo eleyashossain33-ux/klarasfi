@@ -21,6 +21,7 @@ import { getLangMeta, t } from './data/languages';
 import { VOCAB_CARDS, GRAMMAR_DRILLS } from './data/curriculum';
 import { GUIDED_LESSONS } from './data/lessons';
 import { GRAMMAR_MASTERBOOK, SWEDEN_SOCIETY_MODULES } from './data/proMasterPack';
+import { REAL_LIFE_MISSIONS } from './data/realLifeMissions';
 import { getProStatus } from './utils/purchases';
 import PlacementModal from './components/PlacementModal';
 import LanguageWelcomeModal from './components/LanguageWelcomeModal';
@@ -65,6 +66,7 @@ export default function App() {
   const [langChosen, setLangChosen] = useState(Boolean(savedState.langChosen));
   const [langModalOpen, setLangModalOpen] = useState(!savedState.langChosen);
   const [activeTab, setActiveTab] = useState('home');
+  const [pathSubMode, setPathSubMode] = useState('lessons');
   const [activeStage, setActiveStage] = useState(savedState.activeStage || 1);
   const [showNative, setShowNative] = useState(true);
   const [xp, setXp] = useState(savedState.xp || 0);
@@ -162,6 +164,7 @@ export default function App() {
     GRAMMAR_DRILLS.length +
     GRAMMAR_MASTERBOOK.length +
     SWEDEN_SOCIETY_MODULES.length +
+    REAL_LIFE_MISSIONS.length +
     8 +
     6 +
     6 +
@@ -394,7 +397,7 @@ export default function App() {
                     Talk with Svea Voice Coach
                   </h2>
                   <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
-                    Real Swedish dialogues (Café, Doctor, Interview, SFI D) with instant Grade-A tips.
+                    Real Swedish dialogues (Café, Clinic, Job Interview, SFI D) with instant Godkänt (G) tips.
                   </p>
                 </div>
                 <div>
@@ -416,33 +419,36 @@ export default function App() {
                     <span className="tag tag-green">
                       {dueWordsCount} Words Due
                     </span>
-                    {!isPro && !proTrialActive && (
-                      <span className="tag">
-                        {Math.max(0, 150 - xp)} XP to Free Pro
-                      </span>
-                    )}
+                      {!isPro && !proTrialActive && (
+                        <span className="tag">
+                          50% Free • {Math.max(0, 150 - xp)} XP to Bonus Pro
+                        </span>
+                      )}
                   </div>
                   <h2 style={{ margin: '0 0 4px', fontSize: '18px', color: 'var(--navy)' }}>
-                    60s Daily Challenge & Word Games
+                    Fun Practice: Real Sweden &amp; 60s Quiz
                   </h2>
                   <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
-                    Keep your streak alive or play 45s Word Match & V2 Sentence Builder.
+                    Play Duolingo-style Sweden missions (ICA, SL Bus, 1177), Word Match &amp; 60s streak quizzes.
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => {
+                      setPathSubMode('games');
+                      setActiveTab('path');
+                    }}
+                  >
+                    <Sparkles size={14} /> Real Sweden Missions
+                  </button>
                   <button
                     type="button"
                     className="btn btn-gold btn-sm"
                     onClick={() => setDailyChallengeOpen(true)}
                   >
                     <Zap size={14} /> 60s Quiz (+30 XP)
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setActiveTab('path')}
-                  >
-                    <BookOpen size={14} /> Learn & Games
                   </button>
                 </div>
               </div>
@@ -510,6 +516,8 @@ export default function App() {
             onRateWord={handleRateWord}
             isPro={hasProAccess}
             onOpenPaywall={() => setPaywallOpen(true)}
+            subMode={pathSubMode}
+            setSubMode={setPathSubMode}
           />
         )}
 

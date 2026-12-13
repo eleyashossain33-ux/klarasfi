@@ -58,7 +58,8 @@ export default function MockExamModule({
 
   const activeTrack = MOCK_TRACKS.find((item) => item.id === trackId) || MOCK_TRACKS[2];
   const trackQuestions = MOCK_EXAM_QUESTIONS.slice(activeTrack.slice[0], activeTrack.slice[1]);
-  const visibleQuestions = isPro ? trackQuestions : trackQuestions.slice(0, 4);
+  const freeLimit = Math.ceil(trackQuestions.length / 2);
+  const visibleQuestions = isPro ? trackQuestions : trackQuestions.slice(0, freeLimit);
 
   const selectTrack = (tr) => {
     setTrackId(tr.id);
@@ -360,7 +361,7 @@ export default function MockExamModule({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Lock size={19} color="#8f5306" />
             <div>
-              <strong style={{ color: '#6b3f04' }}>Free Preview ({visibleQuestions.length} of {trackQuestions.length} questions)</strong>
+              <strong style={{ color: '#6b3f04' }}>50% Free Preview ({visibleQuestions.length} of {trackQuestions.length} questions)</strong>
               <div style={{ fontSize: '13.5px', color: '#7a4405' }}>
                 Unlock all 24 Mock Questions across Kurs B, C &amp; D in LättSFI Pro.
               </div>

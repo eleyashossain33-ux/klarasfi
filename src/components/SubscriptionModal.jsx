@@ -104,12 +104,12 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
           </div>
           <div style={{ display: 'grid', gap: '6px', fontSize: '13.5px' }}>
             {[
-              'All 32 Guided Lessons (Kurs A → D) & 80 words in 22 languages',
-              '24 Irregular Verbs audio table + 8-Rule SFI Grammar Masterbook (20 Drills)',
-              '8 Sweden Society & Citizenship modules (Samhällskunskap) with quizzes',
-              'All 6 Svea Voice AI dialogues, 8 Reading Passages & 6 Listening Exams',
-              '6 Copy-Ready Writing Blueprints + V2 Auto-Grader & Speaking Studio',
-              'Kurs B, C & D Mock Exams (24 Qs) + Skolverket 5-Skill Report Card',
+              'Start 50% Free (Kurs A–B, 3 Real Missions, 4 Society, 12 Verbs & Sample Exams)',
+              'Pro unlocks Kurs C & D (Lessons 17–32) + all 80 words in 22 languages',
+              'Missions 4–6 (Boss Call, Landlord & SFI D Debate) + Rules 5–8 & Verbs 13–24',
+              'All 6 Svea Voice AI scenarios, Reading 5–8, Listening 4–6 & Society 5–8',
+              'SFI D Writing Blueprints (Complaints, Opinion Essays) + V2 Auto-Grader',
+              'Full 24-Question Kurs B, C & D Mock Exams + 5-Skill Report Card',
             ].map((feat) => (
               <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle2 size={15} color="var(--green)" style={{ flexShrink: 0 }} />

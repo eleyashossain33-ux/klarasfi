@@ -38,7 +38,7 @@ export default function ReadingModule({ langCode, onAwardXp, completedIds, markC
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {READING_TASKS.map((item, idx) => {
-            const locked = idx > 2 && !isPro;
+            const locked = idx > 3 && !isPro;
             return (
               <button
                 key={item.id}
