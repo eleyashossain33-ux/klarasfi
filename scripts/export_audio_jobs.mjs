@@ -14,6 +14,7 @@ import {
   MOCK_EXAM_QUESTIONS,
 } from '../src/data/curriculum.js';
 import { VOICE_SCENARIOS } from '../src/data/voiceScenarios.js';
+import { GUIDED_LESSONS } from '../src/data/lessons.js';
 
 function normalizeKey(rawText) {
   return rawText
@@ -86,6 +87,11 @@ for (const vc of VOICE_SCENARIOS) {
     turn.quickReplies.forEach((qr, qIdx) => {
       add(`${vc.id}-t${idx + 1}-qr${qIdx + 1}`, qr.sv, 'sv-SE-SofieNeural');
     });
+  });
+}
+for (const lesson of GUIDED_LESSONS) {
+  lesson.phrases.forEach((p, idx) => {
+    add(`${lesson.id}-p${idx + 1}`, p.sv, idx % 2 === 1 ? 'sv-SE-MattiasNeural' : 'sv-SE-SofieNeural');
   });
 }
 

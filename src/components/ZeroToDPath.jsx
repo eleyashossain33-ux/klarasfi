@@ -17,10 +17,12 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { TRACKS, VOCAB_CARDS, GRAMMAR_DRILLS, SWEDEN_ROLEPLAYS } from '../data/curriculum';
+import { GUIDED_LESSONS } from '../data/lessons';
 import { t, tVocab, getLangMeta } from '../data/languages';
 import AudioButton from './AudioButton';
 import Day1Playground from './Day1Playground';
 import MatchAndBuildGame from './MatchAndBuildGame';
+import LessonAcademy from './LessonAcademy';
 import { getWordArticleTag } from '../data/voiceScenarios';
 
 export default function ZeroToDPath({
@@ -37,7 +39,10 @@ export default function ZeroToDPath({
   isPro = false,
   onOpenPaywall,
 }) {
-  const [subMode, setSubMode] = useState(activeStage === 1 ? 'day1' : 'words'); // 'day1' | 'words' | 'games' | 'grammar' | 'roleplay'
+  const [subMode, setSubMode] = useState('lessons'); // 'lessons' | 'day1' | 'words' | 'games' | 'grammar' | 'roleplay'
+  const [activeCourseId, setActiveCourseId] = useState(() =>
+    activeStage >= 3 ? 'kurs-d' : activeStage === 2 ? 'kurs-c' : 'kurs-a'
+  );
   const [cardView, setCardView] = useState('focus'); // 'focus' | 'list'
   const [wordFilter, setWordFilter] = useState('all'); // 'all' | 'due'
   const [wordIndex, setWordIndex] = useState(0);
@@ -90,37 +95,49 @@ export default function ZeroToDPath({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      {/* Compact Track Stepper */}
+      {/* Compact Navigation & Stage Stepper */}
       <div className="card" style={{ padding: '16px' }}>
-        <div className="stage-pills" role="tablist" aria-label="Course Stages">
-          {TRACKS.map((track) => {
-            const isActive = activeStage === track.stage;
-            return (
-              <button
-                key={track.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`stage-pill ${isActive ? 'active' : ''}`}
-                onClick={() => handleStageSwitch(track.stage)}
-              >
-                <span className="stage-pill-tag">
-                  {track.stage > 2 && !isPro ? '🔒 Pro • ' : ''}
-                  {track.levelTag}
-                </span>
-                <strong>{track.title}</strong>
-              </button>
-            );
-          })}
-        </div>
+        {subMode !== 'lessons' && (
+          <>
+            <div className="stage-pills" role="tablist" aria-label="Course Stages">
+              {TRACKS.map((track) => {
+                const isActive = activeStage === track.stage;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`stage-pill ${isActive ? 'active' : ''}`}
+                    onClick={() => handleStageSwitch(track.stage)}
+                  >
+                    <span className="stage-pill-tag">
+                      {track.stage > 2 && !isPro ? '🔒 Pro • ' : ''}
+                      {track.levelTag}
+                    </span>
+                    <strong>{track.title}</strong>
+                  </button>
+                );
+              })}
+            </div>
 
-        <p style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--text-muted)' }}>
-          {activeTrack.subtitle}
-        </p>
+            <p style={{ margin: '12px 0 0', fontSize: '14px', color: 'var(--text-muted)' }}>
+              {activeTrack.subtitle}
+            </p>
+          </>
+        )}
 
-        {/* Sub-mode Toggle: Day 1 vs Words vs Grammar vs Sweden Life */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginTop: '14px' }}>
+        {/* Clean Sub-mode Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginTop: subMode === 'lessons' ? 0 : '14px' }}>
           <div className="segmented">
+            <button
+              type="button"
+              className={`seg-btn ${subMode === 'lessons' ? 'active' : ''}`}
+              onClick={() => setSubMode('lessons')}
+            >
+              <BookOpen size={15} />
+              <span>Lessons ({GUIDED_LESSONS.length})</span>
+            </button>
             <button
               type="button"
               className={`seg-btn ${subMode === 'day1' ? 'active' : ''}`}
@@ -163,16 +180,35 @@ export default function ZeroToDPath({
             </button>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => setShowNative((v) => !v)}
-          >
-            {showNative ? <EyeOff size={15} /> : <Eye size={15} />}
-            <span>{showNative ? t(langCode, 'hideTranslation') : t(langCode, 'showTranslation')}</span>
-          </button>
+          {subMode !== 'lessons' && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowNative((v) => !v)}
+            >
+              {showNative ? <EyeOff size={15} /> : <Eye size={15} />}
+              <span>{showNative ? t(langCode, 'hideTranslation') : t(langCode, 'showTranslation')}</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {/* 32 STRUCTURED GUIDED LESSONS (KURS A -> D) */}
+      {subMode === 'lessons' && (
+        <LessonAcademy
+          langCode={langCode}
+          activeCourseId={activeCourseId}
+          onSelectCourse={(course) => {
+            setActiveCourseId(course.id);
+            setActiveStage(course.stage);
+          }}
+          onAwardXp={onAwardXp}
+          completedIds={completedIds}
+          markCompleted={markCompleted}
+          isPro={isPro}
+          onOpenPaywall={onOpenPaywall}
+        />
+      )}
 
       {/* DAY 1 ZERO-START PLAYGROUND */}
       {subMode === 'day1' && (

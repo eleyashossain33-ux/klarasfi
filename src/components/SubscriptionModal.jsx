@@ -104,11 +104,11 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
           </div>
           <div style={{ display: 'grid', gap: '6px', fontSize: '13.5px' }}>
             {[
-              'All 3 Zero-to-D Stages & 30-word 22-language audio deck',
+              'All 32 Guided Lessons (Kurs A → D) & 50 words in 22 languages',
+              'All 6 Svea Voice AI dialogues & 12 progressive Grammar Drills',
               'All 6 SFI B/C/D Reading Passages & 6 Listening Audio Exams',
               'All SFI D Writing Tasks (Emails & Insändare) + V2 Auto-Grader',
-              'All 4 SFI D Speaking Partner Dialogues & Sweden Life Roleplays',
-              'Full 10-Question Timed SFI D Readiness Mock Exam',
+              'Full 16-Question Timed SFI D Readiness Mock Exam',
             ].map((feat) => (
               <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle2 size={15} color="var(--green)" style={{ flexShrink: 0 }} />

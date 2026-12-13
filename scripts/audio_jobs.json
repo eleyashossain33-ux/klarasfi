@@ -372,6 +372,246 @@
     "voice": "sv-SE-SofieNeural"
   },
   {
+    "id": "vocab-morgon",
+    "raw": "en morgon. God morgon! Dricker du kaffe på morgonen?",
+    "spoken": "en morgon. God morgon! Dricker du kaffe på morgonen?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-morgon",
+    "raw": "en morgon",
+    "spoken": "en morgon",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kvall",
+    "raw": "en kväll. På kvällen lagar vi middag tillsammans.",
+    "spoken": "en kväll. På kvällen lagar vi middag tillsammans.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kvall",
+    "raw": "en kväll",
+    "spoken": "en kväll",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-vecka",
+    "raw": "en vecka. Jag läser svenska fem dagar i veckan.",
+    "spoken": "en vecka. Jag läser svenska fem dagar i veckan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-vecka",
+    "raw": "en vecka",
+    "spoken": "en vecka",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-manad",
+    "raw": "en månad. Hyran betalas i slutet av varje månad.",
+    "spoken": "en månad. Hyran betalas i slutet av varje månad.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-manad",
+    "raw": "en månad",
+    "spoken": "en månad",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-doktor",
+    "raw": "en läkare. Läkaren lyssnar på patienten i lugn och ro.",
+    "spoken": "en läkare. Läkaren lyssnar på patienten i lugn och ro.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-doktor",
+    "raw": "en läkare",
+    "spoken": "en läkare",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-butik",
+    "raw": "en butik. Det finns en bra matbutik nära stationen.",
+    "spoken": "en butik. Det finns en bra matbutik nära stationen.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-butik",
+    "raw": "en butik",
+    "spoken": "en butik",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kvitto",
+    "raw": "ett kvitto. Spara ditt kvitto om du vill byta jackan.",
+    "spoken": "ett kvitto. Spara ditt kvitto om du vill byta jackan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kvitto",
+    "raw": "ett kvitto",
+    "spoken": "ett kvitto",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-apotek",
+    "raw": "ett apotek. På apoteket kan du hämta ut medicin på recept.",
+    "spoken": "ett apotek. På apoteket kan du hämta ut medicin på recept.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-apotek",
+    "raw": "ett apotek",
+    "spoken": "ett apotek",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-tag",
+    "raw": "ett tåg. Tåget till Uppsala avgår från spår fyra.",
+    "spoken": "ett tåg. Tåget till Uppsala avgår från spår fyra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-tag",
+    "raw": "ett tåg",
+    "spoken": "ett tåg",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-tidtabell",
+    "raw": "en tidtabell. Kolla bussens tidtabell i appen innan du går.",
+    "spoken": "en tidtabell. Kolla bussens tidtabell i appen innan du går.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-tidtabell",
+    "raw": "en tidtabell",
+    "spoken": "en tidtabell",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kollega",
+    "raw": "en kollega. Min kollega hjälper mig när det är mycket att göra.",
+    "spoken": "en kollega. Min kollega hjälper mig när det är mycket att göra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kollega",
+    "raw": "en kollega",
+    "spoken": "en kollega",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-schema",
+    "raw": "ett schema. Nästa vecka får vi vårt nya arbetsschema.",
+    "spoken": "ett schema. Nästa vecka får vi vårt nya arbetsschema.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-schema",
+    "raw": "ett schema",
+    "spoken": "ett schema",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-mote",
+    "raw": "ett möte. Vi har ett viktigt möte på måndag förmiddag.",
+    "spoken": "ett möte. Vi har ett viktigt möte på måndag förmiddag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-mote",
+    "raw": "ett möte",
+    "spoken": "ett möte",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-kontrakt",
+    "raw": "ett kontrakt. Läs alltid igenom hela kontraktet innan du skriver under.",
+    "spoken": "ett kontrakt. Läs alltid igenom hela kontraktet innan du skriver under.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-kontrakt",
+    "raw": "ett kontrakt",
+    "spoken": "ett kontrakt",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-brev",
+    "raw": "ett brev. Jag fick ett brev från Skatteverket i brevlådan.",
+    "spoken": "ett brev. Jag fick ett brev från Skatteverket i brevlådan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-brev",
+    "raw": "ett brev",
+    "spoken": "ett brev",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-sprak",
+    "raw": "ett språk. Att lära sig ett nytt språk tar tid och övning.",
+    "spoken": "ett språk. Att lära sig ett nytt språk tar tid och övning.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-sprak",
+    "raw": "ett språk",
+    "spoken": "ett språk",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-nyheter",
+    "raw": "nyheter. Jag lyssnar på nyheter på lätt svenska varje morgon.",
+    "spoken": "nyheter. Jag lyssnar på nyheter på lätt svenska varje morgon.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-nyheter",
+    "raw": "nyheter",
+    "spoken": "nyheter",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-framtid",
+    "raw": "en framtid. Med godkänd SFI D får du en ljusare framtid i Sverige.",
+    "spoken": "en framtid. Med godkänd S F I D får du en ljusare framtid i Sverige.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-framtid",
+    "raw": "en framtid",
+    "spoken": "en framtid",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-trots_att",
+    "raw": "trots att. Trots att det regnade mycket gick hon till skolan.",
+    "spoken": "trots att. Trots att det regnade mycket gick hon till skolan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-trots_att",
+    "raw": "trots att",
+    "spoken": "trots att",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "vocab-sammanfattningsvis",
+    "raw": "sammanfattningsvis. Sammanfattningsvis anser jag att språket är nyckeln.",
+    "spoken": "sammanfattningsvis. Sammanfattningsvis anser jag att språket är nyckeln.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "wordonly-sammanfattningsvis",
+    "raw": "sammanfattningsvis",
+    "spoken": "sammanfattningsvis",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
     "id": "snd-aa",
     "raw": "år, åtta, gå",
     "spoken": "år, åtta, gå",
@@ -495,6 +735,30 @@
     "id": "puzzle-s6",
     "raw": "Jag läser svenska varje dag eftersom jag vill klara SFI D.",
     "spoken": "Jag läser svenska varje dag eftersom jag vill klara S F I D.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s7",
+    "raw": "Bussen var sen, därför kom jag sent idag.",
+    "spoken": "Bussen var sen, därför kom jag sent idag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s8",
+    "raw": "Jag stannar hemma eftersom jag inte mår bra.",
+    "spoken": "Jag stannar hemma eftersom jag inte mår bra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s9",
+    "raw": "På vintern snöar det mycket i Sverige.",
+    "spoken": "På vintern snöar det mycket i Sverige.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "puzzle-s10",
+    "raw": "Efter SFI vill jag gärna studera på Komvux.",
+    "spoken": "Efter S F I vill jag gärna studera på Komvux.",
     "voice": "sv-SE-SofieNeural"
   },
   {
@@ -693,6 +957,12 @@
     "id": "me4",
     "raw": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
     "spoken": "Hej, det är från folktandvården. Vi måste tyvärr flytta din tid på tisdag klockan tio till nästa fredag klockan fjorton på grund av sjukdom hos tandläkaren. Ring oss om tiden inte passar.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "me16",
+    "raw": "Hej alla studenter på SFI D. På måndag flyttas vår lektion från sal 204 till biblioteket eftersom vi ska öva inför det muntliga nationella provet. Ta med anteckningsbok och penna.",
+    "spoken": "Hej alla studenter på S F I D. På måndag flyttas vår lektion från sal 204 till biblioteket eftersom vi ska öva inför det muntliga nationella provet. Ta med anteckningsbok och penna.",
     "voice": "sv-SE-SofieNeural"
   },
   {
@@ -1113,6 +1383,582 @@
     "id": "vc-pharmacy-t3-qr1",
     "raw": "Tack så mycket för rådet! Det ska jag komma ihåg.",
     "spoken": "Tack så mycket för rådet! Det ska jag komma ihåg.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a1-p1",
+    "raw": "Hej! Hur mår du idag?",
+    "spoken": "Hej! Hur mår du idag?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a1-p2",
+    "raw": "Jag mår bra, tack. Och du?",
+    "spoken": "Jag mår bra, tack. Och du?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a1-p3",
+    "raw": "Ursäkta, kan du upprepa det?",
+    "spoken": "Ursäkta, kan du upprepa det?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a2-p1",
+    "raw": "Jag heter Amir och kommer från Indien.",
+    "spoken": "Jag heter Amir och kommer från Indien.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a2-p2",
+    "raw": "Jag bor i Göteborg med min familj.",
+    "spoken": "Jag bor i Göteborg med min familj.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a2-p3",
+    "raw": "Jag läser svenska på SFI varje dag.",
+    "spoken": "Jag läser svenska på S F I varje dag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a3-p1",
+    "raw": "Jag är trettiotvå år gammal.",
+    "spoken": "Jag är trettiotvå år gammal.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a3-p2",
+    "raw": "Mitt telefonnummer börjar på noll sju noll.",
+    "spoken": "Mitt telefonnummer börjar på noll sju noll.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a3-p3",
+    "raw": "Det kostar fyrtiofem kronor.",
+    "spoken": "Det kostar fyrtiofem kronor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a4-p1",
+    "raw": "Vad är klockan nu? Hon är halv nio.",
+    "spoken": "Vad är klockan nu? Hon är halv nio.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a4-p2",
+    "raw": "Lektionen börjar klockan nio på morgonen.",
+    "spoken": "Lektionen börjar klockan nio på morgonen.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a4-p3",
+    "raw": "Bussen går kvart över tio.",
+    "spoken": "Bussen går kvart över tio.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a5-p1",
+    "raw": "Jag är gift och har två barn.",
+    "spoken": "Jag är gift och har två barn.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a5-p2",
+    "raw": "Min syster bor kvar i mitt hemland.",
+    "spoken": "Min syster bor kvar i mitt hemland.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a5-p3",
+    "raw": "På helgen träffar vi vänner och lagar mat.",
+    "spoken": "På helgen träffar vi vänner och lagar mat.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a6-p1",
+    "raw": "Jag tycker om att dricka te på morgonen.",
+    "spoken": "Jag tycker om att dricka te på morgonen.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a6-p2",
+    "raw": "Var finns mjölk, bröd och äpplen?",
+    "spoken": "Var finns mjölk, bröd och äpplen?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a6-p3",
+    "raw": "Kan jag få en kopp kaffe, tack?",
+    "spoken": "Kan jag få en kopp kaffe, tack?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a7-p1",
+    "raw": "Vi har ett ljust kök och två sovrum.",
+    "spoken": "Vi har ett ljust kök och två sovrum.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a7-p2",
+    "raw": "Det finns en balkong mot gården.",
+    "spoken": "Det finns en balkong mot gården.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a7-p3",
+    "raw": "Tvättstugan ligger i källaren.",
+    "spoken": "Tvättstugan ligger i källaren.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a8-p1",
+    "raw": "Jag vill lära mig prata svenska snabbt.",
+    "spoken": "Jag vill lära mig prata svenska snabbt.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-a8-p2",
+    "raw": "Idag måste jag handla mat efter skolan.",
+    "spoken": "Idag måste jag handla mat efter skolan.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-a8-p3",
+    "raw": "Kan du hjälpa mig med den här blanketten?",
+    "spoken": "Kan du hjälpa mig med den här blanketten?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b1-p1",
+    "raw": "Vilken buss går till centrum?",
+    "spoken": "Vilken buss går till centrum?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b1-p2",
+    "raw": "Jag måste ladda mitt månadskort idag.",
+    "spoken": "Jag måste ladda mitt månadskort idag.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b1-p3",
+    "raw": "Tåget är tyvärr försenat med tio minuter.",
+    "spoken": "Tåget är tyvärr försenat med tio minuter.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b2-p1",
+    "raw": "Hej! Kan jag få byta den här tröjan?",
+    "spoken": "Hej! Kan jag få byta den här tröjan?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b2-p2",
+    "raw": "Här är kvittot från i fredags.",
+    "spoken": "Här är kvittot från i fredags.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b2-p3",
+    "raw": "Finns den här jackan i storlek medium?",
+    "spoken": "Finns den här jackan i storlek medium?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b3-p1",
+    "raw": "Idag snöar det och är minus fem grader.",
+    "spoken": "Idag snöar det och är minus fem grader.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b3-p2",
+    "raw": "På sommaren är kvällarna ljusa och varma.",
+    "spoken": "På sommaren är kvällarna ljusa och varma.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b3-p3",
+    "raw": "Ta på dig en varm jacka innan du går ut.",
+    "spoken": "Ta på dig en varm jacka innan du går ut.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b4-p1",
+    "raw": "Jag har ont i huvudet och har sovit dåligt.",
+    "spoken": "Jag har ont i huvudet och har sovit dåligt.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b4-p2",
+    "raw": "Du kan ringa 1177 för sjukvårdsrådgivning.",
+    "spoken": "Du kan ringa elva sjuttiosju för sjukvårdsrådgivning.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b4-p3",
+    "raw": "Jag behöver hämta ut medicin på recept.",
+    "spoken": "Jag behöver hämta ut medicin på recept.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b5-p1",
+    "raw": "Varje morgon går barnen till förskolan.",
+    "spoken": "Varje morgon går barnen till förskolan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b5-p2",
+    "raw": "I Sverige sorterar man plast och matavfall.",
+    "spoken": "I Sverige sorterar man plast och matavfall.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b5-p3",
+    "raw": "På fredag ska vi äta middag tillsammans.",
+    "spoken": "På fredag ska vi äta middag tillsammans.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b6-p1",
+    "raw": "Boken ligger på bordet i vardagsrummet.",
+    "spoken": "Boken ligger på bordet i vardagsrummet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b6-p2",
+    "raw": "Alla studenter behöver träningsuppgifter.",
+    "spoken": "Alla studenter behöver träningsuppgifter.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b6-p3",
+    "raw": "Lägenheterna i det här huset är nyrenoverade.",
+    "spoken": "Lägenheterna i det här huset är nyrenoverade.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b7-p1",
+    "raw": "På fritiden tycker jag om att promenera i skogen.",
+    "spoken": "På fritiden tycker jag om att promenera i skogen.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b7-p2",
+    "raw": "Jag går på språkcafé på biblioteket varje tisdag.",
+    "spoken": "Jag går på språkcafé på biblioteket varje tisdag.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b7-p3",
+    "raw": "Att träna regelbundet ger mer energi.",
+    "spoken": "Att träna regelbundet ger mer energi.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b8-p1",
+    "raw": "Hej lärare! Jag är sjuk idag och kan tyvärr inte komma.",
+    "spoken": "Hej lärare! Jag är sjuk idag och kan tyvärr inte komma.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-b8-p2",
+    "raw": "Jag kommer tillbaka på torsdag om febern försvinner.",
+    "spoken": "Jag kommer tillbaka på torsdag om febern försvinner.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-b8-p3",
+    "raw": "Tack för förståelsen! Hälsningar, Sara.",
+    "spoken": "Tack för förståelsen! Hälsningar, Sara.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c1-p1",
+    "raw": "Igår lagade jag mat och städade köket.",
+    "spoken": "Igår lagade jag mat och städade köket.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c1-p2",
+    "raw": "Förra veckan gick jag på ett intressant möte.",
+    "spoken": "Förra veckan gick jag på ett intressant möte.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c1-p3",
+    "raw": "Vi flyttade till Sverige år 2022.",
+    "spoken": "Vi flyttade till Sverige år 2022.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c2-p1",
+    "raw": "Jag har bott i Sverige i fyra år nu.",
+    "spoken": "Jag har bott i Sverige i fyra år nu.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c2-p2",
+    "raw": "Har du någonsin arbetat inom sjukvården?",
+    "spoken": "Har du någonsin arbetat inom sjukvården?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c2-p3",
+    "raw": "Vi har precis skickat in vår ansökan.",
+    "spoken": "Vi har precis skickat in vår ansökan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c3-p1",
+    "raw": "Vilka arbetsuppgifter ingår i den här tjänsten?",
+    "spoken": "Vilka arbetsuppgifter ingår i den här tjänsten?",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c3-p2",
+    "raw": "Vi har ett kort morgonmöte varje måndag klockan åtta.",
+    "spoken": "Vi har ett kort morgonmöte varje måndag klockan åtta.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c3-p3",
+    "raw": "Säg till om du behöver hjälp med schemat.",
+    "spoken": "Säg till om du behöver hjälp med schemat.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c4-p1",
+    "raw": "Vi har ett förstahandskontrakt på en trea.",
+    "spoken": "Vi har ett förstahandskontrakt på en trea.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c4-p2",
+    "raw": "Uppsägningstiden för lägenheten är tre månader.",
+    "spoken": "Uppsägningstiden för lägenheten är tre månader.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c4-p3",
+    "raw": "Kranen i köket läcker, så vi behöver felanmäla det.",
+    "spoken": "Kranen i köket läcker, så vi behöver felanmäla det.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c5-p1",
+    "raw": "Jag stannar hemma eftersom jag inte mår bra.",
+    "spoken": "Jag stannar hemma eftersom jag inte mår bra.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c5-p2",
+    "raw": "Han sa att han aldrig hade varit i Stockholm.",
+    "spoken": "Han sa att han aldrig hade varit i Stockholm.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c5-p3",
+    "raw": "Om det inte regnar kan vi gå till parken.",
+    "spoken": "Om det inte regnar kan vi gå till parken.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c6-p1",
+    "raw": "Vi köpte en ny bil och ett nytt bord.",
+    "spoken": "Vi köpte en ny bil och ett nytt bord.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c6-p2",
+    "raw": "Lägenheten har två stora balkonger.",
+    "spoken": "Lägenheten har två stora balkonger.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c6-p3",
+    "raw": "Det röda huset ligger bredvid den gamla skolan.",
+    "spoken": "Det röda huset ligger bredvid den gamla skolan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c7-p1",
+    "raw": "Skolan har bjudit in oss till ett utvecklingssamtal.",
+    "spoken": "Skolan har bjudit in oss till ett utvecklingssamtal.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c7-p2",
+    "raw": "I Sverige betalar man nästan allt med kort eller Swish.",
+    "spoken": "I Sverige betalar man nästan allt med kort eller Swish.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c7-p3",
+    "raw": "Man använder BankID för att logga in hos myndigheter.",
+    "spoken": "Man använder BankID för att logga in hos myndigheter.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c8-p1",
+    "raw": "Vi ringer angående din bokade tid nu på torsdag.",
+    "spoken": "Vi ringer angående din bokade tid nu på torsdag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-c8-p2",
+    "raw": "Tryck ett för att bekräfta eller två för att boka om.",
+    "spoken": "Tryck ett för att bekräfta eller två för att boka om.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-c8-p3",
+    "raw": "Våra telefontider är måndag till fredag mellan åtta och tolv.",
+    "spoken": "Våra telefontider är måndag till fredag mellan åtta och tolv.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d1-p1",
+    "raw": "Bussen var inställd; därför fick jag ta cykeln till jobbet.",
+    "spoken": "Bussen var inställd; därför fick jag ta cykeln till jobbet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d1-p2",
+    "raw": "Jag valde yrkesutbildningen eftersom den ger snabb chans till jobb.",
+    "spoken": "Jag valde yrkesutbildningen eftersom den ger snabb chans till jobb.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d1-p3",
+    "raw": "Dessutom trivs jag väldigt bra med mina nya kollegor.",
+    "spoken": "Dessutom trivs jag väldigt bra med mina nya kollegor.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d2-p1",
+    "raw": "Å ena sidan sparar distansarbete mycket restid.",
+    "spoken": "Å ena sidan sparar distansarbete mycket restid.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d2-p2",
+    "raw": "Å andra sidan kan man känna sig ensam utan kollegor.",
+    "spoken": "Å andra sidan kan man känna sig ensam utan kollegor.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d2-p3",
+    "raw": "Sammanfattningsvis tycker jag att en blandning fungerar bäst.",
+    "spoken": "Sammanfattningsvis tycker jag att en blandning fungerar bäst.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d3-p1",
+    "raw": "Jag skriver till dig för att ansöka om ledighet i maj.",
+    "spoken": "Jag skriver till dig för att ansöka om ledighet i maj.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d3-p2",
+    "raw": "Anledningen är att min syster ska gifta sig i Göteborg.",
+    "spoken": "Anledningen är att min syster ska gifta sig i Göteborg.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d3-p3",
+    "raw": "Hör gärna av dig om du behöver mer information.",
+    "spoken": "Hör gärna av dig om du behöver mer information.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d4-p1",
+    "raw": "Tvättstugan stängs för renovering på måndag.",
+    "spoken": "Tvättstugan stängs för renovering på måndag.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d4-p2",
+    "raw": "Biblioteket renoveras under hela sommaren.",
+    "spoken": "Biblioteket renoveras under hela sommaren.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d4-p3",
+    "raw": "Ansökan måste skickas in senast den 30 april.",
+    "spoken": "Ansökan måste skickas in senast den 30 april.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d5-p1",
+    "raw": "Lukas tar med sig sin egen dator till skolan.",
+    "spoken": "Lukas tar med sig sin egen dator till skolan.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d5-p2",
+    "raw": "Maria hjälper sina föräldrar att boka tid.",
+    "spoken": "Maria hjälper sina föräldrar att boka tid.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d5-p3",
+    "raw": "Ali pratade med sin chef om hans nya idé.",
+    "spoken": "Ali pratade med sin chef om hans nya idé.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d6-p1",
+    "raw": "Kommunen vill att fler väljer kollektivtrafik framför bil.",
+    "spoken": "Kommunen vill att fler väljer kollektivtrafik framför bil.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d6-p2",
+    "raw": "Genom att sortera matavfall kan man producera biogas.",
+    "spoken": "Genom att sortera matavfall kan man producera biogas.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d6-p3",
+    "raw": "Trots att vintern är kall cyklar många året runt.",
+    "spoken": "Trots att vintern är kall cyklar många året runt.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d7-p1",
+    "raw": "Efter SFI D planerar jag att läsa svenska som andraspråk.",
+    "spoken": "Efter S F I D planerar jag att läsa svenska som andraspråk.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d7-p2",
+    "raw": "Jag har bokat ett möte med en studie- och yrkesvägledare.",
+    "spoken": "Jag har bokat ett möte med en studie- och yrkesvägledare.",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d7-p3",
+    "raw": "Mitt mål är att validera min examen från hemlandet.",
+    "spoken": "Mitt mål är att validera min examen från hemlandet.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d8-p1",
+    "raw": "Jag förstår hur du tänker, men å andra sidan tror jag...",
+    "spoken": "Jag förstår hur du tänker, men å andra sidan tror jag,",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "lesson-d8-p2",
+    "raw": "Kan du ge ett exempel på vad du menar?",
+    "spoken": "Kan du ge ett exempel på vad du menar?",
+    "voice": "sv-SE-MattiasNeural"
+  },
+  {
+    "id": "lesson-d8-p3",
+    "raw": "Håller du med mig om att språket är avgörande?",
+    "spoken": "Håller du med mig om att språket är avgörande?",
     "voice": "sv-SE-SofieNeural"
   }
 ]

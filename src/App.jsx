@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { getLangMeta, t } from './data/languages';
 import { VOCAB_CARDS } from './data/curriculum';
+import { GUIDED_LESSONS } from './data/lessons';
 import { getProStatus } from './utils/purchases';
 import PlacementModal from './components/PlacementModal';
 import LanguageWelcomeModal from './components/LanguageWelcomeModal';
@@ -154,7 +155,7 @@ export default function App() {
   };
 
   const dueWordsCount = VOCAB_CARDS.filter((w) => (srsLevels[w.id] || 'new') !== 'mastered').length;
-  const totalLearnableItems = VOCAB_CARDS.length + 5 + 9 + 6 + 2 + 4;
+  const totalLearnableItems = VOCAB_CARDS.length + GUIDED_LESSONS.length + 12 + 10 + 6 + 6 + 4;
   const readinessPct = Math.min(100, Math.round((completedIds.length / totalLearnableItems) * 100));
 
   const navItems = [
@@ -326,7 +327,7 @@ export default function App() {
                     className="btn btn-gold"
                     onClick={() => setActiveTab('path')}
                   >
-                    <span>Continue Stage {activeStage}</span>
+                    <span>Continue Stage {activeStage} ({GUIDED_LESSONS.length} Lessons)</span>
                     <ArrowRight size={16} />
                   </button>
                   <button
