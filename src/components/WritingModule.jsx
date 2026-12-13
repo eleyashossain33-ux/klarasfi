@@ -235,7 +235,7 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="card">
             <div style={{ fontWeight: 700, fontSize: '13.5px', marginBottom: '8px', color: 'var(--text-muted)' }}>
-              Tap a starter or Grade-A connector to insert:
+              Tap a starter or SFI D connector to insert:
             </div>
             <div className="chip-row" style={{ marginBottom: '12px' }}>
               {task.starterChips.map((chip) => (
