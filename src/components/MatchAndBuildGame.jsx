@@ -1,9 +1,17 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, CheckCircle2, RotateCcw, Volume2, Puzzle, Layers } from 'lucide-react';
+import { Sparkles, CheckCircle2, RotateCcw, Volume2, Puzzle, Layers, Keyboard } from 'lucide-react';
 import { VOCAB_CARDS, SENTENCE_PUZZLES } from '../data/curriculum';
 import { getWordArticleTag } from '../data/voiceScenarios';
 import { t, tVocab, tSentence, getLangMeta } from '../data/languages';
 import { speakSwedish } from '../utils/speech';
+
+function getSpellTarget(swedish) {
+  return (swedish || '')
+    .replace(/^(en|ett|att)\s+/i, '')
+    .split('/')[0]
+    .replace(/[.!?…]+$/g, '')
+    .trim();
+}
 
 function shuffleDeterministic(arr, seed) {
   const copy = [...arr];
@@ -21,7 +29,7 @@ export default function MatchAndBuildGame({
   completedIds = [],
   markCompleted,
 }) {
-  const [gameMode, setGameMode] = useState('match'); // 'match' | 'build'
+  const [gameMode, setGameMode] = useState('match'); // 'match' | 'build' | 'spell'
   const [roundSeed, setRoundSeed] = useState(0);
   const [pickedSvId, setPickedSvId] = useState(null);
   const [matchedIds, setMatchedIds] = useState([]);
@@ -30,6 +38,10 @@ export default function MatchAndBuildGame({
   const [puzzleIdx, setPuzzleIdx] = useState(0);
   const [pickedIndices, setPickedIndices] = useState([]);
   const [puzzleStatus, setPuzzleStatus] = useState(null); // null | 'ok' | 'wrong'
+
+  const [spellIdx, setSpellIdx] = useState(0);
+  const [spellInput, setSpellInput] = useState('');
+  const [spellStatus, setSpellStatus] = useState(null); // null | 'ok' | 'wrong'
 
   const langMeta = getLangMeta(langCode);
 
@@ -134,14 +146,27 @@ export default function MatchAndBuildGame({
             <Puzzle size={14} />
             <span>V2 Sentence Builder</span>
           </button>
+          <button
+            type="button"
+            className={`seg-btn ${gameMode === 'spell' ? 'active' : ''}`}
+            onClick={() => setGameMode('spell')}
+          >
+            <Keyboard size={14} />
+            <span>Spell (Stava)</span>
+          </button>
         </div>
 
         <span className="tag tag-amber">
-          <Sparkles size={13} /> {gameMode === 'match' ? `${matchedIds.length} / ${matchWords.length} Matched` : `Puzzle ${puzzleIdx + 1} / ${SENTENCE_PUZZLES.length}`}
+          <Sparkles size={13} />{' '}
+          {gameMode === 'match'
+            ? `${matchedIds.length} / ${matchWords.length} Matched`
+            : gameMode === 'build'
+              ? `Puzzle ${puzzleIdx + 1} / ${SENTENCE_PUZZLES.length}`
+              : `Word ${(spellIdx % VOCAB_CARDS.length) + 1} / ${VOCAB_CARDS.length}`}
         </span>
       </div>
 
-      {gameMode === 'match' ? (
+      {gameMode === 'match' && (
         <div>
           <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--text-muted)' }}>
             Tap a Swedish word on the left, then tap its {langMeta.nativeName} meaning on the right.
@@ -209,7 +234,9 @@ export default function MatchAndBuildGame({
             </div>
           )}
         </div>
-      ) : (
+      )}
+
+      {gameMode === 'build' && (
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
             <div style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--navy)' }}>
@@ -305,6 +332,118 @@ export default function MatchAndBuildGame({
           )}
         </div>
       )}
+
+      {gameMode === 'spell' && (() => {
+        const spellPool = VOCAB_CARDS.filter((w) => w.stage === activeStage);
+        const activePool = spellPool.length > 0 ? spellPool : VOCAB_CARDS;
+        const word = activePool[spellIdx % activePool.length];
+        const target = getSpellTarget(word.swedish);
+        const normalizedTarget = target.toLowerCase();
+        const normalizedFull = word.swedish.replace(/[.!?…]+$/g, '').trim().toLowerCase();
+
+        const checkSpell = () => {
+          const typed = spellInput.trim().toLowerCase();
+          if (!typed) return;
+          if (typed === normalizedTarget || typed === normalizedFull) {
+            setSpellStatus('ok');
+            speakSwedish(word.swedish);
+            const k = `spell-${word.id}`;
+            if (!completedIds.includes(k)) {
+              markCompleted?.(k);
+              onAwardXp?.(15);
+            }
+          } else {
+            setSpellStatus('wrong');
+          }
+        };
+
+        return (
+          <div>
+            <p style={{ margin: '0 0 10px', fontSize: '14px', color: 'var(--text-muted)' }}>
+              Listen and type the Swedish word (no autocorrect, just like the real SFI exam!):
+            </p>
+
+            <div style={{ padding: '14px', borderRadius: '14px', background: '#fcfbf8', border: '1px solid var(--border)', marginBottom: '12px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+                <strong style={{ fontSize: '16px', color: 'var(--navy)' }}>
+                  {langMeta.flag} {tVocab(word.id, langCode)}
+                </strong>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => speakSwedish(word.swedish)}>
+                  <Volume2 size={15} /> Hear Swedish
+                </button>
+              </div>
+              <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
+                Hint: {target.length} letters • starts with “{target.slice(0, 1)}...”
+              </div>
+            </div>
+
+            <input
+              type="text"
+              dir="ltr"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              value={spellInput}
+              onChange={(e) => {
+                setSpellInput(e.target.value);
+                setSpellStatus(null);
+              }}
+              placeholder="Type Swedish word..."
+              style={{
+                width: '100%',
+                padding: '12px 14px',
+                borderRadius: '12px',
+                border: '1.5px solid var(--border)',
+                fontSize: '16px',
+                fontWeight: 700,
+                marginBottom: '10px',
+              }}
+            />
+
+            {/* Quick Swedish Letters Bar */}
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+              {['å', 'ä', 'ö'].map((ch) => (
+                <button
+                  key={ch}
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    setSpellInput((prev) => `${prev}${ch}`);
+                    setSpellStatus(null);
+                  }}
+                >
+                  + {ch}
+                </button>
+              ))}
+              <button type="button" className="btn btn-primary btn-sm" onClick={checkSpell}>
+                <CheckCircle2 size={15} /> Check Spelling
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  setSpellIdx((i) => i + 1);
+                  setSpellInput('');
+                  setSpellStatus(null);
+                }}
+              >
+                Next Word →
+              </button>
+            </div>
+
+            {spellStatus === 'ok' && (
+              <div style={{ padding: '10px 12px', borderRadius: '10px', background: 'var(--green-soft)', color: '#0b4f31', fontWeight: 700, fontSize: '14px' }}>
+                ✓ Exact Swedish spelling: “{word.swedish}”! +15 XP
+              </div>
+            )}
+            {spellStatus === 'wrong' && (
+              <div style={{ padding: '10px 12px', borderRadius: '10px', background: 'var(--amber-soft)', color: '#7a4405', fontWeight: 700, fontSize: '14px' }}>
+                Close! Correct spelling is <strong>“{target}”</strong> ({word.swedish}). Listen again or try the next word!
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }

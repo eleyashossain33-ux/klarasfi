@@ -181,6 +181,53 @@ export const DAY1_DAYS = [
   { id: 'day-wknd', swedish: 'lördag och söndag', en: 'Saturday & Sunday' },
 ];
 
+export const SWEDISH_ALPHABET = [
+  { letter: 'A', sample: 'apa', say: 'ah' },
+  { letter: 'B', sample: 'bil', say: 'beh' },
+  { letter: 'C', sample: 'cykel', say: 'seh' },
+  { letter: 'D', sample: 'dag', say: 'deh' },
+  { letter: 'E', sample: 'ek', say: 'eh' },
+  { letter: 'F', sample: 'fisk', say: 'eff' },
+  { letter: 'G', sample: 'gata', say: 'geh' },
+  { letter: 'H', sample: 'hus', say: 'hoh' },
+  { letter: 'I', sample: 'is', say: 'ee' },
+  { letter: 'J', sample: 'jobb', say: 'yee' },
+  { letter: 'K', sample: 'kaffe', say: 'koh' },
+  { letter: 'L', sample: 'lampa', say: 'ell' },
+  { letter: 'M', sample: 'mat', say: 'emm' },
+  { letter: 'N', sample: 'namn', say: 'enn' },
+  { letter: 'O', sample: 'ost', say: 'oo' },
+  { letter: 'P', sample: 'pengar', say: 'peh' },
+  { letter: 'Q', sample: 'quiz', say: 'kuu' },
+  { letter: 'R', sample: 'rum', say: 'err' },
+  { letter: 'S', sample: 'sol', say: 'ess' },
+  { letter: 'T', sample: 'tid', say: 'teh' },
+  { letter: 'U', sample: 'ut', say: 'uu' },
+  { letter: 'V', sample: 'vän', say: 'veh' },
+  { letter: 'W', sample: 'webb', say: 'dubbel-veh' },
+  { letter: 'X', sample: 'x-ray', say: 'eks' },
+  { letter: 'Y', sample: 'yrke', say: 'yy' },
+  { letter: 'Z', sample: 'zon', say: 'seh-ta' },
+  { letter: 'Å', sample: 'år', say: 'oh' },
+  { letter: 'Ä', sample: 'äta', say: 'eh' },
+  { letter: 'Ö', sample: 'öga', say: 'uh' },
+];
+
+export const PHONICS_RULES = [
+  {
+    id: 'ph-len',
+    title: 'Long vs. Short Vowels (glas vs glass)',
+    sample: 'glas, glass, tak, tack',
+    tip: '1 consonant after a vowel = LONG vowel (glas = glass cup, tak = roof). 2 consonants = SHORT vowel (glass = ice cream, tack = thanks)!',
+  },
+  {
+    id: 'ph-soft',
+    title: 'Soft G & K before E, I, Y, Ä, Ö',
+    sample: 'kök, gilla, skola, skina',
+    tip: 'K before e/i/y/ä/ö sounds soft like "sh" (kök, kiosk). G before e/i/y/ä/ö sounds like "y" (gilla = like)!',
+  },
+];
+
 export const SENTENCE_PUZZLES = [
   {
     id: 's1',
@@ -351,6 +398,70 @@ export const GRAMMAR_DRILLS = [
 ];
 
 export const READING_TASKS = [
+  {
+    id: 'read-0a',
+    level: 'SFI A–B',
+    topic: 'Signs & Hours',
+    title: 'Skylt utanför Solbackens Bibliotek & Apotek',
+    passage: `SOLBACKENS BIBLIOTEK
+Öppettider:
+Måndag – Fredag: 09.00 – 18.00
+Lördag: 10.00 – 14.00
+Söndag: Stängt
+
+Språkcafé varje tisdag klockan 16.00! Gratis kaffe och te. Alla nybörjare är välkomna.
+
+APOTEKET BREVID
+Öppet alla dagar 08.30 – 20.00.
+Tryck på knappen för att ta en nummerlapp.`,
+    questions: [
+      {
+        id: 'r0aq1',
+        question: 'Vilken dag är biblioteket stängt?',
+        options: ['Lördag', 'Söndag', 'Tisdag'],
+        correctIndex: 1,
+        explanation: 'Skylten visar "Söndag: Stängt".',
+      },
+      {
+        id: 'r0aq2',
+        question: 'Vad kan man göra på biblioteket varje tisdag klockan fyra?',
+        options: ['Köpa medicin', 'Gå på gratis språkcafé', 'Lämna bilnycklar'],
+        correctIndex: 1,
+        explanation: 'Det står "Språkcafé varje tisdag klockan 16.00! Gratis kaffe och te."',
+      },
+    ],
+  },
+  {
+    id: 'read-0b',
+    level: 'SFI B',
+    topic: 'Receipt & SMS',
+    title: 'Kvitto från Matbutiken & SMS från skolan',
+    passage: `KVITTO — GRÖNA LIVS
+2 liter mjölk .......... 28,00 kr
+1 bröd ................ 32,00 kr
+Äpplen 1 kg ........... 25,00 kr
+Summa att betala ...... 85,00 kr
+Betalat med kort. Tack för besöket!
+
+SMS FRÅN SFI:
+Hej! På fredag har vi ingen vanlig lektion i klassrummet. Vi träffas utanför Stadshuset klockan 09.30 för en kort promenad i centrum. Ta med varma kläder! / Läraren Eva`,
+    questions: [
+      {
+        id: 'r0bq1',
+        question: 'Hur mycket kostade allt tillsammans i matbutiken?',
+        options: ['28 kronor', '57 kronor', '85 kronor'],
+        correctIndex: 2,
+        explanation: '"Summa att betala ...... 85,00 kr".',
+      },
+      {
+        id: 'r0bq2',
+        question: 'Var ska eleverna träffas på fredag klockan 09.30?',
+        options: ['I klassrummet', 'Utanför Stadshuset', 'I matbutiken'],
+        correctIndex: 1,
+        explanation: 'Läraren Eva skriver: "Vi träffas utanför Stadshuset klockan 09.30".',
+      },
+    ],
+  },
   {
     id: 'read-1',
     level: 'SFI B–C',
@@ -818,6 +929,65 @@ export const WRITING_TASKS = [
     modelAnswer: `Hej! Jag heter Nadia och jag kommer från Syrien. Jag bor i en lägenhet i Uppsala sedan fyra år tillbaka. Just nu studerar jag svenska på SFI eftersom jag vill arbeta inom vården. På fritiden gillar jag att laga mat och promenera med min familj.`,
     modelNotes:
       'Perfect beginner foundation! Short, clear V2 sentences + one "eftersom" connector gets you ready for SFI B/C/D.',
+  },
+  {
+    id: 'write-0b',
+    level: 'SFI B — SMS till läraren',
+    title: 'Sjukanmälan till din SFI-lärare',
+    scenario:
+      'Du vaknar på morgonen med feber och hosta och kan inte gå till SFI-lektionen idag. Skriv ett kort och trevligt SMS eller meddelande till din lärare.',
+    instructions: [
+      'Hälsa på läraren (Hej [Namn]!).',
+      'Säg vad du heter och varför du inte kan komma idag.',
+      'Berätta när du tror att du kommer tillbaka.',
+      'Avsluta trevligt med ditt namn.',
+    ],
+    targetWords: 25,
+    starterChips: [
+      'Hej lärare!',
+      'Jag heter...',
+      'Jag är sjuk idag och har feber.',
+      'Tyvärr kan jag inte komma till skolan.',
+      'Jag kommer tillbaka på...',
+      'Hälsningar,',
+    ],
+    modelAnswer: `Hej Maria! Jag heter Omar i grupp B2. Tyvärr är jag sjuk idag och har hög feber, så jag kan inte komma till lektionen. Jag stannar hemma och vilar och hoppas komma tillbaka på torsdag. Hälsningar, Omar`,
+    modelNotes:
+      'Passes SFI B cleanly: Polite greeting, clear reason ("sjuk / feber"), when you will return, and V2 order ("Tyvärr är jag...").',
+  },
+  {
+    id: 'write-0c',
+    level: 'SFI C — Mejl till en vän',
+    title: 'Svara på en väns inbjudan till helgen',
+    scenario:
+      'Din vän Sara har bjudit in dig på fika på lördag eftermiddag. Skriv ett trevligt svar där du tackar, berättar om du kan komma och föreslår tid eller plats.',
+    instructions: [
+      'Hälsa glatt och tacka för inbjudan.',
+      'Berätta om du kan komma på lördag eller om du föreslår söndag.',
+      'Fråga hur Sara mår eller vad ni kan göra tillsammans.',
+      'Avsluta varmt till en vän (Kram / Vi ses).',
+    ],
+    targetWords: 50,
+    starterChips: [
+      'Hej Sara!',
+      'Tack så mycket för din inbjudan!',
+      'På lördag kan jag tyvärr inte, men...',
+      'Det skulle vara jätteroligt att ses!',
+      'Hur mår du annars?',
+      'Vi ses på lördag! Kram,',
+    ],
+    modelAnswer: `Hej Sara!
+
+Tack så mycket för inbjudan! Det ska bli jätteroligt att träffas och fika tillsammans.
+
+På lördag förmiddag måste jag handla mat med min familj, men klockan två på eftermiddagen är jag helt ledig. Passar det om vi ses på kaféet nära stationen då?
+
+Hur mår du annars den här veckan? Jag ser fram emot att prata med dig!
+
+Vi ses snart! Kram,
+Nadia`,
+    modelNotes:
+      'Great SFI C informal style: Warm tone, natural paragraphs, answers every point, and invites the friend to reply.',
   },
   {
     id: 'write-1',

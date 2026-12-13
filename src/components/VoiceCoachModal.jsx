@@ -428,7 +428,7 @@ export default function VoiceCoachModal({
                 <div style={{ padding: '12px 14px', borderRadius: '14px', background: '#f5fbf8', border: '1px solid #b8e6cd' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                     <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--green)' }}>
-                      SAY IT LIKE GRADE A:
+                      SAY IT FOR GODKÄNT (SFI D PASS):
                     </span>
                     <div style={{ display: 'flex', gap: '6px' }}>
                       <button

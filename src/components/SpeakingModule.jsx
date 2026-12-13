@@ -384,7 +384,7 @@ export default function SpeakingModule({
               <div style={{ padding: '12px 14px', borderRadius: '14px', background: '#fffdf7', border: '1px solid #f1cf95' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '12px', fontWeight: 800, color: '#8f5306' }}>
-                    SFI D GRADE A TIP:
+                    SFI D GODKÄNT (G) TIP:
                   </span>
                   <button
                     type="button"

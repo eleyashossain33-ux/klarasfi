@@ -1152,3 +1152,37 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 7px;
+}
+
+.alpha-tile {
+  padding: 8px 6px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: #fcfbf8;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.14s ease;
+}
+
+.alpha-tile:hover {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+}
+
+.alpha-tile strong {
+  font-size: 17px;
+  color: var(--navy);
+}
+
+.alpha-tile span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}

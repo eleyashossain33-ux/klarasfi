@@ -4,6 +4,8 @@ import {
   DAY1_SOUNDS,
   DAY1_NUMBERS,
   DAY1_DAYS,
+  SWEDISH_ALPHABET,
+  PHONICS_RULES,
   SENTENCE_PUZZLES,
   VOCAB_CARDS,
 } from '../data/curriculum';
@@ -130,6 +132,55 @@ export default function Day1Playground({ langCode, onAwardXp, completedIds, mark
                   <div style={{ fontSize: '15px', fontWeight: 700 }} dir="ltr">{item.sample}</div>
                   <div style={{ fontSize: '12.5px', color: 'var(--amber)', fontWeight: 700 }}>{item.phonetic}</div>
                   <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>{item.tip}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', color: 'var(--navy)' }}>
+                Swedish Alphabet A–Ö (29 Letters • Tap to Hear)
+              </h3>
+              <span className="tag">Zero-Start Phonics</span>
+            </div>
+            <div className="alpha-grid" dir="ltr">
+              {SWEDISH_ALPHABET.map((item) => (
+                <button
+                  key={item.letter}
+                  type="button"
+                  className="alpha-tile"
+                  onClick={() => speakSwedish(`${item.letter}. ${item.sample}`)}
+                >
+                  <strong>{item.letter}</strong>
+                  <span>{item.sample}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="grid-2" style={{ marginTop: '14px' }}>
+              {PHONICS_RULES.map((rule) => (
+                <button
+                  key={rule.id}
+                  type="button"
+                  onClick={() => speakSwedish(rule.sample)}
+                  style={{
+                    textAlign: 'start',
+                    padding: '12px',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border)',
+                    background: 'var(--navy-soft)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                    <strong style={{ fontSize: '14px', color: 'var(--navy)' }}>{rule.title}</strong>
+                    <Volume2 size={15} color="var(--navy)" />
+                  </div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--amber)', marginBottom: '4px' }} dir="ltr">
+                    {rule.sample}
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>{rule.tip}</div>
                 </button>
               ))}
             </div>

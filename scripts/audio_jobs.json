@@ -702,6 +702,192 @@
     "voice": "sv-SE-SofieNeural"
   },
   {
+    "id": "alpha-a",
+    "raw": "A. apa",
+    "spoken": "A. apa",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-b",
+    "raw": "B. bil",
+    "spoken": "B. bil",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-c",
+    "raw": "C. cykel",
+    "spoken": "C. cykel",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-d",
+    "raw": "D. dag",
+    "spoken": "D. dag",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-e",
+    "raw": "E. ek",
+    "spoken": "E. ek",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-f",
+    "raw": "F. fisk",
+    "spoken": "F. fisk",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-g",
+    "raw": "G. gata",
+    "spoken": "G. gata",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-h",
+    "raw": "H. hus",
+    "spoken": "H. hus",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-i",
+    "raw": "I. is",
+    "spoken": "I. is",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-j",
+    "raw": "J. jobb",
+    "spoken": "J. jobb",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-k",
+    "raw": "K. kaffe",
+    "spoken": "K. kaffe",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-l",
+    "raw": "L. lampa",
+    "spoken": "L. lampa",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-m",
+    "raw": "M. mat",
+    "spoken": "M. mat",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-n",
+    "raw": "N. namn",
+    "spoken": "N. namn",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-o",
+    "raw": "O. ost",
+    "spoken": "O. ost",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-p",
+    "raw": "P. pengar",
+    "spoken": "P. pengar",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-q",
+    "raw": "Q. quiz",
+    "spoken": "Q. quiz",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-r",
+    "raw": "R. rum",
+    "spoken": "R. rum",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-s",
+    "raw": "S. sol",
+    "spoken": "S. sol",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-t",
+    "raw": "T. tid",
+    "spoken": "T. tid",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-u",
+    "raw": "U. ut",
+    "spoken": "U. ut",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-v",
+    "raw": "V. vän",
+    "spoken": "V. vän",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-w",
+    "raw": "W. webb",
+    "spoken": "W. webb",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-x",
+    "raw": "X. x-ray",
+    "spoken": "X. x-ray",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-y",
+    "raw": "Y. yrke",
+    "spoken": "Y. yrke",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-z",
+    "raw": "Z. zon",
+    "spoken": "Z. zon",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-å",
+    "raw": "Å. år",
+    "spoken": "Å. år",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-ä",
+    "raw": "Ä. äta",
+    "spoken": "Ä. äta",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "alpha-ö",
+    "raw": "Ö. öga",
+    "spoken": "Ö. öga",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "ph-len",
+    "raw": "glas, glass, tak, tack",
+    "spoken": "glas, glass, tak, tack",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "ph-soft",
+    "raw": "kök, gilla, skola, skina",
+    "spoken": "kök, gilla, skola, skina",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
     "id": "puzzle-s1",
     "raw": "Jag heter Nadia och jag bor i Sverige.",
     "spoken": "Jag heter Nadia och jag bor i Sverige.",
@@ -759,6 +945,18 @@
     "id": "puzzle-s10",
     "raw": "Efter SFI vill jag gärna studera på Komvux.",
     "spoken": "Efter S F I vill jag gärna studera på Komvux.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-0a",
+    "raw": "SOLBACKENS BIBLIOTEK\nÖppettider:\nMåndag – Fredag: 09.00 – 18.00\nLördag: 10.00 – 14.00\nSöndag: Stängt\n\nSpråkcafé varje tisdag klockan 16.00! Gratis kaffe och te. Alla nybörjare är välkomna.\n\nAPOTEKET BREVID\nÖppet alla dagar 08.30 – 20.00.\nTryck på knappen för att ta en nummerlapp.",
+    "spoken": "SOLBACKENS BIBLIOTEK Öppettider: Måndag – Fredag: 09 00 till 18 00 Lördag: 10 00 till 14 00 Söndag: Stängt Språkcafé varje tisdag klockan 16 00! Gratis kaffe och te. Alla nybörjare är välkomna. APOTEKET BREVID Öppet alla dagar 08 30 till 20 00. Tryck på knappen för att ta en nummerlapp.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "read-0b",
+    "raw": "KVITTO — GRÖNA LIVS\n2 liter mjölk .......... 28,00 kr\n1 bröd ................ 32,00 kr\nÄpplen 1 kg ........... 25,00 kr\nSumma att betala ...... 85,00 kr\nBetalat med kort. Tack för besöket!\n\nSMS FRÅN SFI:\nHej! På fredag har vi ingen vanlig lektion i klassrummet. Vi träffas utanför Stadshuset klockan 09.30 för en kort promenad i centrum. Ta med varma kläder! / Läraren Eva",
+    "spoken": "KVITTO — GRÖNA LIVS 2 liter mjölk , , , . 28,00 kr 1 bröd , , , , , . 32,00 kr Äpplen 1 kg , , , .. 25,00 kr Summa att betala , , 85,00 kr Betalat med kort. Tack för besöket! SMS FRÅN S F I: Hej! På fredag har vi ingen vanlig lektion i klassrummet. Vi träffas utanför Stadshuset klockan 09 30 för en kort promenad i centrum. Ta med varma kläder! eller Läraren Eva",
     "voice": "sv-SE-SofieNeural"
   },
   {
@@ -837,6 +1035,18 @@
     "id": "write-0",
     "raw": "Hej! Jag heter Nadia och jag kommer från Syrien. Jag bor i en lägenhet i Uppsala sedan fyra år tillbaka. Just nu studerar jag svenska på SFI eftersom jag vill arbeta inom vården. På fritiden gillar jag att laga mat och promenera med min familj.",
     "spoken": "Hej! Jag heter Nadia och jag kommer från Syrien. Jag bor i en lägenhet i Uppsala sedan fyra år tillbaka. Just nu studerar jag svenska på S F I eftersom jag vill arbeta inom vården. På fritiden gillar jag att laga mat och promenera med min familj.",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-0b",
+    "raw": "Hej Maria! Jag heter Omar i grupp B2. Tyvärr är jag sjuk idag och har hög feber, så jag kan inte komma till lektionen. Jag stannar hemma och vilar och hoppas komma tillbaka på torsdag. Hälsningar, Omar",
+    "spoken": "Hej Maria! Jag heter Omar i grupp B2. Tyvärr är jag sjuk idag och har hög feber, så jag kan inte komma till lektionen. Jag stannar hemma och vilar och hoppas komma tillbaka på torsdag. Hälsningar, Omar",
+    "voice": "sv-SE-SofieNeural"
+  },
+  {
+    "id": "write-0c",
+    "raw": "Hej Sara!\n\nTack så mycket för inbjudan! Det ska bli jätteroligt att träffas och fika tillsammans.\n\nPå lördag förmiddag måste jag handla mat med min familj, men klockan två på eftermiddagen är jag helt ledig. Passar det om vi ses på kaféet nära stationen då?\n\nHur mår du annars den här veckan? Jag ser fram emot att prata med dig!\n\nVi ses snart! Kram,\nNadia",
+    "spoken": "Hej Sara! Tack så mycket för inbjudan! Det ska bli jätteroligt att träffas och fika tillsammans. På lördag förmiddag måste jag handla mat med min familj, men klockan två på eftermiddagen är jag helt ledig. Passar det om vi ses på kaféet nära stationen då? Hur mår du annars den här veckan? Jag ser fram emot att prata med dig! Vi ses snart! Kram, Nadia",
     "voice": "sv-SE-SofieNeural"
   },
   {

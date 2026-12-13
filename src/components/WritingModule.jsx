@@ -12,13 +12,15 @@ function analyzeWriting(text, task) {
   const words = cleaned ? cleaned.split(/\s+/).length : 0;
   const lower = cleaned.toLowerCase();
 
-  const hasGreeting = /\b(hej|bästa|kära)\b/.test(lower) || task.id === 'write-2';
+  const hasGreeting = /\b(hej|tjena|bästa|kära)\b/.test(lower) || task.id === 'write-2';
   const hasClosing =
     task.id === 'write-0'
       ? /(gillar|heter|bor|studerar|arbetar)/.test(lower)
-      : task.id !== 'write-2'
-        ? /(med vänliga hälsningar|vänliga hälsningar|hälsningar|mvh)/.test(lower)
-        : /(sammanfattningsvis|avslutningsvis|jag tycker|jag anser)/.test(lower);
+      : task.id === 'write-0b' || task.id === 'write-0c'
+        ? /(hälsningar|mvh|kram|vi ses|ha det|tack)/.test(lower)
+        : task.id !== 'write-2'
+          ? /(med vänliga hälsningar|vänliga hälsningar|hälsningar|mvh)/.test(lower)
+          : /(sammanfattningsvis|avslutningsvis|jag tycker|jag anser)/.test(lower);
 
   const connectors = [
     'eftersom',
@@ -59,15 +61,15 @@ function analyzeWriting(text, task) {
 
   let band = 'Keep Writing (Add more details)';
   let bandColor = 'tag';
-  if (words >= 30) {
-    if (score >= 9) {
-      band = 'Estimated Band: A–B (Strong SFI D)';
+  if (words >= (task.id === 'write-0' || task.id === 'write-0b' ? 12 : 30)) {
+    if (score >= 8) {
+      band = 'Strong Godkänt (G) — Exam Ready';
       bandColor = 'tag tag-green';
-    } else if (score >= 6) {
-      band = 'Estimated Band: C–E (Passing SFI D)';
+    } else if (score >= 5) {
+      band = 'Estimated Godkänt (G) — Passing Level';
       bandColor = 'tag tag-green';
     } else {
-      band = 'Estimated Band: Developing (Fix checklist below)';
+      band = 'Developing (Check checklist below)';
       bandColor = 'tag tag-amber';
     }
   }
@@ -103,7 +105,7 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
     setDrafts((prev) => ({ ...prev, [task.id]: next }));
   };
 
-  const minSubmitWords = task.id === 'write-0' ? 15 : 40;
+  const minSubmitWords = task.id === 'write-0' || task.id === 'write-0b' ? 15 : 40;
 
   const handleSaveDone = () => {
     if (!completedIds.includes(task.id) && analysis.words >= minSubmitWords) {
@@ -216,11 +218,13 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
               <CheckRow
                 ok={analysis.hasClosing}
                 label={
-                  task.id === 'write-0'
-                    ? 'Includes personal facts (heter, bor, studerar/gillar)'
-                    : task.id !== 'write-2'
-                      ? 'Formal closing ("Med vänliga hälsningar,")'
-                      : 'Concluding summary ("Sammanfattningsvis...")'
+                    task.id === 'write-0'
+                      ? 'Includes personal facts (heter, bor, studerar/gillar)'
+                      : task.id === 'write-0b' || task.id === 'write-0c'
+                        ? 'Friendly closing ("Hälsningar," / "Vi ses," / "Kram,")'
+                        : task.id !== 'write-2'
+                          ? 'Formal closing ("Med vänliga hälsningar,")'
+                          : 'Concluding summary ("Sammanfattningsvis...")'
                 }
               />
             </div>
@@ -247,7 +251,7 @@ export default function WritingModule({ langCode, onAwardXp, completedIds, markC
                   style={{ background: 'var(--green-soft)', borderColor: '#b7e2c9', color: '#0b4f31' }}
                   onClick={() => insertChip(conn)}
                 >
-                  + Grade A: {conn}
+                  + SFI D: {conn}
                 </button>
               ))}
             </div>

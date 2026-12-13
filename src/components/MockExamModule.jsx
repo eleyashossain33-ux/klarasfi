@@ -48,18 +48,37 @@ export default function MockExamModule({ langCode, onAwardXp, onNavigate, isPro 
 
   if (!started) {
     return (
-      <div className="card" style={{ maxWidth: '760px', margin: '0 auto', textAlign: 'center', padding: '36px 24px' }}>
-        <span className="tag tag-amber" style={{ marginBottom: '12px' }}>Original Mini Simulator</span>
-        <h2 style={{ margin: '0 0 10px', fontSize: '26px', color: 'var(--navy)' }}>
-          SFI D Readiness Mock Test (10 Minutes)
-        </h2>
-        <p style={{ color: 'var(--text-muted)', maxWidth: '580px', margin: '0 auto 22px', fontSize: '15px' }}>
-          Test yourself across original Grammar (V2), Vocabulary, Reading, Listening, and Writing Register questions.
-          See whether you are ready for SFI Course D or need more foundation practice first.
-        </p>
-        <button type="button" className="btn btn-primary" onClick={() => setStarted(true)}>
-          Start Timed Mock Test
-        </button>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '780px', margin: '0 auto' }}>
+        <div className="card" style={{ textAlign: 'center', padding: '32px 22px' }}>
+          <span className="tag tag-amber" style={{ marginBottom: '12px' }}>Original Exam Simulator</span>
+          <h2 style={{ margin: '0 0 10px', fontSize: '25px', color: 'var(--navy)' }}>
+            SFI D Readiness Mock Test (10 Minutes)
+          </h2>
+          <p style={{ color: 'var(--text-muted)', maxWidth: '580px', margin: '0 auto 20px', fontSize: '15px' }}>
+            Test yourself across {MOCK_EXAM_QUESTIONS.length} original Grammar (V2, BIFF), Vocabulary, Reading, Listening, and Writing Register questions.
+          </p>
+          <button type="button" className="btn btn-primary" onClick={() => setStarted(true)}>
+            Start Timed Mock Test
+          </button>
+        </div>
+
+        {/* Official Skolverket Pass Roadmap Guide */}
+        <div className="card" style={{ background: '#f8fbff', borderColor: '#bfd4e6' }}>
+          <h3 style={{ margin: '0 0 10px', fontSize: '17px', color: 'var(--navy)' }}>
+            How Passing SFI Actually Works (Skolverket Guide)
+          </h3>
+          <div style={{ display: 'grid', gap: '8px', fontSize: '13.5px', color: 'var(--text)' }}>
+            <div>
+              <strong>• Two Grades Only (G / IG):</strong> Official SFI only uses <em>Godkänt (G — Pass)</em> or <em>Icke godkänt (IG — Fail)</em>, not A–F.
+            </div>
+            <div>
+              <strong>• Mandatory National Tests:</strong> Taken at the end of <strong>Kurs B, C, and D</strong> (Kurs A has teacher assessment). The full test takes ~4–5 hours across <strong>Läsa, Höra, Skriva, Tala</strong> (often split across days).
+            </div>
+            <div>
+              <strong>• 5 Graded Areas:</strong> Your teacher combines exam results + classwork across <em>Reading, Listening, Speaking (Individual + Partner Interaction),</em> and <em>Writing</em> to award <strong>Godkänt (G)</strong>.
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

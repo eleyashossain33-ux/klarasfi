@@ -12,6 +12,8 @@ import {
   SPEAKING_TASKS,
   SWEDEN_ROLEPLAYS,
   MOCK_EXAM_QUESTIONS,
+  SWEDISH_ALPHABET,
+  PHONICS_RULES,
 } from '../src/data/curriculum.js';
 import { VOICE_SCENARIOS } from '../src/data/voiceScenarios.js';
 import { GUIDED_LESSONS } from '../src/data/lessons.js';
@@ -54,6 +56,12 @@ for (const n of DAY1_NUMBERS) {
 }
 for (const d of DAY1_DAYS) {
   add(d.id, d.swedish);
+}
+for (const a of SWEDISH_ALPHABET) {
+  add(`alpha-${a.letter.toLowerCase()}`, `${a.letter}. ${a.sample}`);
+}
+for (const pr of PHONICS_RULES) {
+  add(pr.id, pr.sample);
 }
 for (const spuz of SENTENCE_PUZZLES) {
   add(`puzzle-${spuz.id}`, spuz.spoken);

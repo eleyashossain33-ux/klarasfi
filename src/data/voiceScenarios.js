@@ -16,7 +16,7 @@ export const VOICE_SCENARIOS = [
         expectedKeywords: ['kaffe', 'te', 'latte', 'kanelbulle', 'bulle', 'vatten', 'tack', 'skulle', 'vill', 'ha', 'en', 'ett'],
         quickReplies: [
           { label: 'Polite Order', sv: 'Hej! Jag skulle vilja ha en kaffe och en kanelbulle, tack.' },
-          { label: 'Ask & Order (C/A)', sv: 'Hej! Vad har ni för goda smörgåsar idag? Jag tar gärna en bryggkaffe också.' },
+          { label: 'Ask & Order (SFI D)', sv: 'Hej! Vad har ni för goda smörgåsar idag? Jag tar gärna en bryggkaffe också.' },
         ],
         gradeAUpgrade: 'Hej! Jag skulle vilja ha en kopp kaffe med mjölk och en kanelbulle, tack så mycket.',
         whyRule: 'In Swedish cafés, "Jag skulle vilja ha..." (I would like) sounds much warmer and more polite than "Ge mig..." (Give me).',
@@ -113,7 +113,7 @@ export const VOICE_SCENARIOS = [
         expectedKeywords: ['eftersom', 'därför', 'punktlig', 'snabb', 'lära', 'samarbeta', 'gillar', 'ansvar', 'noggrann', 'trevlig'],
         quickReplies: [
           { label: 'Good Strengths', sv: 'Jag vill jobba här eftersom jag är punktlig och gillar att samarbeta.' },
-          { label: 'Grade A Answer', sv: 'Jag söker jobbet eftersom jag är noggrann, lär mig snabbt och tycker om att hjälpa kunder.' },
+          { label: 'Strong SFI D (G)', sv: 'Jag söker jobbet eftersom jag är noggrann, lär mig snabbt och tycker om att hjälpa kunder.' },
         ],
         gradeAUpgrade: 'Jag vill gärna jobba hos er eftersom jag tar stort ansvar, är alltid i tid och samarbetar bra med kollegor.',
         whyRule: 'Use "eftersom" (because) to connect why you want the job with concrete Swedish workplace strengths like "punktlig", "ansvar", "noggrann".',
@@ -292,9 +292,9 @@ export function evaluateVoiceTurn(spokenText, turn) {
     ratingKind = 'amber';
     coachNote = 'You were understood! Next time add a reason with "eftersom" or "tack" to sound even more natural.';
   } else if (hasConnector && words >= 7) {
-    rating = 'SFI D Level! (Grade A)';
+    rating = 'Godkänt (G) — Strong SFI D!';
     ratingKind = 'green';
-    coachNote = 'Awesome structure with linking words — ready for the real SFI exam!';
+    coachNote = 'Awesome structure with linking words — meets Skolverket SFI D interaction goals!';
   }
 
   return {
