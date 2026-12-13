@@ -104,7 +104,7 @@ export default function SubscriptionModal({ isOpen, onClose, isPro, onProChanged
           </div>
           <div style={{ display: 'grid', gap: '6px', fontSize: '13.5px' }}>
             {[
-              'All 3 Zero-to-D Stages & 30-word 18-language audio deck',
+              'All 3 Zero-to-D Stages & 30-word 22-language audio deck',
               'All 6 SFI B/C/D Reading Passages & 6 Listening Audio Exams',
               'All SFI D Writing Tasks (Emails & Insändare) + V2 Auto-Grader',
               'All 4 SFI D Speaking Partner Dialogues & Sweden Life Roleplays',
